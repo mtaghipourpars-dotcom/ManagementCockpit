@@ -1,0 +1,219 @@
+{
+  "version": "25.0.0",
+  "generated_at": "2026-12-19",
+  "chain": "Product Family -> Product -> Commitment -> Project -> WBS -> Component -> Production Order -> Key Resource (5M Bridge) -> Issue -> Solution -> Decision -> Execution -> Lesson Learned",
+  "scenarios_executed": 2500,
+  "invariant_violations": 0,
+  "baseline_metrics": {
+    "avg_plan": 92.25,
+    "avg_act": 80.21,
+    "spi": 0.87,
+    "bac": 3035.0,
+    "pv": 2778.0,
+    "ev": 2326.25,
+    "ac": 2697.0,
+    "cpi": 0.86,
+    "cv": -370.75,
+    "carry": 8.33,
+    "realized": 5554.25,
+    "nep": 2848.92,
+    "teco_verified": 9
+  },
+  "outcome_distribution": {
+    "NEUTRAL": 1038,
+    "VALUE_LOSS": 858,
+    "VALUE_GAIN": 604
+  },
+  "ranges": {
+    "spi": [
+      0.715,
+      0.924
+    ],
+    "cpi": [
+      0.749,
+      0.927
+    ],
+    "nep_million_toman": [
+      2168.9,
+      3268.9
+    ]
+  },
+  "wbs_to_resource_bridge": [
+    {
+      "production_order_id": "PO-P1405-01",
+      "project_id": "P-1405",
+      "commitment_id": "COM-P1405-01",
+      "family_id": "THERMAL_GENERATORS",
+      "product_id": "P-THERM-001",
+      "key_resource_id": "MACH-ASSY-01",
+      "vp_domain": "VP-OPS",
+      "order_status": "TECO",
+      "has_evidence": true
+    },
+    {
+      "production_order_id": "PO-P1405-02",
+      "project_id": "P-1405",
+      "commitment_id": "COM-P1405-01",
+      "family_id": "THERMAL_GENERATORS",
+      "product_id": "P-THERM-001",
+      "key_resource_id": "MAT-STATOR-C117",
+      "vp_domain": "VP-SUPPLY",
+      "order_status": "TECO",
+      "has_evidence": true
+    },
+    {
+      "production_order_id": "PO-P1405-03",
+      "project_id": "P-1405",
+      "commitment_id": "COM-P1405-01",
+      "family_id": "THERMAL_GENERATORS",
+      "product_id": "P-THERM-001",
+      "key_resource_id": "MACH-WIND-01",
+      "vp_domain": "VP-OPS",
+      "order_status": "PCNF",
+      "has_evidence": false
+    },
+    {
+      "production_order_id": "PO-P1405-04",
+      "project_id": "P-1405",
+      "commitment_id": "COM-P1405-02",
+      "family_id": "THERMAL_GENERATORS",
+      "product_id": "P-THERM-001",
+      "key_resource_id": "MAN-QC-FAT",
+      "vp_domain": "VP-QA",
+      "order_status": "CNF",
+      "has_evidence": false
+    },
+    {
+      "production_order_id": "PO-P1405-05",
+      "project_id": "P-1405",
+      "commitment_id": "COM-P1405-02",
+      "family_id": "THERMAL_GENERATORS",
+      "product_id": "P-THERM-001",
+      "key_resource_id": "MACH-TEST-01",
+      "vp_domain": "VP-OPS",
+      "order_status": "REL",
+      "has_evidence": false
+    },
+    {
+      "production_order_id": "PO-P1398-01",
+      "project_id": "P-1398",
+      "commitment_id": "COM-P1398-01",
+      "family_id": "INDUSTRIAL_GENERATORS",
+      "product_id": "P-IND-001",
+      "key_resource_id": "MACH-ASSY-01",
+      "vp_domain": "VP-OPS",
+      "order_status": "TECO",
+      "has_evidence": true
+    },
+    {
+      "production_order_id": "PO-P1398-02",
+      "project_id": "P-1398",
+      "commitment_id": "COM-P1398-01",
+      "family_id": "INDUSTRIAL_GENERATORS",
+      "product_id": "P-IND-001",
+      "key_resource_id": "MACH-WIND-01",
+      "vp_domain": "VP-OPS",
+      "order_status": "TECO",
+      "has_evidence": true
+    },
+    {
+      "production_order_id": "PO-P1398-03",
+      "project_id": "P-1398",
+      "commitment_id": "COM-P1398-01",
+      "family_id": "INDUSTRIAL_GENERATORS",
+      "product_id": "P-IND-001",
+      "key_resource_id": "MACH-TEST-01",
+      "vp_domain": "VP-OPS",
+      "order_status": "CNF",
+      "has_evidence": false
+    },
+    {
+      "production_order_id": "PO-P1412-01",
+      "project_id": "P-1412",
+      "commitment_id": "COM-P1412-01",
+      "family_id": "WIND_TURBINES",
+      "product_id": "P-WIND-001",
+      "key_resource_id": "MAT-NACELLE-1412",
+      "vp_domain": "VP-SUPPLY",
+      "order_status": "TECO",
+      "has_evidence": true
+    },
+    {
+      "production_order_id": "PO-P1412-02",
+      "project_id": "P-1412",
+      "commitment_id": "COM-P1412-01",
+      "family_id": "WIND_TURBINES",
+      "product_id": "P-WIND-001",
+      "key_resource_id": "METH-ENG-BOM",
+      "vp_domain": "VP-ENG",
+      "order_status": "TECO",
+      "has_evidence": false
+    },
+    {
+      "production_order_id": "PO-P1412-03",
+      "project_id": "P-1412",
+      "commitment_id": "COM-P1412-01",
+      "family_id": "WIND_TURBINES",
+      "product_id": "P-WIND-001",
+      "key_resource_id": "MACH-TEST-01",
+      "vp_domain": "VP-OPS",
+      "order_status": "PCNF",
+      "has_evidence": false
+    },
+    {
+      "production_order_id": "PO-P1395-01",
+      "project_id": "P-1395",
+      "commitment_id": "COM-P1395-01",
+      "family_id": "THERMAL_GENERATORS",
+      "product_id": "P-THERM-002",
+      "key_resource_id": "MACH-ASSY-01",
+      "vp_domain": "VP-OPS",
+      "order_status": "TECO",
+      "has_evidence": true
+    },
+    {
+      "production_order_id": "PO-P1395-02",
+      "project_id": "P-1395",
+      "commitment_id": "COM-P1395-01",
+      "family_id": "THERMAL_GENERATORS",
+      "product_id": "P-THERM-002",
+      "key_resource_id": "MACH-TEST-01",
+      "vp_domain": "VP-OPS",
+      "order_status": "TECO",
+      "has_evidence": true
+    },
+    {
+      "production_order_id": "PO-P1401-01",
+      "project_id": "P-1401",
+      "commitment_id": "COM-P1401-01",
+      "family_id": "HYDRO_GENERATORS",
+      "product_id": "P-HYDRO-001",
+      "key_resource_id": "FIN-TREASURY-POOL",
+      "vp_domain": "VP-FIN",
+      "order_status": "PCNF",
+      "has_evidence": false
+    },
+    {
+      "production_order_id": "PO-MOTOR-01",
+      "project_id": "PRJ-MOTOR-01",
+      "commitment_id": "COM-MOTOR-01",
+      "family_id": "MOTORS",
+      "product_id": "P-MOTOR-001",
+      "key_resource_id": "MACH-WIND-01",
+      "vp_domain": "VP-OPS",
+      "order_status": "TECO",
+      "has_evidence": true
+    },
+    {
+      "production_order_id": "PO-BUSD-01",
+      "project_id": "PRJ-BUSD-01",
+      "commitment_id": "COM-BUSD-01",
+      "family_id": "BUSDuct",
+      "product_id": "P-BUSD-001",
+      "key_resource_id": "MACH-TEST-01",
+      "vp_domain": "VP-OPS",
+      "order_status": "TECO",
+      "has_evidence": true
+    }
+  ]
+}

@@ -1,0 +1,500 @@
+{
+  "catalog": {
+    "version": "34.0.0",
+    "chain_order": [
+      "key_resource_id",
+      "m5_type",
+      "production_order_id",
+      "commitment_id",
+      "issue_type_code",
+      "issue_effect_code",
+      "order_impact_code",
+      "solution_code",
+      "routing_decision"
+    ],
+    "m5_types": {
+      "MACHINE": {
+        "label_fa": "ماشین‌آلات و تجهیزات (Machine)",
+        "label_en": "Machine & Equipment",
+        "color": "var(--warning)",
+        "resources": [
+          "MACH-TEST-01",
+          "MACH-ASSY-01",
+          "MACH-WIND-01"
+        ],
+        "standard_issues": [
+          {
+            "code": "M-CH-01",
+            "title": "خرابی ناگهانی یا افت دقت ابزار/ایستگاه",
+            "effects": [
+              {
+                "code": "EFF-M01",
+                "label": "توقف خط یا ایستگاه آزمون",
+                "severity": "CRITICAL",
+                "routing": "ESCALATE_MANAGER",
+                "var_mult": 1.0,
+                "delay_days": 10
+              },
+              {
+                "code": "EFF-M02",
+                "label": "کاهش ظرفیت مؤثر (۴۰٪ تا ۶۰٪)",
+                "severity": "HIGH",
+                "routing": "EXPERT_SELF",
+                "var_mult": 0.6,
+                "delay_days": 4
+              }
+            ],
+            "order_impacts": [
+              {
+                "code": "IMP-PO-STOP",
+                "label": "توقف کامل سفارش و قفل شدن انتقال به CNF/TECO",
+                "status_risk": "BLOCKED",
+                "cost_pct": 12
+              },
+              {
+                "code": "IMP-PO-DELAY",
+                "label": "تأخیر در موعد تحویل سفارش جاری (۴ تا ۱۰ روز)",
+                "status_risk": "DELAYED",
+                "cost_pct": 6
+              }
+            ],
+            "solutions": [
+              {
+                "code": "SOL-M01",
+                "title": "اعزام فوری تیم تعمیرات و کالیبراسیون اضطراری",
+                "owner_level": "EXPERT",
+                "cost_m": 25,
+                "exec_days": 2,
+                "delay_save": 4,
+                "valid_effects": [
+                  "EFF-M02"
+                ]
+              },
+              {
+                "code": "SOL-M02",
+                "title": "شیفت اضافه‌کاری ۲۴ ساعته + انتقال موازی به ایستگاه رزرو",
+                "owner_level": "MANAGER",
+                "cost_m": 120,
+                "exec_days": 5,
+                "delay_save": 9,
+                "valid_effects": [
+                  "EFF-M01",
+                  "EFF-M02"
+                ]
+              }
+            ]
+          },
+          {
+            "code": "M-CH-02",
+            "title": "تراکم صف و تداخل ظرفیت بین دو سفارش ساخت",
+            "effects": [
+              {
+                "code": "EFF-M03",
+                "label": "لَگ انتظار در صف ایستگاه گلوگاه",
+                "severity": "CRITICAL",
+                "routing": "ESCALATE_MANAGER",
+                "var_mult": 0.9,
+                "delay_days": 12
+              },
+              {
+                "code": "EFF-M04",
+                "label": "جابه‌جایی موقت توالی کارگاه",
+                "severity": "MEDIUM",
+                "routing": "EXPERT_SELF",
+                "var_mult": 0.4,
+                "delay_days": 3
+              }
+            ],
+            "order_impacts": [
+              {
+                "code": "IMP-PO-QUEUE",
+                "label": "افزایش زمان انتظار (WIP) و خطر عبور از PNR تعهد",
+                "status_risk": "AT_RISK",
+                "cost_pct": 8
+              },
+              {
+                "code": "IMP-PO-SEQ",
+                "label": "تأخیر خفیف در شروع عملیات بعدی WBS",
+                "status_risk": "MINOR_DELAY",
+                "cost_pct": 3
+              }
+            ],
+            "solutions": [
+              {
+                "code": "SOL-M03",
+                "title": "بازچینی توالی صف و آماده‌سازی پیش از نوبت (SMED)",
+                "owner_level": "EXPERT",
+                "cost_m": 10,
+                "exec_days": 1,
+                "delay_save": 3,
+                "valid_effects": [
+                  "EFF-M04"
+                ]
+              },
+              {
+                "code": "SOL-M04",
+                "title": "برون‌سپاری تست/بالانس یا شیفت فوق‌العاده شبانه",
+                "owner_level": "MANAGER",
+                "cost_m": 110,
+                "exec_days": 6,
+                "delay_save": 10,
+                "valid_effects": [
+                  "EFF-M03"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "MATERIAL": {
+        "label_fa": "متریال و تأمین (Material)",
+        "label_en": "Material & Supply",
+        "color": "var(--purple)",
+        "resources": [
+          "MAT-STATOR-C117",
+          "MAT-NACELLE-1412"
+        ],
+        "standard_issues": [
+          {
+            "code": "MAT-CH-01",
+            "title": "کسری موجودی یا تأخیر تأمین‌کننده در تحویل قطعه/ورق",
+            "effects": [
+              {
+                "code": "EFF-MT01",
+                "label": "توقف مونتاژ به دلیل نبود قطعه اصلی",
+                "severity": "CRITICAL",
+                "routing": "ESCALATE_MANAGER",
+                "var_mult": 1.1,
+                "delay_days": 14
+              },
+              {
+                "code": "EFF-MT02",
+                "label": "کسری جزئی قابل جبران با جایگزینی انبار",
+                "severity": "MEDIUM",
+                "routing": "EXPERT_SELF",
+                "var_mult": 0.4,
+                "delay_days": 3
+              }
+            ],
+            "order_impacts": [
+              {
+                "code": "IMP-PO-HOLD",
+                "label": "توقف ثبت مصرف BOM و افت شدید SPI",
+                "status_risk": "BLOCKED",
+                "cost_pct": 15
+              },
+              {
+                "code": "IMP-PO-PART",
+                "label": "تأخیر در تکمیل مرحله PCNF",
+                "status_risk": "DELAYED",
+                "cost_pct": 5
+              }
+            ],
+            "solutions": [
+              {
+                "code": "SOL-MT01",
+                "title": "تخصیص از موجودی رزرو انبار یا تهاتر داخلی",
+                "owner_level": "EXPERT",
+                "cost_m": 15,
+                "exec_days": 2,
+                "delay_save": 3,
+                "valid_effects": [
+                  "EFF-MT02"
+                ]
+              },
+              {
+                "code": "SOL-MT02",
+                "title": "خرید اضطراری از تأمین‌کننده پشتیبان با مجوز معاونت",
+                "owner_level": "MANAGER",
+                "cost_m": 180,
+                "exec_days": 5,
+                "delay_save": 12,
+                "valid_effects": [
+                  "EFF-MT01",
+                  "EFF-MT02"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "MANPOWER": {
+        "label_fa": "نیروی انسانی متخصص (Manpower)",
+        "label_en": "Manpower & Skills",
+        "color": "var(--accent)",
+        "resources": [
+          "MAN-QC-FAT"
+        ],
+        "standard_issues": [
+          {
+            "code": "MP-CH-01",
+            "title": "کمبود نیروی متخصص یا ناظر کیفیت (QC/FAT)",
+            "effects": [
+              {
+                "code": "EFF-MP01",
+                "label": "عدم امکان صدور گواهی شاهد و بستن TECO",
+                "severity": "HIGH",
+                "routing": "ESCALATE_MANAGER",
+                "var_mult": 0.85,
+                "delay_days": 8
+              },
+              {
+                "code": "EFF-MP02",
+                "label": "کندی سرعت بازرسی روزانه",
+                "severity": "MEDIUM",
+                "routing": "EXPERT_SELF",
+                "var_mult": 0.35,
+                "delay_days": 2
+              }
+            ],
+            "order_impacts": [
+              {
+                "code": "IMP-PO-NOEVID",
+                "label": "قفل شدن شاهد کارگاهی و ۰٪ ماندن پیشرفت معتبر TECO",
+                "status_risk": "EVIDENCE_LOCKED",
+                "cost_pct": 7
+              },
+              {
+                "code": "IMP-PO-SLOW",
+                "label": "افزایش ساعت واقعی کار نسبت به استاندارد",
+                "status_risk": "COST_DRIFT",
+                "cost_pct": 4
+              }
+            ],
+            "solutions": [
+              {
+                "code": "SOL-MP01",
+                "title": "بازتوزیع برنامه بازرسی تیم داخلی در همان شیفت",
+                "owner_level": "EXPERT",
+                "cost_m": 8,
+                "exec_days": 1,
+                "delay_save": 2,
+                "valid_effects": [
+                  "EFF-MP02"
+                ]
+              },
+              {
+                "code": "SOL-MP02",
+                "title": "تخصیص تیم کمکی بازرسی یا اضافه‌کاری تخصصی",
+                "owner_level": "MANAGER",
+                "cost_m": 65,
+                "exec_days": 3,
+                "delay_save": 7,
+                "valid_effects": [
+                  "EFF-MP01"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "METHOD": {
+        "label_fa": "روش‌ها، مهندسی و BOM (Method)",
+        "label_en": "Method & Engineering",
+        "color": "var(--text-secondary)",
+        "resources": [
+          "METH-ENG-BOM"
+        ],
+        "standard_issues": [
+          {
+            "code": "ME-CH-01",
+            "title": "عدم انطباق نقشه، دستورالعمل تست یا BOM",
+            "effects": [
+              {
+                "code": "EFF-ME01",
+                "label": "نیاز به اصلاح مهندسی (ECN) و دوباره‌کاری",
+                "severity": "HIGH",
+                "routing": "ESCALATE_MANAGER",
+                "var_mult": 0.8,
+                "delay_days": 9
+              },
+              {
+                "code": "EFF-ME02",
+                "label": "ابهام جزئی در مستندات آزمون",
+                "severity": "MEDIUM",
+                "routing": "EXPERT_SELF",
+                "var_mult": 0.3,
+                "delay_days": 2
+              }
+            ],
+            "order_impacts": [
+              {
+                "code": "IMP-PO-REWORK",
+                "label": "احتمال ایجاد سفارش دوباره‌کاری و هزینه COPQ",
+                "status_risk": "REWORK_RISK",
+                "cost_pct": 11
+              },
+              {
+                "code": "IMP-PO-DOC",
+                "label": "تأخیر کوتاه در تکمیل پرونده کیفی",
+                "status_risk": "DOC_PENDING",
+                "cost_pct": 2
+              }
+            ],
+            "solutions": [
+              {
+                "code": "SOL-ME01",
+                "title": "تکمیل و شفاف‌سازی دستورالعمل تست با تأیید کارشناس ارشد",
+                "owner_level": "EXPERT",
+                "cost_m": 5,
+                "exec_days": 1,
+                "delay_save": 2,
+                "valid_effects": [
+                  "EFF-ME02"
+                ]
+              },
+              {
+                "code": "SOL-ME02",
+                "title": "صدور سریع ECN رسمی و تأمین بودجه اصلاحیه",
+                "owner_level": "MANAGER",
+                "cost_m": 75,
+                "exec_days": 4,
+                "delay_save": 8,
+                "valid_effects": [
+                  "EFF-ME01"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "MONEY": {
+        "label_fa": "مالی، نقدینگی و خزانه (Money)",
+        "label_en": "Money & Treasury",
+        "color": "var(--danger)",
+        "resources": [
+          "FIN-TREASURY-POOL"
+        ],
+        "standard_issues": [
+          {
+            "code": "MN-CH-01",
+            "title": "لَگ تخصیص نقدینگی یا محدودیت اعتبار اسنادی (LC)",
+            "effects": [
+              {
+                "code": "EFF-MN01",
+                "label": "توقف خرید خارجی یا پرداخت پیمانکار اصلی",
+                "severity": "CRITICAL",
+                "routing": "ESCALATE_MANAGER",
+                "var_mult": 1.2,
+                "delay_days": 16
+              },
+              {
+                "code": "EFF-MN02",
+                "label": "تأخیر کوتاه در تسویه خرد کارگاهی",
+                "severity": "MEDIUM",
+                "routing": "EXPERT_SELF",
+                "var_mult": 0.4,
+                "delay_days": 3
+              }
+            ],
+            "order_impacts": [
+              {
+                "code": "IMP-PO-CASH",
+                "label": "افزایش هزینه خواب سرمایه (۳۶٪ سالانه) و ریسک توقف سفارش",
+                "status_risk": "CASH_STALLED",
+                "cost_pct": 14
+              },
+              {
+                "code": "IMP-PO-PETTY",
+                "label": "کندی تأمین مصرفی‌های کوچک سفارش",
+                "status_risk": "MINOR_DELAY",
+                "cost_pct": 2
+              }
+            ],
+            "solutions": [
+              {
+                "code": "SOL-MN01",
+                "title": "استفاده از تنخواه جاری کارگاه برای رفع توقف خرد",
+                "owner_level": "EXPERT",
+                "cost_m": 12,
+                "exec_days": 1,
+                "delay_save": 3,
+                "valid_effects": [
+                  "EFF-MN02"
+                ]
+              },
+              {
+                "code": "SOL-MN02",
+                "title": "تهاتر مالی، تخصیص اولویت‌دار خزانه یا اعتبار اضطراری",
+                "owner_level": "MANAGER",
+                "cost_m": 150,
+                "exec_days": 5,
+                "delay_save": 14,
+                "valid_effects": [
+                  "EFF-MN01"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "scenario_id": "SCN-5M-01",
+      "key_resource_id": "MACH-TEST-01",
+      "m5_type": "MACHINE",
+      "production_order_id": "PO-P1405-05",
+      "commitment_id": "COM-P1405-01",
+      "issue_type_code": "M-CH-02",
+      "issue_effect_code": "EFF-M03",
+      "order_impact_code": "IMP-PO-QUEUE",
+      "solution_code": "SOL-M04",
+      "routing_decision": "ESCALATE_MANAGER",
+      "status": "ESCALATED"
+    },
+    {
+      "scenario_id": "SCN-5M-02",
+      "key_resource_id": "MACH-ASSY-01",
+      "m5_type": "MACHINE",
+      "production_order_id": "PO-P1405-01",
+      "commitment_id": "COM-P1405-01",
+      "issue_type_code": "M-CH-01",
+      "issue_effect_code": "EFF-M02",
+      "order_impact_code": "IMP-PO-DELAY",
+      "solution_code": "SOL-M01",
+      "routing_decision": "EXPERT_SELF",
+      "status": "RESOLVED_BY_EXPERT"
+    },
+    {
+      "scenario_id": "SCN-5M-03",
+      "key_resource_id": "MAT-STATOR-C117",
+      "m5_type": "MATERIAL",
+      "production_order_id": "PO-P1405-02",
+      "commitment_id": "COM-P1405-01",
+      "issue_type_code": "MAT-CH-01",
+      "issue_effect_code": "EFF-MT01",
+      "order_impact_code": "IMP-PO-HOLD",
+      "solution_code": "SOL-MT02",
+      "routing_decision": "ESCALATE_MANAGER",
+      "status": "ESCALATED"
+    },
+    {
+      "scenario_id": "SCN-5M-04",
+      "key_resource_id": "MAN-QC-FAT",
+      "m5_type": "MANPOWER",
+      "production_order_id": "PO-P1405-04",
+      "commitment_id": "COM-P1405-02",
+      "issue_type_code": "MP-CH-01",
+      "issue_effect_code": "EFF-MP01",
+      "order_impact_code": "IMP-PO-NOEVID",
+      "solution_code": "SOL-MP02",
+      "routing_decision": "ESCALATE_MANAGER",
+      "status": "ESCALATED"
+    },
+    {
+      "scenario_id": "SCN-5M-05",
+      "key_resource_id": "METH-ENG-BOM",
+      "m5_type": "METHOD",
+      "production_order_id": "PO-P1412-02",
+      "commitment_id": "COM-P1412-01",
+      "issue_type_code": "ME-CH-01",
+      "issue_effect_code": "EFF-ME02",
+      "order_impact_code": "IMP-PO-DOC",
+      "solution_code": "SOL-ME01",
+      "routing_decision": "EXPERT_SELF",
+      "status": "RESOLVED_BY_EXPERT"
+    }
+  ]
+}

@@ -1,0 +1,2901 @@
+{
+  "schema_version": "42.0.0",
+  "exported_at": "2026-12-20T10:25:00Z",
+  "storage_engine": "SQLite (/api/workspace/legacy) + IndexedDB + localStorage",
+  "tables": {
+    "wbs_orders": [
+      {
+        "wbs_id": "WBS-P1405-10",
+        "project_id": "P-1405",
+        "product_id": "P-THERM-001",
+        "family_id": "THERMAL_GENERATORS",
+        "wbs_name_fa": "ساخت پوسته و هسته استاتور ۳۲۵ مگاوات",
+        "wbs_weight_pct": 25.0,
+        "activity_id": "ACT-P1405-101",
+        "activity_name_fa": "ماشین‌کاری پوسته و ورق‌چینی هسته استاتور",
+        "component_id": "COMP-P1405-01-CORE",
+        "component_name_fa": "پوسته و هسته لمینیت استاتور",
+        "production_order_id": "PO-P1405-01",
+        "order_status": "TECO",
+        "has_evidence": true,
+        "evidence_ref": "سند انبار + گواهی بازرسی ابعادی و مغناطیسی",
+        "plan_progress_pct": 100.0,
+        "bom_qty": 1,
+        "routing_std_hours": 180,
+        "routing_actual_hours": 175,
+        "bom_plan_cost_m": 195.0,
+        "routing_plan_cost_m": 75.0,
+        "actual_cost_m": 326.0,
+        "settled_after_teco": true,
+        "contract_value_share_m": 412.5,
+        "cash_milestone_m": 220.0,
+        "delay_days": 16,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": null,
+        "key_resource_id": "MACH-ASSY-01",
+        "vp_domain": "VP-OPS",
+        "commitment_id": "COM-P1405-01",
+        "sanctions_risk_driver_fa": "تحریم ورق سیلیکونی و افزایش نرخ ارز",
+        "economic_risk_level": "HIGH"
+      },
+      {
+        "wbs_id": "WBS-P1405-20",
+        "project_id": "P-1405",
+        "product_id": "P-THERM-001",
+        "family_id": "THERMAL_GENERATORS",
+        "wbs_name_fa": "تأمین و مونتاژ شینه‌ها و قطعه بحرانی C-117",
+        "wbs_weight_pct": 20.0,
+        "activity_id": "ACT-P1405-102",
+        "activity_name_fa": "سیم‌پیچی میله‌ای استاتور و عایق‌کاری VPI",
+        "component_id": "COMP-P1405-02-WIND",
+        "component_name_fa": "کویل‌های استاتور و قطعه C-117",
+        "production_order_id": "PO-P1405-02",
+        "order_status": "TECO",
+        "has_evidence": true,
+        "evidence_ref": "گواهی VPI + لاگ برق کوره پخت",
+        "plan_progress_pct": 100.0,
+        "bom_qty": 2,
+        "routing_std_hours": 140,
+        "routing_actual_hours": 148,
+        "bom_plan_cost_m": 160.0,
+        "routing_plan_cost_m": 62.0,
+        "actual_cost_m": 274.0,
+        "settled_after_teco": true,
+        "contract_value_share_m": 330.0,
+        "cash_milestone_m": 185.0,
+        "delay_days": 24,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": "PO-P1405-01",
+        "key_resource_id": "MAT-STATOR-C117",
+        "vp_domain": "VP-SUPPLY",
+        "commitment_id": "COM-P1405-01",
+        "sanctions_risk_driver_fa": "تأخیر گشایش LC و ترخیص گمرکی عایق",
+        "economic_risk_level": "HIGH"
+      },
+      {
+        "wbs_id": "WBS-P1405-30",
+        "project_id": "P-1405",
+        "product_id": "P-THERM-001",
+        "family_id": "THERMAL_GENERATORS",
+        "wbs_name_fa": "ساخت و ماشین‌کاری شفت و بدنه روتور",
+        "wbs_weight_pct": 25.0,
+        "activity_id": "ACT-P1405-103",
+        "activity_name_fa": "شیارزنی و سیم‌پیچی روتور توربینی",
+        "component_id": "COMP-P1405-03-ROTOR",
+        "component_name_fa": "مجموعه روتور و رینگ‌های نگهدارنده",
+        "production_order_id": "PO-P1405-03",
+        "order_status": "PCNF",
+        "has_evidence": false,
+        "evidence_ref": "در حال سیم‌پیچی روتور (تأیید جزئی عملیات)",
+        "plan_progress_pct": 90.0,
+        "bom_qty": 1,
+        "routing_std_hours": 210,
+        "routing_actual_hours": 155,
+        "bom_plan_cost_m": 225.0,
+        "routing_plan_cost_m": 85.0,
+        "actual_cost_m": 248.0,
+        "settled_after_teco": false,
+        "contract_value_share_m": 412.5,
+        "cash_milestone_m": 230.0,
+        "delay_days": 34,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": "PO-P1405-02",
+        "key_resource_id": "MACH-WIND-01",
+        "vp_domain": "VP-OPS",
+        "commitment_id": "COM-P1405-01",
+        "sanctions_risk_driver_fa": "کسری سیم مسی کلاس H و نوسان تأمین",
+        "economic_risk_level": "CRITICAL"
+      },
+      {
+        "wbs_id": "WBS-P1405-40",
+        "project_id": "P-1405",
+        "product_id": "P-THERM-001",
+        "family_id": "THERMAL_GENERATORS",
+        "wbs_name_fa": "سیستم تحریک، یاتاقان‌ها و خنک‌کاری هیدروژنی",
+        "wbs_weight_pct": 15.0,
+        "activity_id": "ACT-P1405-104",
+        "activity_name_fa": "مونتاژ سیستم خنک‌کن و یاتاقان‌های پایه",
+        "component_id": "COMP-P1405-04-COOL",
+        "component_name_fa": "مجموعه مبدل حرارتی و سیستم تحریک",
+        "production_order_id": "PO-P1405-04",
+        "order_status": "CNF",
+        "has_evidence": false,
+        "evidence_ref": "تکمیل مونتاژ؛ در انتظار تست فشار هیدروژن",
+        "plan_progress_pct": 95.0,
+        "bom_qty": 1,
+        "routing_std_hours": 95,
+        "routing_actual_hours": 92,
+        "bom_plan_cost_m": 125.0,
+        "routing_plan_cost_m": 50.0,
+        "actual_cost_m": 186.0,
+        "settled_after_teco": false,
+        "contract_value_share_m": 247.5,
+        "cash_milestone_m": 145.0,
+        "delay_days": 22,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": "PO-P1405-02",
+        "key_resource_id": "MAN-QC-FAT",
+        "vp_domain": "VP-QA",
+        "commitment_id": "COM-P1405-02",
+        "sanctions_risk_driver_fa": "تأخیر ناظر کیفی و تجهیزات تست عایقی",
+        "economic_risk_level": "HIGH"
+      },
+      {
+        "wbs_id": "WBS-P1405-50",
+        "project_id": "P-1405",
+        "product_id": "P-THERM-001",
+        "family_id": "THERMAL_GENERATORS",
+        "wbs_name_fa": "آزمون نهایی کارخانه‌ای (FAT) و بالانس سرعت بالا",
+        "wbs_weight_pct": 15.0,
+        "activity_id": "ACT-P1405-105",
+        "activity_name_fa": "تست اتصال کوتاه، مدار باز و بالانس دینامیکی",
+        "component_id": "COMP-P1405-05-FAT",
+        "component_name_fa": "ژنراتور نهایی تست‌شده ۳۲۵ مگاوات",
+        "production_order_id": "PO-P1405-05",
+        "order_status": "REL",
+        "has_evidence": false,
+        "evidence_ref": "در صف ایستگاه آزمون MACH-TEST-01",
+        "plan_progress_pct": 55.0,
+        "bom_qty": 1,
+        "routing_std_hours": 80,
+        "routing_actual_hours": 20,
+        "bom_plan_cost_m": 115.0,
+        "routing_plan_cost_m": 48.0,
+        "actual_cost_m": 92.0,
+        "settled_after_teco": false,
+        "contract_value_share_m": 247.5,
+        "cash_milestone_m": 150.0,
+        "delay_days": 42,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": "PO-P1405-03",
+        "key_resource_id": "MACH-TEST-01",
+        "vp_domain": "VP-OPS",
+        "commitment_id": "COM-P1405-02",
+        "sanctions_risk_driver_fa": "گلوگاه MACH-TEST-01 و تأخیر قطعات تحریک",
+        "economic_risk_level": "CRITICAL"
+      },
+      {
+        "wbs_id": "WBS-P1398-10",
+        "project_id": "P-1398",
+        "product_id": "P-IND-001",
+        "family_id": "INDUSTRIAL_GENERATORS",
+        "wbs_name_fa": "ساخت بدنه و استاتور ژنراتور صنعتی",
+        "wbs_weight_pct": 40.0,
+        "activity_id": "ACT-P1398-201",
+        "activity_name_fa": "جوشکاری شاسی، ورق‌چینی و سیم‌پیچی استاتور",
+        "component_id": "COMP-P1398-01-STAT",
+        "component_name_fa": "مجموعه استاتور ژنراتور صنعتی",
+        "production_order_id": "PO-P1398-01",
+        "order_status": "TECO",
+        "has_evidence": true,
+        "evidence_ref": "سند انبار + گواهی کنترل کیفیت جوش",
+        "plan_progress_pct": 100.0,
+        "bom_qty": 1,
+        "routing_std_hours": 130,
+        "routing_actual_hours": 136,
+        "bom_plan_cost_m": 210.0,
+        "routing_plan_cost_m": 85.0,
+        "actual_cost_m": 352.0,
+        "settled_after_teco": true,
+        "contract_value_share_m": 460.0,
+        "cash_milestone_m": 260.0,
+        "delay_days": 18,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": null,
+        "key_resource_id": "MACH-ASSY-01",
+        "vp_domain": "VP-OPS",
+        "commitment_id": "COM-P1398-01",
+        "sanctions_risk_driver_fa": "تورم مواد اولیه و هزینه حمل تحریمی",
+        "economic_risk_level": "HIGH"
+      },
+      {
+        "wbs_id": "WBS-P1398-20",
+        "project_id": "P-1398",
+        "product_id": "P-IND-001",
+        "family_id": "INDUSTRIAL_GENERATORS",
+        "wbs_name_fa": "ساخت روتور قطب برجسته و سیستم تحریک",
+        "wbs_weight_pct": 35.0,
+        "activity_id": "ACT-P1398-202",
+        "activity_name_fa": "مونتاژ قطب‌های روتور و بالانس کارگاهی",
+        "component_id": "COMP-P1398-02-ROT",
+        "component_name_fa": "روتور قطب برجسته و اکسایتر",
+        "production_order_id": "PO-P1398-02",
+        "order_status": "TECO",
+        "has_evidence": true,
+        "evidence_ref": "گواهی بالانس و تلمتری جرثقیل انتقال به تست",
+        "plan_progress_pct": 100.0,
+        "bom_qty": 1,
+        "routing_std_hours": 110,
+        "routing_actual_hours": 108,
+        "bom_plan_cost_m": 185.0,
+        "routing_plan_cost_m": 75.0,
+        "actual_cost_m": 314.0,
+        "settled_after_teco": true,
+        "contract_value_share_m": 402.5,
+        "cash_milestone_m": 230.0,
+        "delay_days": 21,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": "PO-P1398-01",
+        "key_resource_id": "MACH-WIND-01",
+        "vp_domain": "VP-OPS",
+        "commitment_id": "COM-P1398-01",
+        "sanctions_risk_driver_fa": "تأخیر قطعات یدکی ماشین‌کاری CNC",
+        "economic_risk_level": "HIGH"
+      },
+      {
+        "wbs_id": "WBS-P1398-30",
+        "project_id": "P-1398",
+        "product_id": "P-IND-001",
+        "family_id": "INDUSTRIAL_GENERATORS",
+        "wbs_name_fa": "آزمون مشترک کارخانه‌ای (FAT) و تحویل",
+        "wbs_weight_pct": 25.0,
+        "activity_id": "ACT-P1398-203",
+        "activity_name_fa": "تست بار کامل در ایستگاه آزمون مشترک",
+        "component_id": "COMP-P1398-03-FAT",
+        "component_name_fa": "ژنراتور صنعتی تست‌شده نهایی",
+        "production_order_id": "PO-P1398-03",
+        "order_status": "CNF",
+        "has_evidence": false,
+        "evidence_ref": "در انتظار رفع تعارض صف ایستگاه MACH-TEST-01",
+        "plan_progress_pct": 95.0,
+        "bom_qty": 1,
+        "routing_std_hours": 65,
+        "routing_actual_hours": 50,
+        "bom_plan_cost_m": 130.0,
+        "routing_plan_cost_m": 55.0,
+        "actual_cost_m": 192.0,
+        "settled_after_teco": false,
+        "contract_value_share_m": 287.5,
+        "cash_milestone_m": 170.0,
+        "delay_days": 29,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": "PO-P1398-02",
+        "key_resource_id": "MACH-TEST-01",
+        "vp_domain": "VP-OPS",
+        "commitment_id": "COM-P1398-01",
+        "sanctions_risk_driver_fa": "تراکم صف آزمون نهایی و تأخیر تسویه کارفرما",
+        "economic_risk_level": "CRITICAL"
+      },
+      {
+        "wbs_id": "WBS-P1412-10",
+        "project_id": "P-1412",
+        "product_id": "P-WIND-001",
+        "family_id": "WIND_TURBINES",
+        "wbs_name_fa": "ساخت و اسمبلی شاسی ناسل و گیربکس ۲.۵ مگاوات",
+        "wbs_weight_pct": 40.0,
+        "activity_id": "ACT-P1412-301",
+        "activity_name_fa": "مونتاژ شاسی اصلی ناسل، گیربکس و ترمز",
+        "component_id": "COMP-P1412-01-NAC",
+        "component_name_fa": "مجموعه ناسل و گیربکس MWT2.5",
+        "production_order_id": "PO-P1412-01",
+        "order_status": "TECO",
+        "has_evidence": true,
+        "evidence_ref": "تأیید مهندسی BOM و گزارش تست گیربکس",
+        "plan_progress_pct": 100.0,
+        "bom_qty": 1,
+        "routing_std_hours": 120,
+        "routing_actual_hours": 115,
+        "bom_plan_cost_m": 175.0,
+        "routing_plan_cost_m": 65.0,
+        "actual_cost_m": 295.0,
+        "settled_after_teco": true,
+        "contract_value_share_m": 340.0,
+        "cash_milestone_m": 195.0,
+        "delay_days": 20,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": null,
+        "key_resource_id": "MAT-NACELLE-1412",
+        "vp_domain": "VP-SUPPLY",
+        "commitment_id": "COM-P1412-01",
+        "sanctions_risk_driver_fa": "افزایش بهای مگنت و بلبرینگ وارداتی",
+        "economic_risk_level": "HIGH"
+      },
+      {
+        "wbs_id": "WBS-P1412-20",
+        "project_id": "P-1412",
+        "product_id": "P-WIND-001",
+        "family_id": "WIND_TURBINES",
+        "wbs_name_fa": "ساخت هاب روتور و سیستم تغییر زاویه پره (Pitch)",
+        "wbs_weight_pct": 35.0,
+        "activity_id": "ACT-P1412-302",
+        "activity_name_fa": "اسمبلی هاب چدنی و عملگرهای Pitch",
+        "component_id": "COMP-P1412-02-HUB",
+        "component_name_fa": "مجموعه هاب و سیستم کنترل پره",
+        "production_order_id": "PO-P1412-02",
+        "order_status": "TECO",
+        "has_evidence": false,
+        "evidence_ref": "TECO فنی ثبت شده؛ منتظر تأییدیه بازرسی نهایی",
+        "plan_progress_pct": 100.0,
+        "bom_qty": 1,
+        "routing_std_hours": 95,
+        "routing_actual_hours": 104,
+        "bom_plan_cost_m": 155.0,
+        "routing_plan_cost_m": 55.0,
+        "actual_cost_m": 238.0,
+        "settled_after_teco": false,
+        "contract_value_share_m": 297.5,
+        "cash_milestone_m": 175.0,
+        "delay_days": 31,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": "PO-P1412-01",
+        "key_resource_id": "METH-ENG-BOM",
+        "vp_domain": "VP-ENG",
+        "commitment_id": "COM-P1412-01",
+        "sanctions_risk_driver_fa": "قفل شاهد کارگاهی و کسری سنسور تحریمی",
+        "economic_risk_level": "CRITICAL"
+      },
+      {
+        "wbs_id": "WBS-P1412-30",
+        "project_id": "P-1412",
+        "product_id": "P-WIND-001",
+        "family_id": "WIND_TURBINES",
+        "wbs_name_fa": "ساخت ژنراتور بادی و تابلو مبدل قدرت",
+        "wbs_weight_pct": 25.0,
+        "activity_id": "ACT-P1412-303",
+        "activity_name_fa": "سیم‌پیچی ژنراتور بادی و تست مبدل",
+        "component_id": "COMP-P1412-03-GEN",
+        "component_name_fa": "ژنراتور بادی ۲.۵ مگاوات و اینورتر",
+        "production_order_id": "PO-P1412-03",
+        "order_status": "PCNF",
+        "has_evidence": false,
+        "evidence_ref": "در حال مونتاژ نهایی تابلو قدرت",
+        "plan_progress_pct": 80.0,
+        "bom_qty": 1,
+        "routing_std_hours": 75,
+        "routing_actual_hours": 52,
+        "bom_plan_cost_m": 110.0,
+        "routing_plan_cost_m": 42.0,
+        "actual_cost_m": 118.0,
+        "settled_after_teco": false,
+        "contract_value_share_m": 212.5,
+        "cash_milestone_m": 125.0,
+        "delay_days": 38,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": "PO-P1412-02",
+        "key_resource_id": "MACH-TEST-01",
+        "vp_domain": "VP-OPS",
+        "commitment_id": "COM-P1412-01",
+        "sanctions_risk_driver_fa": "تأخیر واردات اینورتر و نوسان ارز",
+        "economic_risk_level": "CRITICAL"
+      },
+      {
+        "wbs_id": "WBS-P1395-10",
+        "project_id": "P-1395",
+        "product_id": "P-THERM-002",
+        "family_id": "THERMAL_GENERATORS",
+        "wbs_name_fa": "ساخت استاتور و روتور ژنراتور MGG63-SA2",
+        "wbs_weight_pct": 60.0,
+        "activity_id": "ACT-P1395-401",
+        "activity_name_fa": "تولید و مونتاژ هسته، کویل‌ها و روتور ۲۳۸ مگاوات",
+        "component_id": "COMP-P1395-01-ASSY",
+        "component_name_fa": "مجموعه اصلی استاتور و روتور MGG63",
+        "production_order_id": "PO-P1395-01",
+        "order_status": "TECO",
+        "has_evidence": true,
+        "evidence_ref": "گواهی کنترل کیفیت و لاگ کارگاهی",
+        "plan_progress_pct": 100.0,
+        "bom_qty": 1,
+        "routing_std_hours": 240,
+        "routing_actual_hours": 232,
+        "bom_plan_cost_m": 180.0,
+        "routing_plan_cost_m": 75.0,
+        "actual_cost_m": 304.0,
+        "settled_after_teco": true,
+        "contract_value_share_m": 372.0,
+        "cash_milestone_m": 215.0,
+        "delay_days": 14,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": null,
+        "key_resource_id": "MACH-ASSY-01",
+        "vp_domain": "VP-OPS",
+        "commitment_id": "COM-P1395-01",
+        "sanctions_risk_driver_fa": "افزایش نرخ دستمزد تخصصی و مواد مصرفی",
+        "economic_risk_level": "MEDIUM"
+      },
+      {
+        "wbs_id": "WBS-P1395-20",
+        "project_id": "P-1395",
+        "product_id": "P-THERM-002",
+        "family_id": "THERMAL_GENERATORS",
+        "wbs_name_fa": "آزمون FAT و آماده‌سازی حمل نیروگاهی",
+        "wbs_weight_pct": 40.0,
+        "activity_id": "ACT-P1395-402",
+        "activity_name_fa": "تست نهایی و صدور گواهی تحویل کارفرما",
+        "component_id": "COMP-P1395-02-FAT",
+        "component_name_fa": "ژنراتور تکمیل‌شده آماده بارگیری",
+        "production_order_id": "PO-P1395-02",
+        "order_status": "CNF",
+        "has_evidence": false,
+        "evidence_ref": "صورت‌جلسه FAT و بارنامه خروج",
+        "plan_progress_pct": 100.0,
+        "bom_qty": 1,
+        "routing_std_hours": 90,
+        "routing_actual_hours": 88,
+        "bom_plan_cost_m": 115.0,
+        "routing_plan_cost_m": 50.0,
+        "actual_cost_m": 176.0,
+        "settled_after_teco": false,
+        "contract_value_share_m": 248.0,
+        "cash_milestone_m": 155.0,
+        "delay_days": 23,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": "PO-P1395-01",
+        "key_resource_id": "MACH-TEST-01",
+        "vp_domain": "VP-OPS",
+        "commitment_id": "COM-P1395-01",
+        "sanctions_risk_driver_fa": "تأخیر تأییدیه کارفرما و تسویه قسط نهایی",
+        "economic_risk_level": "HIGH"
+      },
+      {
+        "wbs_id": "WBS-P1401-10",
+        "project_id": "P-1401",
+        "product_id": "P-HYDRO-001",
+        "family_id": "HYDRO_GENERATORS",
+        "wbs_name_fa": "بازسازی و سیم‌پیچی ژنراتور برق‌آبی MGH61",
+        "wbs_weight_pct": 100.0,
+        "activity_id": "ACT-P1401-501",
+        "activity_name_fa": "تعمیرات اساسی استاتور و تست عایقی",
+        "component_id": "COMP-P1401-01-HYD",
+        "component_name_fa": "مجموعه استاتور و قطب‌های برق‌آبی",
+        "production_order_id": "PO-P1401-01",
+        "order_status": "PCNF",
+        "has_evidence": false,
+        "evidence_ref": "تأخیر تخصیص نقدینگی خرید مس عایق",
+        "plan_progress_pct": 85.0,
+        "bom_qty": 1,
+        "routing_std_hours": 150,
+        "routing_actual_hours": 95,
+        "bom_plan_cost_m": 175.0,
+        "routing_plan_cost_m": 65.0,
+        "actual_cost_m": 196.0,
+        "settled_after_teco": false,
+        "contract_value_share_m": 340.0,
+        "cash_milestone_m": 210.0,
+        "delay_days": 45,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": null,
+        "key_resource_id": "FIN-TREASURY-POOL",
+        "vp_domain": "VP-FIN",
+        "commitment_id": "COM-P1401-01",
+        "sanctions_risk_driver_fa": "توقف ترخیص گمرکی، لَگ خزانه و خواب سرمایه",
+        "economic_risk_level": "CRITICAL"
+      },
+      {
+        "wbs_id": "WBS-MOTOR-10",
+        "project_id": "PRJ-MOTOR-01",
+        "product_id": "P-MOTOR-001",
+        "family_id": "MOTORS",
+        "wbs_name_fa": "ساخت الکتروموتور کششی و صنعتی",
+        "wbs_weight_pct": 100.0,
+        "activity_id": "ACT-MOTOR-601",
+        "activity_name_fa": "مونتاژ روتور قفس سنجابی و تست روتین",
+        "component_id": "COMP-MOTOR-01-ASM",
+        "component_name_fa": "مجموعه الکتروموتور صنعتی تکمیل‌شده",
+        "production_order_id": "PO-MOTOR-01",
+        "order_status": "CNF",
+        "has_evidence": false,
+        "evidence_ref": "گواهی تست روتین و تحویل انبار محصول",
+        "plan_progress_pct": 100.0,
+        "bom_qty": 4,
+        "routing_std_hours": 80,
+        "routing_actual_hours": 76,
+        "bom_plan_cost_m": 100.0,
+        "routing_plan_cost_m": 42.0,
+        "actual_cost_m": 152.0,
+        "settled_after_teco": false,
+        "contract_value_share_m": 210.0,
+        "cash_milestone_m": 125.0,
+        "delay_days": 19,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": null,
+        "key_resource_id": "MACH-WIND-01",
+        "vp_domain": "VP-OPS",
+        "commitment_id": "COM-MOTOR-01",
+        "sanctions_risk_driver_fa": "تورم ورق دینامو و تأخیر آزمون بار کامل",
+        "economic_risk_level": "HIGH"
+      },
+      {
+        "wbs_id": "WBS-BUSD-10",
+        "project_id": "PRJ-BUSD-01",
+        "product_id": "P-BUSD-001",
+        "family_id": "BUSDuct",
+        "wbs_name_fa": "ساخت و تست باس‌داکت فاز مجزا (IPBD)",
+        "wbs_weight_pct": 100.0,
+        "activity_id": "ACT-BUSD-701",
+        "activity_name_fa": "جوشکاری آلومینیوم، عایق‌کاری و تست ولتاژ بالا",
+        "component_id": "COMP-BUSD-01-IPBD",
+        "component_name_fa": "مجموعه باس‌داکت نیروگاهی IPBD",
+        "production_order_id": "PO-BUSD-01",
+        "order_status": "CNF",
+        "has_evidence": false,
+        "evidence_ref": "گواهی تست HV و بارگیری",
+        "plan_progress_pct": 100.0,
+        "bom_qty": 1,
+        "routing_std_hours": 70,
+        "routing_actual_hours": 68,
+        "bom_plan_cost_m": 90.0,
+        "routing_plan_cost_m": 34.0,
+        "actual_cost_m": 134.0,
+        "settled_after_teco": false,
+        "contract_value_share_m": 180.0,
+        "cash_milestone_m": 110.0,
+        "delay_days": 17,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": null,
+        "key_resource_id": "MACH-TEST-01",
+        "vp_domain": "VP-OPS",
+        "commitment_id": "COM-BUSD-01",
+        "sanctions_risk_driver_fa": "نوسان قیمت شمش آلومینیوم و مس",
+        "economic_risk_level": "MEDIUM"
+      }
+    ],
+    "issues": [],
+    "solutions": [],
+    "executions": [
+      {
+        "exec_id": "EXE-37-01",
+        "issue_id": "ISS-101",
+        "solution_id": "SOL-104",
+        "solution_code": "SOL-M04",
+        "solution_title": "شیفت اضافه‌کاری ۲۴ ساعته ایستگاه MACH-TEST-01 + آماده‌سازی موازی FAT",
+        "project_id": "P-1405",
+        "commitment_id": "COM-P1405-01",
+        "production_order_id": "PO-P1405-05",
+        "impacted_resource_id": "MACH-TEST-01",
+        "root_5m_domain": "MACHINE",
+        "approved_by_role": "CEO",
+        "approved_by_fa": "مدیرعامل (مهندس قاسمی)",
+        "assigned_expert": "مهندس حمید علوی",
+        "status": "IN_PROGRESS",
+        "progress_pct": 65,
+        "actual_cost_m": 82,
+        "actual_days": 4,
+        "evidence_ref": "گزارش شیفت شب ایستگاه FAT — نوبت ۱ و ۲",
+        "teco_synced": false,
+        "lesson_captured": false,
+        "updated_at": "2026-12-20T08:15:00Z"
+      },
+      {
+        "exec_id": "EXE-37-02",
+        "issue_id": "ISS-102",
+        "solution_id": "SOL-MT02",
+        "solution_code": "SOL-MT02",
+        "solution_title": "تخصیص اضطراری ورق سیلیکونی از انبار پشتیبان با مجوز معاونت تأمین",
+        "project_id": "P-1405",
+        "commitment_id": "COM-P1405-01",
+        "production_order_id": "PO-P1405-02",
+        "impacted_resource_id": "MAT-STATOR-C117",
+        "root_5m_domain": "MATERIAL",
+        "approved_by_role": "MANAGER",
+        "approved_by_fa": "مدیر میانی (مهندس رضایی)",
+        "assigned_expert": "مهندس حمید علوی",
+        "status": "NOT_STARTED",
+        "progress_pct": 0,
+        "actual_cost_m": 0,
+        "actual_days": 0,
+        "evidence_ref": "",
+        "teco_synced": false,
+        "lesson_captured": false,
+        "updated_at": "2026-12-20T08:30:00Z"
+      },
+      {
+        "exec_id": "EXE-37-03",
+        "issue_id": "ISS-5M-205",
+        "solution_id": "SOL-ME01",
+        "solution_code": "SOL-ME01",
+        "solution_title": "تکمیل و شفاف‌سازی دستورالعمل تست با تأیید کارشناس ارشد",
+        "project_id": "P-1412",
+        "commitment_id": "COM-P1412-01",
+        "production_order_id": "PO-P1412-02",
+        "impacted_resource_id": "METH-ENG-BOM",
+        "root_5m_domain": "METHOD",
+        "approved_by_role": "EXPERT",
+        "approved_by_fa": "کارشناس منبع کلیدی (شدت کم)",
+        "assigned_expert": "مهندس حمید علوی",
+        "status": "COMPLETED",
+        "progress_pct": 100,
+        "actual_cost_m": 5,
+        "actual_days": 1,
+        "evidence_ref": "نسخه بازنگری‌شده دستورالعمل FAT-REV4",
+        "teco_synced": true,
+        "lesson_captured": true,
+        "updated_at": "2026-12-19T16:40:00Z"
+      }
+    ],
+    "lessons": [
+      {
+        "lesson_id": "LES-37-01",
+        "source_exec_id": "EXE-37-00",
+        "source_issue_id": "ISS-101",
+        "solution_code": "SOL-M04",
+        "solution_title": "شیفت اضافه‌کاری ۲۴ ساعته + آماده‌سازی موازی FAT",
+        "root_5m_domain": "MACHINE",
+        "key_resource_id": "MACH-TEST-01",
+        "issue_type_code": "M-CH-02",
+        "title": "رزرو پیش‌دستانه ظرفیت MACH-TEST-01 پیش از مرحله CNF",
+        "summary": "برای سفارش‌های بالای ۲۰۰ مگاوات، رزرو ۱۴ روز زودتر و آماده‌سازی موازی کابل‌ها، ۱۰ روز از تأخیر صف FAT کم می‌کند.",
+        "measured_delay_saved": 10,
+        "measured_cost_m": 110,
+        "effectiveness_score": 94,
+        "usage_count": 3,
+        "recommendable": true,
+        "status": "VERIFIED_REUSABLE",
+        "created_at": "2026-12-18T11:00:00Z"
+      },
+      {
+        "lesson_id": "LES-37-02",
+        "source_exec_id": "EXE-37-03",
+        "source_issue_id": "ISS-5M-205",
+        "solution_code": "SOL-ME01",
+        "solution_title": "تکمیل و شفاف‌سازی دستورالعمل تست با تأیید کارشناس ارشد",
+        "root_5m_domain": "METHOD",
+        "key_resource_id": "METH-ENG-BOM",
+        "issue_type_code": "ME-CH-01",
+        "title": "چک‌لیست استاندارد انطباق نقشه پیش از شروع آزمون",
+        "summary": "بازبینی ۲ ساعته نقشه و دستورالعمل تست توسط کارشناس ارشد، جلوی ایجاد COPQ و دوباره‌کاری در مرحله PCNF را می‌گیرد.",
+        "measured_delay_saved": 2,
+        "measured_cost_m": 5,
+        "effectiveness_score": 91,
+        "usage_count": 2,
+        "recommendable": true,
+        "status": "VERIFIED_REUSABLE",
+        "created_at": "2026-12-19T17:00:00Z"
+      },
+      {
+        "lesson_id": "LES-37-03",
+        "source_exec_id": "EXE-37-00B",
+        "source_issue_id": "ISS-102",
+        "solution_code": "SOL-MT02",
+        "solution_title": "خرید اضطراری از تأمین‌کننده پشتیبان با مجوز معاونت",
+        "root_5m_domain": "MATERIAL",
+        "key_resource_id": "MAT-STATOR-C117",
+        "issue_type_code": "MAT-CH-01",
+        "title": "تأمین موازی ورق سیلیکونی از سبد تأمین‌کنندگان گرید B",
+        "summary": "در کسری‌های بحرانی استاتور، فعال‌سازی قرارداد چارچوبی پشتیبان ظرف ۵ روز خط مونتاژ را باز نگه می‌دارد.",
+        "measured_delay_saved": 12,
+        "measured_cost_m": 180,
+        "effectiveness_score": 88,
+        "usage_count": 1,
+        "recommendable": true,
+        "status": "VERIFIED_REUSABLE",
+        "created_at": "2026-12-17T09:20:00Z"
+      }
+    ],
+    "decisions": [],
+    "admin_taxonomy_queue": [],
+    "trend_snapshots": [],
+    "transactions_log": [
+      {
+        "tx_id": "TX-40-INIT-0001",
+        "at": "2026-12-20T10:00:00Z",
+        "role": "system",
+        "entity": "database",
+        "action": "DB_INITIALIZED_V40",
+        "summary": "راه‌اندازی بانک اطلاعاتی یکپارچه PVPT v40 با مبنای فروش ۵,۰۰۰ میلیارد تومان"
+      }
+    ]
+  },
+  "master_data": {
+    "dataset_id": "PARS_MISSION_CONTROL_MVP_BASELINE_001",
+    "version": "0.1.0",
+    "purpose": "Connected demo seed for deterministic commitment/resource simulation",
+    "truth_rule": "Only product-family taxonomy and explicitly sourced product catalogue model names are public-source examples. All projects, commitments, BOMs, operations, resource capacities, dates, stock, costs and scenario values below are DEMO_SYNTHETIC and are not claims about current PARS operations.",
+    "data_classes": [
+      "PUBLIC_VERIFIED",
+      "INTERNAL_VERIFIED",
+      "USER_APPROVED_ASSUMPTION",
+      "DEMO_SYNTHETIC",
+      "UNKNOWN"
+    ],
+    "units": {
+      "time": "hours",
+      "material_quantity": "unit",
+      "money": "billion_toman",
+      "planning_bucket": "day"
+    },
+    "product_families": [
+      {
+        "family_id": "THERMAL_GENERATORS",
+        "label_fa": "ژنراتورهای حرارتی",
+        "label_en": "Thermal generators",
+        "display_order": 1,
+        "data_class": "PUBLIC_VERIFIED"
+      },
+      {
+        "family_id": "HYDRO_GENERATORS",
+        "label_fa": "ژنراتورهای برق‌آبی",
+        "label_en": "Hydro generators",
+        "display_order": 2,
+        "data_class": "PUBLIC_VERIFIED"
+      },
+      {
+        "family_id": "WIND_TURBINES",
+        "label_fa": "توربین‌های بادی",
+        "label_en": "Wind turbines",
+        "display_order": 3,
+        "data_class": "PUBLIC_VERIFIED"
+      },
+      {
+        "family_id": "INDUSTRIAL_GENERATORS",
+        "label_fa": "ژنراتورهای صنعتی",
+        "label_en": "Industrial generators",
+        "display_order": 4,
+        "data_class": "PUBLIC_VERIFIED"
+      },
+      {
+        "family_id": "MOTORS",
+        "label_fa": "موتورها",
+        "label_en": "Motors",
+        "display_order": 5,
+        "data_class": "PUBLIC_VERIFIED"
+      },
+      {
+        "family_id": "BUSDuct",
+        "label_fa": "باس‌داکت",
+        "label_en": "Busduct",
+        "display_order": 6,
+        "data_class": "PUBLIC_VERIFIED"
+      }
+    ],
+    "products": [
+      {
+        "product_id": "P-THERM-001",
+        "family_id": "THERMAL_GENERATORS",
+        "name": "Thermal generator model MGG72-SH2 / MGS72-SH2",
+        "model_code": "MGG72-SH2 / MGS72-SH2",
+        "data_class": "PUBLIC_VERIFIED",
+        "source_url": "https://mapnagenerator.com/Fa/Products",
+        "note": "Catalogue example; not assigned to a real project."
+      },
+      {
+        "product_id": "P-THERM-002",
+        "family_id": "THERMAL_GENERATORS",
+        "name": "Thermal generator model MGG63-SA2",
+        "model_code": "MGG63-SA2",
+        "data_class": "PUBLIC_VERIFIED",
+        "source_url": "https://mapnagenerator.com/Fa/Products",
+        "note": "Catalogue example; verify current catalogue specifications before operational use."
+      },
+      {
+        "product_id": "P-HYDRO-001",
+        "family_id": "HYDRO_GENERATORS",
+        "name": "Hydro generator model MGH61-SA32",
+        "model_code": "MGH61-SA32",
+        "data_class": "PUBLIC_VERIFIED",
+        "source_url": "https://mapnagenerator.com/Fa/Products"
+      },
+      {
+        "product_id": "P-WIND-001",
+        "family_id": "WIND_TURBINES",
+        "name": "Wind turbine model MWT2.5-103-G-I / G-II",
+        "model_code": "MWT2.5-103-G-I / G-II",
+        "data_class": "PUBLIC_VERIFIED",
+        "source_url": "https://mapnagenerator.com/Fa/Products"
+      },
+      {
+        "product_id": "P-IND-001",
+        "family_id": "INDUSTRIAL_GENERATORS",
+        "name": "Industrial generator demo product",
+        "model_code": "DEMO-IND-GEN-01",
+        "data_class": "DEMO_SYNTHETIC",
+        "note": "Synthetic product placeholder; replace only with source-verified catalogue classification."
+      },
+      {
+        "product_id": "P-MOTOR-001",
+        "family_id": "MOTORS",
+        "name": "Industrial motor demo product",
+        "model_code": "DEMO-MOTOR-01",
+        "data_class": "DEMO_SYNTHETIC",
+        "note": "Synthetic product placeholder; not a real PARS model claim."
+      },
+      {
+        "product_id": "P-BUSD-001",
+        "family_id": "BUSDuct",
+        "name": "Busduct demo product",
+        "model_code": "DEMO-BUSD-01",
+        "data_class": "DEMO_SYNTHETIC",
+        "note": "Synthetic product placeholder; not a real PARS model claim."
+      }
+    ],
+    "customers": [
+      {
+        "customer_id": "CUST-DEMO-01",
+        "name": "Demo Customer A",
+        "data_class": "DEMO_SYNTHETIC"
+      },
+      {
+        "customer_id": "CUST-DEMO-02",
+        "name": "Demo Customer B",
+        "data_class": "DEMO_SYNTHETIC"
+      }
+    ],
+    "projects": [
+      {
+        "project_id": "PRJ-DEMO-01",
+        "project_name": "Thermal Generator Delivery A",
+        "product_id": "P-THERM-001",
+        "customer_id": "CUST-DEMO-01",
+        "status": "RUNNING",
+        "priority": 1,
+        "data_class": "DEMO_SYNTHETIC"
+      },
+      {
+        "project_id": "PRJ-DEMO-02",
+        "project_name": "Hydro Generator Delivery B",
+        "product_id": "P-HYDRO-001",
+        "customer_id": "CUST-DEMO-02",
+        "status": "RUNNING",
+        "priority": 2,
+        "data_class": "DEMO_SYNTHETIC"
+      },
+      {
+        "project_id": "PRJ-DEMO-03",
+        "project_name": "Wind Turbine Delivery C",
+        "product_id": "P-WIND-001",
+        "customer_id": "CUST-DEMO-01",
+        "status": "RUNNING",
+        "priority": 3,
+        "data_class": "DEMO_SYNTHETIC"
+      }
+    ],
+    "commitments": [
+      {
+        "commitment_id": "COM-DEMO-01",
+        "project_id": "PRJ-DEMO-01",
+        "type": "HARD_CONTRACTUAL",
+        "label": "Contract delivery milestone",
+        "due_day": 30,
+        "criticality": "HIGH",
+        "data_class": "DEMO_SYNTHETIC"
+      },
+      {
+        "commitment_id": "COM-DEMO-02",
+        "project_id": "PRJ-DEMO-02",
+        "type": "CUSTOMER_DELIVERY",
+        "label": "Customer delivery milestone",
+        "due_day": 35,
+        "criticality": "HIGH",
+        "data_class": "DEMO_SYNTHETIC"
+      },
+      {
+        "commitment_id": "COM-DEMO-03",
+        "project_id": "PRJ-DEMO-03",
+        "type": "PROJECT_MILESTONE",
+        "label": "Assembly readiness milestone",
+        "due_day": 28,
+        "criticality": "MEDIUM",
+        "data_class": "DEMO_SYNTHETIC"
+      }
+    ],
+    "resources": [
+      {
+        "resource_id": "MACH-TEST-01",
+        "resource_type": "MACHINE",
+        "name": "Shared electrical test bay",
+        "unit": "hours",
+        "capacity_per_day": 8,
+        "calendar_id": "CAL-DEMO-01",
+        "data_class": "DEMO_SYNTHETIC"
+      },
+      {
+        "resource_id": "MACH-ASSY-01",
+        "resource_type": "MACHINE",
+        "name": "Shared assembly station",
+        "unit": "hours",
+        "capacity_per_day": 8,
+        "calendar_id": "CAL-DEMO-01",
+        "data_class": "DEMO_SYNTHETIC"
+      },
+      {
+        "resource_id": "SKILL-HV-01",
+        "resource_type": "MANPOWER",
+        "name": "High-voltage test qualified team",
+        "unit": "team_hours",
+        "capacity_per_day": 6,
+        "calendar_id": "CAL-DEMO-01",
+        "data_class": "DEMO_SYNTHETIC"
+      },
+      {
+        "resource_id": "MAT-C117",
+        "resource_type": "MATERIAL",
+        "name": "Critical component C-117",
+        "unit": "unit",
+        "free_stock": 2,
+        "reserved_stock": 0,
+        "in_transit_qty": 2,
+        "lead_time_days": 10,
+        "data_class": "DEMO_SYNTHETIC"
+      },
+      {
+        "resource_id": "METHOD-HV-01",
+        "resource_type": "METHOD",
+        "name": "High-voltage test qualification",
+        "unit": "qualification",
+        "capacity_per_day": 1,
+        "data_class": "DEMO_SYNTHETIC"
+      },
+      {
+        "resource_id": "CASH-DEMO-01",
+        "resource_type": "MONEY",
+        "name": "Demo cash envelope",
+        "unit": "relative_units",
+        "available": 100,
+        "data_class": "DEMO_SYNTHETIC"
+      }
+    ],
+    "calendars": [
+      {
+        "calendar_id": "CAL-DEMO-01",
+        "label": "Demo 8-hour daily shift",
+        "working_hours_per_day": 8,
+        "nonworking_days": [],
+        "data_class": "DEMO_SYNTHETIC"
+      }
+    ],
+    "components": [
+      {
+        "component_id": "CELL-DEMO-01-A",
+        "project_id": "PRJ-DEMO-01",
+        "product_id": "P-THERM-001",
+        "parent_component_id": null,
+        "component_name": "Main assembly A",
+        "qty_per": 1,
+        "unit": "unit",
+        "production_order_id": "PO-DEMO-01-A",
+        "data_class": "DEMO_SYNTHETIC"
+      },
+      {
+        "component_id": "CELL-DEMO-02-A",
+        "project_id": "PRJ-DEMO-02",
+        "product_id": "P-HYDRO-001",
+        "parent_component_id": null,
+        "component_name": "Main assembly B",
+        "qty_per": 1,
+        "unit": "unit",
+        "production_order_id": "PO-DEMO-02-A",
+        "data_class": "DEMO_SYNTHETIC"
+      },
+      {
+        "component_id": "CELL-DEMO-03-A",
+        "project_id": "PRJ-DEMO-03",
+        "product_id": "P-WIND-001",
+        "parent_component_id": null,
+        "component_name": "Main assembly C",
+        "qty_per": 1,
+        "unit": "unit",
+        "production_order_id": "PO-DEMO-03-A",
+        "data_class": "DEMO_SYNTHETIC"
+      }
+    ],
+    "production_orders": [
+      {
+        "production_order_id": "PO-DEMO-01-A",
+        "component_id": "CELL-DEMO-01-A",
+        "project_id": "PRJ-DEMO-01",
+        "status": "PLANNED",
+        "data_class": "DEMO_SYNTHETIC"
+      },
+      {
+        "production_order_id": "PO-DEMO-02-A",
+        "component_id": "CELL-DEMO-02-A",
+        "project_id": "PRJ-DEMO-02",
+        "status": "PLANNED",
+        "data_class": "DEMO_SYNTHETIC"
+      },
+      {
+        "production_order_id": "PO-DEMO-03-A",
+        "component_id": "CELL-DEMO-03-A",
+        "project_id": "PRJ-DEMO-03",
+        "status": "PLANNED",
+        "data_class": "DEMO_SYNTHETIC"
+      }
+    ],
+    "operations": [
+      {
+        "operation_id": "OP-DEMO-01-10",
+        "production_order_id": "PO-DEMO-01-A",
+        "sequence_no": 10,
+        "name": "Assembly",
+        "machine_resource_id": "MACH-ASSY-01",
+        "planned_hours": 16,
+        "material_demands": [
+          {
+            "resource_id": "MAT-C117",
+            "qty_required": 1
+          }
+        ],
+        "manpower_demands": [],
+        "data_class": "DEMO_SYNTHETIC"
+      },
+      {
+        "operation_id": "OP-DEMO-01-20",
+        "production_order_id": "PO-DEMO-01-A",
+        "sequence_no": 20,
+        "name": "Electrical test",
+        "machine_resource_id": "MACH-TEST-01",
+        "planned_hours": 8,
+        "material_demands": [],
+        "manpower_demands": [
+          {
+            "resource_id": "SKILL-HV-01",
+            "team_hours": 8
+          }
+        ],
+        "method_resource_id": "METHOD-HV-01",
+        "data_class": "DEMO_SYNTHETIC"
+      },
+      {
+        "operation_id": "OP-DEMO-02-10",
+        "production_order_id": "PO-DEMO-02-A",
+        "sequence_no": 10,
+        "name": "Assembly",
+        "machine_resource_id": "MACH-ASSY-01",
+        "planned_hours": 12,
+        "material_demands": [
+          {
+            "resource_id": "MAT-C117",
+            "qty_required": 1
+          }
+        ],
+        "manpower_demands": [],
+        "data_class": "DEMO_SYNTHETIC"
+      },
+      {
+        "operation_id": "OP-DEMO-02-20",
+        "production_order_id": "PO-DEMO-02-A",
+        "sequence_no": 20,
+        "name": "Electrical test",
+        "machine_resource_id": "MACH-TEST-01",
+        "planned_hours": 8,
+        "material_demands": [],
+        "manpower_demands": [
+          {
+            "resource_id": "SKILL-HV-01",
+            "team_hours": 8
+          }
+        ],
+        "method_resource_id": "METHOD-HV-01",
+        "data_class": "DEMO_SYNTHETIC"
+      },
+      {
+        "operation_id": "OP-DEMO-03-10",
+        "production_order_id": "PO-DEMO-03-A",
+        "sequence_no": 10,
+        "name": "Assembly",
+        "machine_resource_id": "MACH-ASSY-01",
+        "planned_hours": 10,
+        "material_demands": [
+          {
+            "resource_id": "MAT-C117",
+            "qty_required": 1
+          }
+        ],
+        "manpower_demands": [],
+        "data_class": "DEMO_SYNTHETIC"
+      },
+      {
+        "operation_id": "OP-DEMO-03-20",
+        "production_order_id": "PO-DEMO-03-A",
+        "sequence_no": 20,
+        "name": "Electrical test",
+        "machine_resource_id": "MACH-TEST-01",
+        "planned_hours": 6,
+        "material_demands": [],
+        "manpower_demands": [
+          {
+            "resource_id": "SKILL-HV-01",
+            "team_hours": 6
+          }
+        ],
+        "method_resource_id": "METHOD-HV-01",
+        "data_class": "DEMO_SYNTHETIC"
+      }
+    ],
+    "precedence": [
+      {
+        "predecessor_operation_id": "OP-DEMO-01-10",
+        "successor_operation_id": "OP-DEMO-01-20",
+        "dependency_type": "FINISH_TO_START",
+        "lag_hours": 0,
+        "data_class": "DEMO_SYNTHETIC"
+      },
+      {
+        "predecessor_operation_id": "OP-DEMO-02-10",
+        "successor_operation_id": "OP-DEMO-02-20",
+        "dependency_type": "FINISH_TO_START",
+        "lag_hours": 0,
+        "data_class": "DEMO_SYNTHETIC"
+      },
+      {
+        "predecessor_operation_id": "OP-DEMO-03-10",
+        "successor_operation_id": "OP-DEMO-03-20",
+        "dependency_type": "FINISH_TO_START",
+        "lag_hours": 0,
+        "data_class": "DEMO_SYNTHETIC"
+      }
+    ],
+    "simulation_policy": {
+      "engine_mode": "DETERMINISTIC",
+      "feasibility_gates": [
+        "DEPENDENCY",
+        "MATERIAL",
+        "MACHINE",
+        "MANPOWER",
+        "METHOD",
+        "CASH"
+      ],
+      "ranking_mode": "LEXICOGRAPHIC",
+      "commitment_priority_order": [
+        "HARD_CONTRACTUAL",
+        "CUSTOMER_DELIVERY",
+        "PROJECT_MILESTONE",
+        "STRATEGIC",
+        "INTERNAL"
+      ],
+      "cash_injection_creates_material": false,
+      "actual_history_immutable": true,
+      "scenario_is_future_overlay": true,
+      "data_class": "DEMO_SYNTHETIC",
+      "note": "Policy is a demo seed and must be replaceable by a scenario-specific policy. No policy automatically bypasses hard feasibility gates."
+    },
+    "sources": [
+      {
+        "source_url": "https://mapnagenerator.com/Fa/Products",
+        "purpose": "Official PARS product catalogue"
+      },
+      {
+        "source_url": "https://mapnagroup.com/mapnacompanies/mapna-pars/?lang=en",
+        "purpose": "MAPNA Group company profile"
+      }
+    ],
+    "wbs_economic_production": [
+      {
+        "wbs_id": "WBS-P1405-10",
+        "project_id": "P-1405",
+        "product_id": "P-THERM-001",
+        "family_id": "THERMAL_GENERATORS",
+        "wbs_name_fa": "ساخت پوسته و هسته استاتور ۳۲۵ مگاوات",
+        "wbs_weight_pct": 25.0,
+        "activity_id": "ACT-P1405-101",
+        "activity_name_fa": "ماشین‌کاری پوسته و ورق‌چینی هسته استاتور",
+        "component_id": "COMP-P1405-01-CORE",
+        "component_name_fa": "پوسته و هسته لمینیت استاتور",
+        "production_order_id": "PO-P1405-01",
+        "order_status": "TECO",
+        "has_evidence": true,
+        "evidence_ref": "سند انبار + گواهی بازرسی ابعادی و مغناطیسی",
+        "plan_progress_pct": 100.0,
+        "bom_qty": 1,
+        "routing_std_hours": 180,
+        "routing_actual_hours": 175,
+        "bom_plan_cost_m": 195.0,
+        "routing_plan_cost_m": 75.0,
+        "actual_cost_m": 326.0,
+        "settled_after_teco": true,
+        "contract_value_share_m": 412.5,
+        "cash_milestone_m": 220.0,
+        "delay_days": 16,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": null,
+        "key_resource_id": "MACH-ASSY-01",
+        "vp_domain": "VP-OPS",
+        "commitment_id": "COM-P1405-01",
+        "sanctions_risk_driver_fa": "تحریم ورق سیلیکونی و افزایش نرخ ارز",
+        "economic_risk_level": "HIGH"
+      },
+      {
+        "wbs_id": "WBS-P1405-20",
+        "project_id": "P-1405",
+        "product_id": "P-THERM-001",
+        "family_id": "THERMAL_GENERATORS",
+        "wbs_name_fa": "تأمین و مونتاژ شینه‌ها و قطعه بحرانی C-117",
+        "wbs_weight_pct": 20.0,
+        "activity_id": "ACT-P1405-102",
+        "activity_name_fa": "سیم‌پیچی میله‌ای استاتور و عایق‌کاری VPI",
+        "component_id": "COMP-P1405-02-WIND",
+        "component_name_fa": "کویل‌های استاتور و قطعه C-117",
+        "production_order_id": "PO-P1405-02",
+        "order_status": "TECO",
+        "has_evidence": true,
+        "evidence_ref": "گواهی VPI + لاگ برق کوره پخت",
+        "plan_progress_pct": 100.0,
+        "bom_qty": 2,
+        "routing_std_hours": 140,
+        "routing_actual_hours": 148,
+        "bom_plan_cost_m": 160.0,
+        "routing_plan_cost_m": 62.0,
+        "actual_cost_m": 274.0,
+        "settled_after_teco": true,
+        "contract_value_share_m": 330.0,
+        "cash_milestone_m": 185.0,
+        "delay_days": 24,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": "PO-P1405-01",
+        "key_resource_id": "MAT-STATOR-C117",
+        "vp_domain": "VP-SUPPLY",
+        "commitment_id": "COM-P1405-01",
+        "sanctions_risk_driver_fa": "تأخیر گشایش LC و ترخیص گمرکی عایق",
+        "economic_risk_level": "HIGH"
+      },
+      {
+        "wbs_id": "WBS-P1405-30",
+        "project_id": "P-1405",
+        "product_id": "P-THERM-001",
+        "family_id": "THERMAL_GENERATORS",
+        "wbs_name_fa": "ساخت و ماشین‌کاری شفت و بدنه روتور",
+        "wbs_weight_pct": 25.0,
+        "activity_id": "ACT-P1405-103",
+        "activity_name_fa": "شیارزنی و سیم‌پیچی روتور توربینی",
+        "component_id": "COMP-P1405-03-ROTOR",
+        "component_name_fa": "مجموعه روتور و رینگ‌های نگهدارنده",
+        "production_order_id": "PO-P1405-03",
+        "order_status": "PCNF",
+        "has_evidence": false,
+        "evidence_ref": "در حال سیم‌پیچی روتور (تأیید جزئی عملیات)",
+        "plan_progress_pct": 90.0,
+        "bom_qty": 1,
+        "routing_std_hours": 210,
+        "routing_actual_hours": 155,
+        "bom_plan_cost_m": 225.0,
+        "routing_plan_cost_m": 85.0,
+        "actual_cost_m": 248.0,
+        "settled_after_teco": false,
+        "contract_value_share_m": 412.5,
+        "cash_milestone_m": 230.0,
+        "delay_days": 34,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": "PO-P1405-02",
+        "key_resource_id": "MACH-WIND-01",
+        "vp_domain": "VP-OPS",
+        "commitment_id": "COM-P1405-01",
+        "sanctions_risk_driver_fa": "کسری سیم مسی کلاس H و نوسان تأمین",
+        "economic_risk_level": "CRITICAL"
+      },
+      {
+        "wbs_id": "WBS-P1405-40",
+        "project_id": "P-1405",
+        "product_id": "P-THERM-001",
+        "family_id": "THERMAL_GENERATORS",
+        "wbs_name_fa": "سیستم تحریک، یاتاقان‌ها و خنک‌کاری هیدروژنی",
+        "wbs_weight_pct": 15.0,
+        "activity_id": "ACT-P1405-104",
+        "activity_name_fa": "مونتاژ سیستم خنک‌کن و یاتاقان‌های پایه",
+        "component_id": "COMP-P1405-04-COOL",
+        "component_name_fa": "مجموعه مبدل حرارتی و سیستم تحریک",
+        "production_order_id": "PO-P1405-04",
+        "order_status": "CNF",
+        "has_evidence": false,
+        "evidence_ref": "تکمیل مونتاژ؛ در انتظار تست فشار هیدروژن",
+        "plan_progress_pct": 95.0,
+        "bom_qty": 1,
+        "routing_std_hours": 95,
+        "routing_actual_hours": 92,
+        "bom_plan_cost_m": 125.0,
+        "routing_plan_cost_m": 50.0,
+        "actual_cost_m": 186.0,
+        "settled_after_teco": false,
+        "contract_value_share_m": 247.5,
+        "cash_milestone_m": 145.0,
+        "delay_days": 22,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": "PO-P1405-02",
+        "key_resource_id": "MAN-QC-FAT",
+        "vp_domain": "VP-QA",
+        "commitment_id": "COM-P1405-02",
+        "sanctions_risk_driver_fa": "تأخیر ناظر کیفی و تجهیزات تست عایقی",
+        "economic_risk_level": "HIGH"
+      },
+      {
+        "wbs_id": "WBS-P1405-50",
+        "project_id": "P-1405",
+        "product_id": "P-THERM-001",
+        "family_id": "THERMAL_GENERATORS",
+        "wbs_name_fa": "آزمون نهایی کارخانه‌ای (FAT) و بالانس سرعت بالا",
+        "wbs_weight_pct": 15.0,
+        "activity_id": "ACT-P1405-105",
+        "activity_name_fa": "تست اتصال کوتاه، مدار باز و بالانس دینامیکی",
+        "component_id": "COMP-P1405-05-FAT",
+        "component_name_fa": "ژنراتور نهایی تست‌شده ۳۲۵ مگاوات",
+        "production_order_id": "PO-P1405-05",
+        "order_status": "REL",
+        "has_evidence": false,
+        "evidence_ref": "در صف ایستگاه آزمون MACH-TEST-01",
+        "plan_progress_pct": 55.0,
+        "bom_qty": 1,
+        "routing_std_hours": 80,
+        "routing_actual_hours": 20,
+        "bom_plan_cost_m": 115.0,
+        "routing_plan_cost_m": 48.0,
+        "actual_cost_m": 92.0,
+        "settled_after_teco": false,
+        "contract_value_share_m": 247.5,
+        "cash_milestone_m": 150.0,
+        "delay_days": 42,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": "PO-P1405-03",
+        "key_resource_id": "MACH-TEST-01",
+        "vp_domain": "VP-OPS",
+        "commitment_id": "COM-P1405-02",
+        "sanctions_risk_driver_fa": "گلوگاه MACH-TEST-01 و تأخیر قطعات تحریک",
+        "economic_risk_level": "CRITICAL"
+      },
+      {
+        "wbs_id": "WBS-P1398-10",
+        "project_id": "P-1398",
+        "product_id": "P-IND-001",
+        "family_id": "INDUSTRIAL_GENERATORS",
+        "wbs_name_fa": "ساخت بدنه و استاتور ژنراتور صنعتی",
+        "wbs_weight_pct": 40.0,
+        "activity_id": "ACT-P1398-201",
+        "activity_name_fa": "جوشکاری شاسی، ورق‌چینی و سیم‌پیچی استاتور",
+        "component_id": "COMP-P1398-01-STAT",
+        "component_name_fa": "مجموعه استاتور ژنراتور صنعتی",
+        "production_order_id": "PO-P1398-01",
+        "order_status": "TECO",
+        "has_evidence": true,
+        "evidence_ref": "سند انبار + گواهی کنترل کیفیت جوش",
+        "plan_progress_pct": 100.0,
+        "bom_qty": 1,
+        "routing_std_hours": 130,
+        "routing_actual_hours": 136,
+        "bom_plan_cost_m": 210.0,
+        "routing_plan_cost_m": 85.0,
+        "actual_cost_m": 352.0,
+        "settled_after_teco": true,
+        "contract_value_share_m": 460.0,
+        "cash_milestone_m": 260.0,
+        "delay_days": 18,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": null,
+        "key_resource_id": "MACH-ASSY-01",
+        "vp_domain": "VP-OPS",
+        "commitment_id": "COM-P1398-01",
+        "sanctions_risk_driver_fa": "تورم مواد اولیه و هزینه حمل تحریمی",
+        "economic_risk_level": "HIGH"
+      },
+      {
+        "wbs_id": "WBS-P1398-20",
+        "project_id": "P-1398",
+        "product_id": "P-IND-001",
+        "family_id": "INDUSTRIAL_GENERATORS",
+        "wbs_name_fa": "ساخت روتور قطب برجسته و سیستم تحریک",
+        "wbs_weight_pct": 35.0,
+        "activity_id": "ACT-P1398-202",
+        "activity_name_fa": "مونتاژ قطب‌های روتور و بالانس کارگاهی",
+        "component_id": "COMP-P1398-02-ROT",
+        "component_name_fa": "روتور قطب برجسته و اکسایتر",
+        "production_order_id": "PO-P1398-02",
+        "order_status": "TECO",
+        "has_evidence": true,
+        "evidence_ref": "گواهی بالانس و تلمتری جرثقیل انتقال به تست",
+        "plan_progress_pct": 100.0,
+        "bom_qty": 1,
+        "routing_std_hours": 110,
+        "routing_actual_hours": 108,
+        "bom_plan_cost_m": 185.0,
+        "routing_plan_cost_m": 75.0,
+        "actual_cost_m": 314.0,
+        "settled_after_teco": true,
+        "contract_value_share_m": 402.5,
+        "cash_milestone_m": 230.0,
+        "delay_days": 21,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": "PO-P1398-01",
+        "key_resource_id": "MACH-WIND-01",
+        "vp_domain": "VP-OPS",
+        "commitment_id": "COM-P1398-01",
+        "sanctions_risk_driver_fa": "تأخیر قطعات یدکی ماشین‌کاری CNC",
+        "economic_risk_level": "HIGH"
+      },
+      {
+        "wbs_id": "WBS-P1398-30",
+        "project_id": "P-1398",
+        "product_id": "P-IND-001",
+        "family_id": "INDUSTRIAL_GENERATORS",
+        "wbs_name_fa": "آزمون مشترک کارخانه‌ای (FAT) و تحویل",
+        "wbs_weight_pct": 25.0,
+        "activity_id": "ACT-P1398-203",
+        "activity_name_fa": "تست بار کامل در ایستگاه آزمون مشترک",
+        "component_id": "COMP-P1398-03-FAT",
+        "component_name_fa": "ژنراتور صنعتی تست‌شده نهایی",
+        "production_order_id": "PO-P1398-03",
+        "order_status": "CNF",
+        "has_evidence": false,
+        "evidence_ref": "در انتظار رفع تعارض صف ایستگاه MACH-TEST-01",
+        "plan_progress_pct": 95.0,
+        "bom_qty": 1,
+        "routing_std_hours": 65,
+        "routing_actual_hours": 50,
+        "bom_plan_cost_m": 130.0,
+        "routing_plan_cost_m": 55.0,
+        "actual_cost_m": 192.0,
+        "settled_after_teco": false,
+        "contract_value_share_m": 287.5,
+        "cash_milestone_m": 170.0,
+        "delay_days": 29,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": "PO-P1398-02",
+        "key_resource_id": "MACH-TEST-01",
+        "vp_domain": "VP-OPS",
+        "commitment_id": "COM-P1398-01",
+        "sanctions_risk_driver_fa": "تراکم صف آزمون نهایی و تأخیر تسویه کارفرما",
+        "economic_risk_level": "CRITICAL"
+      },
+      {
+        "wbs_id": "WBS-P1412-10",
+        "project_id": "P-1412",
+        "product_id": "P-WIND-001",
+        "family_id": "WIND_TURBINES",
+        "wbs_name_fa": "ساخت و اسمبلی شاسی ناسل و گیربکس ۲.۵ مگاوات",
+        "wbs_weight_pct": 40.0,
+        "activity_id": "ACT-P1412-301",
+        "activity_name_fa": "مونتاژ شاسی اصلی ناسل، گیربکس و ترمز",
+        "component_id": "COMP-P1412-01-NAC",
+        "component_name_fa": "مجموعه ناسل و گیربکس MWT2.5",
+        "production_order_id": "PO-P1412-01",
+        "order_status": "TECO",
+        "has_evidence": true,
+        "evidence_ref": "تأیید مهندسی BOM و گزارش تست گیربکس",
+        "plan_progress_pct": 100.0,
+        "bom_qty": 1,
+        "routing_std_hours": 120,
+        "routing_actual_hours": 115,
+        "bom_plan_cost_m": 175.0,
+        "routing_plan_cost_m": 65.0,
+        "actual_cost_m": 295.0,
+        "settled_after_teco": true,
+        "contract_value_share_m": 340.0,
+        "cash_milestone_m": 195.0,
+        "delay_days": 20,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": null,
+        "key_resource_id": "MAT-NACELLE-1412",
+        "vp_domain": "VP-SUPPLY",
+        "commitment_id": "COM-P1412-01",
+        "sanctions_risk_driver_fa": "افزایش بهای مگنت و بلبرینگ وارداتی",
+        "economic_risk_level": "HIGH"
+      },
+      {
+        "wbs_id": "WBS-P1412-20",
+        "project_id": "P-1412",
+        "product_id": "P-WIND-001",
+        "family_id": "WIND_TURBINES",
+        "wbs_name_fa": "ساخت هاب روتور و سیستم تغییر زاویه پره (Pitch)",
+        "wbs_weight_pct": 35.0,
+        "activity_id": "ACT-P1412-302",
+        "activity_name_fa": "اسمبلی هاب چدنی و عملگرهای Pitch",
+        "component_id": "COMP-P1412-02-HUB",
+        "component_name_fa": "مجموعه هاب و سیستم کنترل پره",
+        "production_order_id": "PO-P1412-02",
+        "order_status": "TECO",
+        "has_evidence": false,
+        "evidence_ref": "TECO فنی ثبت شده؛ منتظر تأییدیه بازرسی نهایی",
+        "plan_progress_pct": 100.0,
+        "bom_qty": 1,
+        "routing_std_hours": 95,
+        "routing_actual_hours": 104,
+        "bom_plan_cost_m": 155.0,
+        "routing_plan_cost_m": 55.0,
+        "actual_cost_m": 238.0,
+        "settled_after_teco": false,
+        "contract_value_share_m": 297.5,
+        "cash_milestone_m": 175.0,
+        "delay_days": 31,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": "PO-P1412-01",
+        "key_resource_id": "METH-ENG-BOM",
+        "vp_domain": "VP-ENG",
+        "commitment_id": "COM-P1412-01",
+        "sanctions_risk_driver_fa": "قفل شاهد کارگاهی و کسری سنسور تحریمی",
+        "economic_risk_level": "CRITICAL"
+      },
+      {
+        "wbs_id": "WBS-P1412-30",
+        "project_id": "P-1412",
+        "product_id": "P-WIND-001",
+        "family_id": "WIND_TURBINES",
+        "wbs_name_fa": "ساخت ژنراتور بادی و تابلو مبدل قدرت",
+        "wbs_weight_pct": 25.0,
+        "activity_id": "ACT-P1412-303",
+        "activity_name_fa": "سیم‌پیچی ژنراتور بادی و تست مبدل",
+        "component_id": "COMP-P1412-03-GEN",
+        "component_name_fa": "ژنراتور بادی ۲.۵ مگاوات و اینورتر",
+        "production_order_id": "PO-P1412-03",
+        "order_status": "PCNF",
+        "has_evidence": false,
+        "evidence_ref": "در حال مونتاژ نهایی تابلو قدرت",
+        "plan_progress_pct": 80.0,
+        "bom_qty": 1,
+        "routing_std_hours": 75,
+        "routing_actual_hours": 52,
+        "bom_plan_cost_m": 110.0,
+        "routing_plan_cost_m": 42.0,
+        "actual_cost_m": 118.0,
+        "settled_after_teco": false,
+        "contract_value_share_m": 212.5,
+        "cash_milestone_m": 125.0,
+        "delay_days": 38,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": "PO-P1412-02",
+        "key_resource_id": "MACH-TEST-01",
+        "vp_domain": "VP-OPS",
+        "commitment_id": "COM-P1412-01",
+        "sanctions_risk_driver_fa": "تأخیر واردات اینورتر و نوسان ارز",
+        "economic_risk_level": "CRITICAL"
+      },
+      {
+        "wbs_id": "WBS-P1395-10",
+        "project_id": "P-1395",
+        "product_id": "P-THERM-002",
+        "family_id": "THERMAL_GENERATORS",
+        "wbs_name_fa": "ساخت استاتور و روتور ژنراتور MGG63-SA2",
+        "wbs_weight_pct": 60.0,
+        "activity_id": "ACT-P1395-401",
+        "activity_name_fa": "تولید و مونتاژ هسته، کویل‌ها و روتور ۲۳۸ مگاوات",
+        "component_id": "COMP-P1395-01-ASSY",
+        "component_name_fa": "مجموعه اصلی استاتور و روتور MGG63",
+        "production_order_id": "PO-P1395-01",
+        "order_status": "TECO",
+        "has_evidence": true,
+        "evidence_ref": "گواهی کنترل کیفیت و لاگ کارگاهی",
+        "plan_progress_pct": 100.0,
+        "bom_qty": 1,
+        "routing_std_hours": 240,
+        "routing_actual_hours": 232,
+        "bom_plan_cost_m": 180.0,
+        "routing_plan_cost_m": 75.0,
+        "actual_cost_m": 304.0,
+        "settled_after_teco": true,
+        "contract_value_share_m": 372.0,
+        "cash_milestone_m": 215.0,
+        "delay_days": 14,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": null,
+        "key_resource_id": "MACH-ASSY-01",
+        "vp_domain": "VP-OPS",
+        "commitment_id": "COM-P1395-01",
+        "sanctions_risk_driver_fa": "افزایش نرخ دستمزد تخصصی و مواد مصرفی",
+        "economic_risk_level": "MEDIUM"
+      },
+      {
+        "wbs_id": "WBS-P1395-20",
+        "project_id": "P-1395",
+        "product_id": "P-THERM-002",
+        "family_id": "THERMAL_GENERATORS",
+        "wbs_name_fa": "آزمون FAT و آماده‌سازی حمل نیروگاهی",
+        "wbs_weight_pct": 40.0,
+        "activity_id": "ACT-P1395-402",
+        "activity_name_fa": "تست نهایی و صدور گواهی تحویل کارفرما",
+        "component_id": "COMP-P1395-02-FAT",
+        "component_name_fa": "ژنراتور تکمیل‌شده آماده بارگیری",
+        "production_order_id": "PO-P1395-02",
+        "order_status": "CNF",
+        "has_evidence": false,
+        "evidence_ref": "صورت‌جلسه FAT و بارنامه خروج",
+        "plan_progress_pct": 100.0,
+        "bom_qty": 1,
+        "routing_std_hours": 90,
+        "routing_actual_hours": 88,
+        "bom_plan_cost_m": 115.0,
+        "routing_plan_cost_m": 50.0,
+        "actual_cost_m": 176.0,
+        "settled_after_teco": false,
+        "contract_value_share_m": 248.0,
+        "cash_milestone_m": 155.0,
+        "delay_days": 23,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": "PO-P1395-01",
+        "key_resource_id": "MACH-TEST-01",
+        "vp_domain": "VP-OPS",
+        "commitment_id": "COM-P1395-01",
+        "sanctions_risk_driver_fa": "تأخیر تأییدیه کارفرما و تسویه قسط نهایی",
+        "economic_risk_level": "HIGH"
+      },
+      {
+        "wbs_id": "WBS-P1401-10",
+        "project_id": "P-1401",
+        "product_id": "P-HYDRO-001",
+        "family_id": "HYDRO_GENERATORS",
+        "wbs_name_fa": "بازسازی و سیم‌پیچی ژنراتور برق‌آبی MGH61",
+        "wbs_weight_pct": 100.0,
+        "activity_id": "ACT-P1401-501",
+        "activity_name_fa": "تعمیرات اساسی استاتور و تست عایقی",
+        "component_id": "COMP-P1401-01-HYD",
+        "component_name_fa": "مجموعه استاتور و قطب‌های برق‌آبی",
+        "production_order_id": "PO-P1401-01",
+        "order_status": "PCNF",
+        "has_evidence": false,
+        "evidence_ref": "تأخیر تخصیص نقدینگی خرید مس عایق",
+        "plan_progress_pct": 85.0,
+        "bom_qty": 1,
+        "routing_std_hours": 150,
+        "routing_actual_hours": 95,
+        "bom_plan_cost_m": 175.0,
+        "routing_plan_cost_m": 65.0,
+        "actual_cost_m": 196.0,
+        "settled_after_teco": false,
+        "contract_value_share_m": 340.0,
+        "cash_milestone_m": 210.0,
+        "delay_days": 45,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": null,
+        "key_resource_id": "FIN-TREASURY-POOL",
+        "vp_domain": "VP-FIN",
+        "commitment_id": "COM-P1401-01",
+        "sanctions_risk_driver_fa": "توقف ترخیص گمرکی، لَگ خزانه و خواب سرمایه",
+        "economic_risk_level": "CRITICAL"
+      },
+      {
+        "wbs_id": "WBS-MOTOR-10",
+        "project_id": "PRJ-MOTOR-01",
+        "product_id": "P-MOTOR-001",
+        "family_id": "MOTORS",
+        "wbs_name_fa": "ساخت الکتروموتور کششی و صنعتی",
+        "wbs_weight_pct": 100.0,
+        "activity_id": "ACT-MOTOR-601",
+        "activity_name_fa": "مونتاژ روتور قفس سنجابی و تست روتین",
+        "component_id": "COMP-MOTOR-01-ASM",
+        "component_name_fa": "مجموعه الکتروموتور صنعتی تکمیل‌شده",
+        "production_order_id": "PO-MOTOR-01",
+        "order_status": "CNF",
+        "has_evidence": false,
+        "evidence_ref": "گواهی تست روتین و تحویل انبار محصول",
+        "plan_progress_pct": 100.0,
+        "bom_qty": 4,
+        "routing_std_hours": 80,
+        "routing_actual_hours": 76,
+        "bom_plan_cost_m": 100.0,
+        "routing_plan_cost_m": 42.0,
+        "actual_cost_m": 152.0,
+        "settled_after_teco": false,
+        "contract_value_share_m": 210.0,
+        "cash_milestone_m": 125.0,
+        "delay_days": 19,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": null,
+        "key_resource_id": "MACH-WIND-01",
+        "vp_domain": "VP-OPS",
+        "commitment_id": "COM-MOTOR-01",
+        "sanctions_risk_driver_fa": "تورم ورق دینامو و تأخیر آزمون بار کامل",
+        "economic_risk_level": "HIGH"
+      },
+      {
+        "wbs_id": "WBS-BUSD-10",
+        "project_id": "PRJ-BUSD-01",
+        "product_id": "P-BUSD-001",
+        "family_id": "BUSDuct",
+        "wbs_name_fa": "ساخت و تست باس‌داکت فاز مجزا (IPBD)",
+        "wbs_weight_pct": 100.0,
+        "activity_id": "ACT-BUSD-701",
+        "activity_name_fa": "جوشکاری آلومینیوم، عایق‌کاری و تست ولتاژ بالا",
+        "component_id": "COMP-BUSD-01-IPBD",
+        "component_name_fa": "مجموعه باس‌داکت نیروگاهی IPBD",
+        "production_order_id": "PO-BUSD-01",
+        "order_status": "CNF",
+        "has_evidence": false,
+        "evidence_ref": "گواهی تست HV و بارگیری",
+        "plan_progress_pct": 100.0,
+        "bom_qty": 1,
+        "routing_std_hours": 70,
+        "routing_actual_hours": 68,
+        "bom_plan_cost_m": 90.0,
+        "routing_plan_cost_m": 34.0,
+        "actual_cost_m": 134.0,
+        "settled_after_teco": false,
+        "contract_value_share_m": 180.0,
+        "cash_milestone_m": 110.0,
+        "delay_days": 17,
+        "data_class": "OPERATIONAL_MACRO_CALIBRATED",
+        "predecessor_order_id": null,
+        "key_resource_id": "MACH-TEST-01",
+        "vp_domain": "VP-OPS",
+        "commitment_id": "COM-BUSD-01",
+        "sanctions_risk_driver_fa": "نوسان قیمت شمش آلومینیوم و مس",
+        "economic_risk_level": "MEDIUM"
+      }
+    ],
+    "application_state_schema": {
+      "persisted_sections": [
+        "legacy",
+        "cases",
+        "preferences"
+      ],
+      "legacy_state_collections": [
+        "wbsRecords",
+        "wbsTrendSnapshots",
+        "issues",
+        "solutions",
+        "resources",
+        "projects",
+        "commitments",
+        "catalogResources",
+        "suppliers",
+        "sources",
+        "decisions",
+        "outcomes",
+        "lessons",
+        "assumptions",
+        "events",
+        "modal",
+        "customProducts"
+      ],
+      "order_lifecycle": [
+        "CREATED",
+        "REL",
+        "PCNF",
+        "CNF",
+        "TECO"
+      ],
+      "updated_at": "2026-12-14"
+    },
+    "raci_matrix_default": [
+      {
+        "id": "F01",
+        "name": "نمای کلان مدیرعامل و شاخص‌های کلان",
+        "raci": {
+          "ceo": "A",
+          "manager": "C",
+          "expert": "I"
+        }
+      },
+      {
+        "id": "F02",
+        "name": "نقشه ارزش و ریسک پروژه‌ها (VaR vs PNR)",
+        "raci": {
+          "ceo": "A",
+          "manager": "R",
+          "expert": "I"
+        }
+      },
+      {
+        "id": "F03",
+        "name": "سبد محصولات ۶گانه و برنامه ۱۴۰۴",
+        "raci": {
+          "ceo": "I",
+          "manager": "A",
+          "expert": "C"
+        }
+      },
+      {
+        "id": "F04",
+        "name": "ساختار WBS ← Activity ← Component ← Order",
+        "raci": {
+          "ceo": "I",
+          "manager": "A",
+          "expert": "R"
+        }
+      },
+      {
+        "id": "F05",
+        "name": "چرخه سفارش‌ها و گیت پیش‌نیاز (REL→PCNF→CNF→TECO)",
+        "raci": {
+          "ceo": "I",
+          "manager": "C",
+          "expert": "R"
+        }
+      },
+      {
+        "id": "F06",
+        "name": "داشبورد پیشرفت فیزیکی Plan/Actual و SPI",
+        "raci": {
+          "ceo": "I",
+          "manager": "A",
+          "expert": "R"
+        }
+      },
+      {
+        "id": "F07",
+        "name": "داشبورد پیشرفت هزینه‌ای BOM + Routing و CV/CPI",
+        "raci": {
+          "ceo": "C",
+          "manager": "A",
+          "expert": "I"
+        }
+      },
+      {
+        "id": "F08",
+        "name": "داشبورد تولید اقتصادی و خواب سرمایه",
+        "raci": {
+          "ceo": "A",
+          "manager": "R",
+          "expert": "I"
+        }
+      },
+      {
+        "id": "F09",
+        "name": "روند زمانی Snapshotها (Trend)",
+        "raci": {
+          "ceo": "I",
+          "manager": "A",
+          "expert": "C"
+        }
+      },
+      {
+        "id": "F10",
+        "name": "ثبت چالش دینامیک و ماتریس سه‌بعدی + سایر",
+        "raci": {
+          "ceo": "I",
+          "manager": "C",
+          "expert": "R"
+        }
+      },
+      {
+        "id": "F11",
+        "name": "ارزیابی وابسته به شدت (ساده کارشناس vs مدیر)",
+        "raci": {
+          "ceo": "I",
+          "manager": "A",
+          "expert": "R"
+        }
+      },
+      {
+        "id": "F12",
+        "name": "گلوگاه‌های ۵M، نقدینگی و گاردریل کانبیلیزیشن",
+        "raci": {
+          "ceo": "C",
+          "manager": "R",
+          "expert": "C"
+        }
+      },
+      {
+        "id": "F13",
+        "name": "مقایسه، امتیازدهی و تصویب/رد راهکارها",
+        "raci": {
+          "ceo": "A",
+          "manager": "R",
+          "expert": "C"
+        }
+      },
+      {
+        "id": "F14",
+        "name": "پنجره‌های مداخله و شبیه‌سازی قیود",
+        "raci": {
+          "ceo": "C",
+          "manager": "A",
+          "expert": "I"
+        }
+      },
+      {
+        "id": "F15",
+        "name": "پایش اجرا، نتایج واقعی و درس‌آموخته‌ها",
+        "raci": {
+          "ceo": "I",
+          "manager": "A",
+          "expert": "R"
+        }
+      },
+      {
+        "id": "F16",
+        "name": "تنظیمات، RACI پویا و منشأ داده",
+        "raci": {
+          "ceo": "A",
+          "manager": "R",
+          "expert": "I"
+        }
+      }
+    ],
+    "design_studio_v13": {
+      "page_key": "design_studio",
+      "label_fa": "صفحه طراحی",
+      "isolated_staging": true,
+      "feature_count": 16,
+      "approval_persisted_in": "preferences.approvedDesignFeatures",
+      "updated_at": "2026-12-17"
+    },
+    "ui_v17_approved_cockpit": {
+      "system_title_fa": "سامانه مدیریت ارزش",
+      "default_theme": "dark",
+      "themes": [
+        "dark",
+        "light",
+        "factory"
+      ],
+      "header_order": [
+        "logo+title",
+        "role_combobox",
+        "global_search",
+        "datetime",
+        "notifications",
+        "user_profile"
+      ],
+      "removed_from_header": [
+        "demo_mode_pill",
+        "theme_switcher",
+        "command_center_subtitle"
+      ],
+      "solid_progress_bars": true,
+      "product_family_images": true,
+      "updated_at": "2026-12-17"
+    },
+    "ui_v18_main_page_cleanup": {
+      "based_on": "v17",
+      "removed_from_main_page": [
+        "exec-op-section-label",
+        "homeOperationalRow (bottom-grid)",
+        "decision-panel (لیست تصمیم‌های ضروری مدیریت)",
+        "project-panel (پروژه‌های شرکت - برنامه سال ۱۴۰۴)",
+        "latest-panel (آخرین تحولات مهم)"
+      ],
+      "preserved_in_subpages": [
+        "decisions/queue & decisions/cases (Decision Briefs)",
+        "projects/projects, projects/commitments & projects/milestones (1404 schedule)",
+        "risk/issues & memory/decisions (timeline & events)"
+      ],
+      "updated_at": "2026-12-17"
+    },
+    "ui_v20_integrated_products_and_reports": {
+      "based_on": "v18",
+      "portfolio_menu_fa": "محصولات",
+      "portfolio_hierarchy": [
+        "خانواده محصولات (۶ گروه)",
+        "محصولات مرتبط",
+        "پروژه‌ها و تعهدات مرتبط (فیلتر دقیق product_id)"
+      ],
+      "project_execution_tabs": [
+        "لیست پروژه‌ها",
+        "تعهدات",
+        "نقاط عطف",
+        "WBS",
+        "BOM و Cell",
+        "مسیر و فعالیت",
+        "سفارش و اجرا"
+      ],
+      "reports_menu_fa": "گزارشات",
+      "reports_sections": [
+        "داشبورد سه‌گانه (SPI / CPI=EV/AC / NEP+Donut)",
+        "نمودار SVG روند/مقایسه",
+        "جدول مقایسه تجمیعی و هشدارهای TECO"
+      ],
+      "evm_formula": "CV = EV - AC, CPI = EV / AC (single source of truth synced with Home Page)",
+      "updated_at": "2026-12-17"
+    },
+    "ui_v21_projects_and_decisions": {
+      "based_on": "v20",
+      "projects_menu": "Immersive executive hub unifying live WBS/EVM projects matrix with official 1404 manufacturing schedule, commitments, milestones, BOM, routing, orders, and commitment chain.",
+      "decisions_menu": "Immersive executive decision command center with live VaR/PNR KPIs, interactive feasible-only decision modal, steering committee queue, and exportable decision ledger.",
+      "updated_at": "2026-12-17"
+    },
+    "ui_v22_issues_and_solutions": {
+      "based_on": "v21",
+      "issues_menu": "Immersive 5M issues command hub with live VaR/WIP/COPQ KPIs, M5 filter, modal creation, CSV export, and one-click solution proposal linking.",
+      "solutions_menu": "Immersive solutions pipeline hub with ROI KPIs, card grid, modal creation, inline approve/reject actions synced with Home Page, and CSV export.",
+      "updated_at": "2026-12-17"
+    },
+    "ui_v24_complete_executive_cockpit": {
+      "based_on": "v23",
+      "upgraded_menus": [
+        "risk",
+        "interventions",
+        "resources",
+        "memory"
+      ],
+      "total_immersive_menus": 10,
+      "e2e_scenarios": "T1-T14",
+      "updated_at": "2026-12-17"
+    },
+    "ui_v25_visual_cartables_and_simulations": {
+      "based_on": "v24",
+      "manager_cockpit": "Graphical KPIs (donuts + sparklines), PO-to-KeyResource table with inline progress ticks, EV/PV/AC chart, Open/Closed Issues & Solutions donuts, 5M bars, PNR watch.",
+      "expert_cockpit": "Key-resource scoped graphical KPIs, component progress with QA evidence badges, EVM deviation chart, Open/Closed station donuts, lessons learned feed.",
+      "stress_test_scenarios": 2500,
+      "invariant_violations": 0,
+      "updated_at": "2026-12-19"
+    },
+    "ui_v26_role_adaptive_sidebar": {
+      "based_on": "v25",
+      "ceo_groups": [
+        "فرماندهی و تصمیم",
+        "پایش کلان تعهدات",
+        "حاکمیت و حافظه"
+      ],
+      "manager_groups": [
+        "داشبورد و کنترل ساخت",
+        "چالش، راهکار و منابع ۵M",
+        "تجربه و پیکربندی"
+      ],
+      "expert_groups": [
+        "میز کار ایستگاه تخصصی",
+        "ثبت عارضه و یادگیری"
+      ],
+      "data_integrity": "All underlying routes, KEYS, SQLite workspace sections, and WBS/KeyResource links remain 100% preserved.",
+      "updated_at": "2026-12-19"
+    },
+    "ui_v27_clean_production_and_no_overview": {
+      "based_on": "v26",
+      "demo_elements_removed": true,
+      "manager_and_expert_overview_removed": true,
+      "updated_at": "2026-12-19"
+    },
+    "ui_v28_portraits_and_banner_removal": {
+      "based_on": "v27",
+      "removed_banner_in_manager_and_expert": true,
+      "role_profiles": {
+        "ceo": "مهندس قاسمی · مدیرعامل",
+        "manager": "مهندس رضایی · مدیر میانی معاونت",
+        "expert": "مهندس حمید علوی · کارشناس منبع کلیدی"
+      },
+      "updated_at": "2026-12-19"
+    },
+    "ui_v31_production_release": {
+      "based_on": "v30",
+      "version": "31.0.0",
+      "demo_indicators_removed": true,
+      "overview_removed_for_manager_and_expert": true,
+      "commitment_evm_enabled": true,
+      "audit_log_and_reload_safe_undo": true,
+      "updated_at": "2026-12-19"
+    },
+    "ui_v32_ux_hardening": {
+      "based_on": "v31",
+      "version": "32.0.0",
+      "features": [
+        "breadcrumb",
+        "logic_chain_strip",
+        "sticky_headers",
+        "teco_pulse",
+        "keyboard_search"
+      ],
+      "updated_at": "2026-12-19"
+    },
+    "ui_v33_issues_and_clean_sidebar": {
+      "based_on": "v32",
+      "design_studio_removed_all_cartables": true,
+      "issues_page_renamed": "چالش‌ها",
+      "graphical_issue_cards": true,
+      "updated_at": "2026-12-19"
+    },
+    "m5_standardized_issue_chain": {
+      "version": "34.0.0",
+      "chain_order": [
+        "key_resource_id",
+        "m5_type",
+        "production_order_id",
+        "commitment_id",
+        "issue_type_code",
+        "issue_effect_code",
+        "order_impact_code",
+        "solution_code",
+        "routing_decision"
+      ],
+      "m5_types": {
+        "MACHINE": {
+          "label_fa": "ماشین‌آلات و تجهیزات (Machine)",
+          "label_en": "Machine & Equipment",
+          "color": "var(--warning)",
+          "resources": [
+            "MACH-TEST-01",
+            "MACH-ASSY-01",
+            "MACH-WIND-01"
+          ],
+          "standard_issues": [
+            {
+              "code": "M-CH-01",
+              "title": "خرابی ناگهانی یا افت دقت ابزار/ایستگاه",
+              "effects": [
+                {
+                  "code": "EFF-M01",
+                  "label": "توقف خط یا ایستگاه آزمون",
+                  "severity": "CRITICAL",
+                  "routing": "ESCALATE_MANAGER",
+                  "var_mult": 1.0,
+                  "delay_days": 10
+                },
+                {
+                  "code": "EFF-M02",
+                  "label": "کاهش ظرفیت مؤثر (۴۰٪ تا ۶۰٪)",
+                  "severity": "HIGH",
+                  "routing": "EXPERT_SELF",
+                  "var_mult": 0.6,
+                  "delay_days": 4
+                }
+              ],
+              "order_impacts": [
+                {
+                  "code": "IMP-PO-STOP",
+                  "label": "توقف کامل سفارش و قفل شدن انتقال به CNF/TECO",
+                  "status_risk": "BLOCKED",
+                  "cost_pct": 12
+                },
+                {
+                  "code": "IMP-PO-DELAY",
+                  "label": "تأخیر در موعد تحویل سفارش جاری (۴ تا ۱۰ روز)",
+                  "status_risk": "DELAYED",
+                  "cost_pct": 6
+                }
+              ],
+              "solutions": [
+                {
+                  "code": "SOL-M01",
+                  "title": "اعزام فوری تیم تعمیرات و کالیبراسیون اضطراری",
+                  "owner_level": "EXPERT",
+                  "cost_m": 25,
+                  "exec_days": 2,
+                  "delay_save": 4,
+                  "valid_effects": [
+                    "EFF-M02"
+                  ]
+                },
+                {
+                  "code": "SOL-M02",
+                  "title": "شیفت اضافه‌کاری ۲۴ ساعته + انتقال موازی به ایستگاه رزرو",
+                  "owner_level": "MANAGER",
+                  "cost_m": 120,
+                  "exec_days": 5,
+                  "delay_save": 9,
+                  "valid_effects": [
+                    "EFF-M01",
+                    "EFF-M02"
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "M-CH-02",
+              "title": "تراکم صف و تداخل ظرفیت بین دو سفارش ساخت",
+              "effects": [
+                {
+                  "code": "EFF-M03",
+                  "label": "لَگ انتظار در صف ایستگاه گلوگاه",
+                  "severity": "CRITICAL",
+                  "routing": "ESCALATE_MANAGER",
+                  "var_mult": 0.9,
+                  "delay_days": 12
+                },
+                {
+                  "code": "EFF-M04",
+                  "label": "جابه‌جایی موقت توالی کارگاه",
+                  "severity": "MEDIUM",
+                  "routing": "EXPERT_SELF",
+                  "var_mult": 0.4,
+                  "delay_days": 3
+                }
+              ],
+              "order_impacts": [
+                {
+                  "code": "IMP-PO-QUEUE",
+                  "label": "افزایش زمان انتظار (WIP) و خطر عبور از PNR تعهد",
+                  "status_risk": "AT_RISK",
+                  "cost_pct": 8
+                },
+                {
+                  "code": "IMP-PO-SEQ",
+                  "label": "تأخیر خفیف در شروع عملیات بعدی WBS",
+                  "status_risk": "MINOR_DELAY",
+                  "cost_pct": 3
+                }
+              ],
+              "solutions": [
+                {
+                  "code": "SOL-M03",
+                  "title": "بازچینی توالی صف و آماده‌سازی پیش از نوبت (SMED)",
+                  "owner_level": "EXPERT",
+                  "cost_m": 10,
+                  "exec_days": 1,
+                  "delay_save": 3,
+                  "valid_effects": [
+                    "EFF-M04"
+                  ]
+                },
+                {
+                  "code": "SOL-M04",
+                  "title": "برون‌سپاری تست/بالانس یا شیفت فوق‌العاده شبانه",
+                  "owner_level": "MANAGER",
+                  "cost_m": 110,
+                  "exec_days": 6,
+                  "delay_save": 10,
+                  "valid_effects": [
+                    "EFF-M03"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "MATERIAL": {
+          "label_fa": "متریال و تأمین (Material)",
+          "label_en": "Material & Supply",
+          "color": "var(--purple)",
+          "resources": [
+            "MAT-STATOR-C117",
+            "MAT-NACELLE-1412"
+          ],
+          "standard_issues": [
+            {
+              "code": "MAT-CH-01",
+              "title": "کسری موجودی یا تأخیر تأمین‌کننده در تحویل قطعه/ورق",
+              "effects": [
+                {
+                  "code": "EFF-MT01",
+                  "label": "توقف مونتاژ به دلیل نبود قطعه اصلی",
+                  "severity": "CRITICAL",
+                  "routing": "ESCALATE_MANAGER",
+                  "var_mult": 1.1,
+                  "delay_days": 14
+                },
+                {
+                  "code": "EFF-MT02",
+                  "label": "کسری جزئی قابل جبران با جایگزینی انبار",
+                  "severity": "MEDIUM",
+                  "routing": "EXPERT_SELF",
+                  "var_mult": 0.4,
+                  "delay_days": 3
+                }
+              ],
+              "order_impacts": [
+                {
+                  "code": "IMP-PO-HOLD",
+                  "label": "توقف ثبت مصرف BOM و افت شدید SPI",
+                  "status_risk": "BLOCKED",
+                  "cost_pct": 15
+                },
+                {
+                  "code": "IMP-PO-PART",
+                  "label": "تأخیر در تکمیل مرحله PCNF",
+                  "status_risk": "DELAYED",
+                  "cost_pct": 5
+                }
+              ],
+              "solutions": [
+                {
+                  "code": "SOL-MT01",
+                  "title": "تخصیص از موجودی رزرو انبار یا تهاتر داخلی",
+                  "owner_level": "EXPERT",
+                  "cost_m": 15,
+                  "exec_days": 2,
+                  "delay_save": 3,
+                  "valid_effects": [
+                    "EFF-MT02"
+                  ]
+                },
+                {
+                  "code": "SOL-MT02",
+                  "title": "خرید اضطراری از تأمین‌کننده پشتیبان با مجوز معاونت",
+                  "owner_level": "MANAGER",
+                  "cost_m": 180,
+                  "exec_days": 5,
+                  "delay_save": 12,
+                  "valid_effects": [
+                    "EFF-MT01",
+                    "EFF-MT02"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "MANPOWER": {
+          "label_fa": "نیروی انسانی متخصص (Manpower)",
+          "label_en": "Manpower & Skills",
+          "color": "var(--accent)",
+          "resources": [
+            "MAN-QC-FAT"
+          ],
+          "standard_issues": [
+            {
+              "code": "MP-CH-01",
+              "title": "کمبود نیروی متخصص یا ناظر کیفیت (QC/FAT)",
+              "effects": [
+                {
+                  "code": "EFF-MP01",
+                  "label": "عدم امکان صدور گواهی شاهد و بستن TECO",
+                  "severity": "HIGH",
+                  "routing": "ESCALATE_MANAGER",
+                  "var_mult": 0.85,
+                  "delay_days": 8
+                },
+                {
+                  "code": "EFF-MP02",
+                  "label": "کندی سرعت بازرسی روزانه",
+                  "severity": "MEDIUM",
+                  "routing": "EXPERT_SELF",
+                  "var_mult": 0.35,
+                  "delay_days": 2
+                }
+              ],
+              "order_impacts": [
+                {
+                  "code": "IMP-PO-NOEVID",
+                  "label": "قفل شدن شاهد کارگاهی و ۰٪ ماندن پیشرفت معتبر TECO",
+                  "status_risk": "EVIDENCE_LOCKED",
+                  "cost_pct": 7
+                },
+                {
+                  "code": "IMP-PO-SLOW",
+                  "label": "افزایش ساعت واقعی کار نسبت به استاندارد",
+                  "status_risk": "COST_DRIFT",
+                  "cost_pct": 4
+                }
+              ],
+              "solutions": [
+                {
+                  "code": "SOL-MP01",
+                  "title": "بازتوزیع برنامه بازرسی تیم داخلی در همان شیفت",
+                  "owner_level": "EXPERT",
+                  "cost_m": 8,
+                  "exec_days": 1,
+                  "delay_save": 2,
+                  "valid_effects": [
+                    "EFF-MP02"
+                  ]
+                },
+                {
+                  "code": "SOL-MP02",
+                  "title": "تخصیص تیم کمکی بازرسی یا اضافه‌کاری تخصصی",
+                  "owner_level": "MANAGER",
+                  "cost_m": 65,
+                  "exec_days": 3,
+                  "delay_save": 7,
+                  "valid_effects": [
+                    "EFF-MP01"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "METHOD": {
+          "label_fa": "روش‌ها، مهندسی و BOM (Method)",
+          "label_en": "Method & Engineering",
+          "color": "var(--text-secondary)",
+          "resources": [
+            "METH-ENG-BOM"
+          ],
+          "standard_issues": [
+            {
+              "code": "ME-CH-01",
+              "title": "عدم انطباق نقشه، دستورالعمل تست یا BOM",
+              "effects": [
+                {
+                  "code": "EFF-ME01",
+                  "label": "نیاز به اصلاح مهندسی (ECN) و دوباره‌کاری",
+                  "severity": "HIGH",
+                  "routing": "ESCALATE_MANAGER",
+                  "var_mult": 0.8,
+                  "delay_days": 9
+                },
+                {
+                  "code": "EFF-ME02",
+                  "label": "ابهام جزئی در مستندات آزمون",
+                  "severity": "MEDIUM",
+                  "routing": "EXPERT_SELF",
+                  "var_mult": 0.3,
+                  "delay_days": 2
+                }
+              ],
+              "order_impacts": [
+                {
+                  "code": "IMP-PO-REWORK",
+                  "label": "احتمال ایجاد سفارش دوباره‌کاری و هزینه COPQ",
+                  "status_risk": "REWORK_RISK",
+                  "cost_pct": 11
+                },
+                {
+                  "code": "IMP-PO-DOC",
+                  "label": "تأخیر کوتاه در تکمیل پرونده کیفی",
+                  "status_risk": "DOC_PENDING",
+                  "cost_pct": 2
+                }
+              ],
+              "solutions": [
+                {
+                  "code": "SOL-ME01",
+                  "title": "تکمیل و شفاف‌سازی دستورالعمل تست با تأیید کارشناس ارشد",
+                  "owner_level": "EXPERT",
+                  "cost_m": 5,
+                  "exec_days": 1,
+                  "delay_save": 2,
+                  "valid_effects": [
+                    "EFF-ME02"
+                  ]
+                },
+                {
+                  "code": "SOL-ME02",
+                  "title": "صدور سریع ECN رسمی و تأمین بودجه اصلاحیه",
+                  "owner_level": "MANAGER",
+                  "cost_m": 75,
+                  "exec_days": 4,
+                  "delay_save": 8,
+                  "valid_effects": [
+                    "EFF-ME01"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "MONEY": {
+          "label_fa": "مالی، نقدینگی و خزانه (Money)",
+          "label_en": "Money & Treasury",
+          "color": "var(--danger)",
+          "resources": [
+            "FIN-TREASURY-POOL"
+          ],
+          "standard_issues": [
+            {
+              "code": "MN-CH-01",
+              "title": "لَگ تخصیص نقدینگی یا محدودیت اعتبار اسنادی (LC)",
+              "effects": [
+                {
+                  "code": "EFF-MN01",
+                  "label": "توقف خرید خارجی یا پرداخت پیمانکار اصلی",
+                  "severity": "CRITICAL",
+                  "routing": "ESCALATE_MANAGER",
+                  "var_mult": 1.2,
+                  "delay_days": 16
+                },
+                {
+                  "code": "EFF-MN02",
+                  "label": "تأخیر کوتاه در تسویه خرد کارگاهی",
+                  "severity": "MEDIUM",
+                  "routing": "EXPERT_SELF",
+                  "var_mult": 0.4,
+                  "delay_days": 3
+                }
+              ],
+              "order_impacts": [
+                {
+                  "code": "IMP-PO-CASH",
+                  "label": "افزایش هزینه خواب سرمایه (۳۶٪ سالانه) و ریسک توقف سفارش",
+                  "status_risk": "CASH_STALLED",
+                  "cost_pct": 14
+                },
+                {
+                  "code": "IMP-PO-PETTY",
+                  "label": "کندی تأمین مصرفی‌های کوچک سفارش",
+                  "status_risk": "MINOR_DELAY",
+                  "cost_pct": 2
+                }
+              ],
+              "solutions": [
+                {
+                  "code": "SOL-MN01",
+                  "title": "استفاده از تنخواه جاری کارگاه برای رفع توقف خرد",
+                  "owner_level": "EXPERT",
+                  "cost_m": 12,
+                  "exec_days": 1,
+                  "delay_save": 3,
+                  "valid_effects": [
+                    "EFF-MN02"
+                  ]
+                },
+                {
+                  "code": "SOL-MN02",
+                  "title": "تهاتر مالی، تخصیص اولویت‌دار خزانه یا اعتبار اضطراری",
+                  "owner_level": "MANAGER",
+                  "cost_m": 150,
+                  "exec_days": 5,
+                  "delay_save": 14,
+                  "valid_effects": [
+                    "EFF-MN01"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "m5_validated_scenarios": [
+      {
+        "scenario_id": "SCN-5M-01",
+        "key_resource_id": "MACH-TEST-01",
+        "m5_type": "MACHINE",
+        "production_order_id": "PO-P1405-05",
+        "commitment_id": "COM-P1405-01",
+        "issue_type_code": "M-CH-02",
+        "issue_effect_code": "EFF-M03",
+        "order_impact_code": "IMP-PO-QUEUE",
+        "solution_code": "SOL-M04",
+        "routing_decision": "ESCALATE_MANAGER",
+        "status": "ESCALATED"
+      },
+      {
+        "scenario_id": "SCN-5M-02",
+        "key_resource_id": "MACH-ASSY-01",
+        "m5_type": "MACHINE",
+        "production_order_id": "PO-P1405-01",
+        "commitment_id": "COM-P1405-01",
+        "issue_type_code": "M-CH-01",
+        "issue_effect_code": "EFF-M02",
+        "order_impact_code": "IMP-PO-DELAY",
+        "solution_code": "SOL-M01",
+        "routing_decision": "EXPERT_SELF",
+        "status": "RESOLVED_BY_EXPERT"
+      },
+      {
+        "scenario_id": "SCN-5M-03",
+        "key_resource_id": "MAT-STATOR-C117",
+        "m5_type": "MATERIAL",
+        "production_order_id": "PO-P1405-02",
+        "commitment_id": "COM-P1405-01",
+        "issue_type_code": "MAT-CH-01",
+        "issue_effect_code": "EFF-MT01",
+        "order_impact_code": "IMP-PO-HOLD",
+        "solution_code": "SOL-MT02",
+        "routing_decision": "ESCALATE_MANAGER",
+        "status": "ESCALATED"
+      },
+      {
+        "scenario_id": "SCN-5M-04",
+        "key_resource_id": "MAN-QC-FAT",
+        "m5_type": "MANPOWER",
+        "production_order_id": "PO-P1405-04",
+        "commitment_id": "COM-P1405-02",
+        "issue_type_code": "MP-CH-01",
+        "issue_effect_code": "EFF-MP01",
+        "order_impact_code": "IMP-PO-NOEVID",
+        "solution_code": "SOL-MP02",
+        "routing_decision": "ESCALATE_MANAGER",
+        "status": "ESCALATED"
+      },
+      {
+        "scenario_id": "SCN-5M-05",
+        "key_resource_id": "METH-ENG-BOM",
+        "m5_type": "METHOD",
+        "production_order_id": "PO-P1412-02",
+        "commitment_id": "COM-P1412-01",
+        "issue_type_code": "ME-CH-01",
+        "issue_effect_code": "EFF-ME02",
+        "order_impact_code": "IMP-PO-DOC",
+        "solution_code": "SOL-ME01",
+        "routing_decision": "EXPERT_SELF",
+        "status": "RESOLVED_BY_EXPERT"
+      }
+    ],
+    "ui_v35_visual_issue_routing": {
+      "based_on": "v34",
+      "routing_rule": {
+        "LOW": "READY_FOR_EXPERT",
+        "MEDIUM": "PENDING_MANAGER_DECISION",
+        "HIGH": "PENDING_MANAGER_DECISION"
+      },
+      "updated_at": "2026-12-19"
+    },
+    "ui_v36_hybrid_5m_and_admin_taxonomy": {
+      "based_on": "v35",
+      "version": "36.0.0",
+      "decoupled_fields": [
+        "impacted_resource_id",
+        "root_5m_domain"
+      ],
+      "controlled_other_status": "PENDING_ADMIN_TAXONOMY",
+      "updated_at": "2026-12-20"
+    },
+    "v37_closed_loop_executions": [
+      {
+        "exec_id": "EXE-37-01",
+        "issue_id": "ISS-101",
+        "solution_id": "SOL-104",
+        "solution_code": "SOL-M04",
+        "solution_title": "شیفت اضافه‌کاری ۲۴ ساعته ایستگاه MACH-TEST-01 + آماده‌سازی موازی FAT",
+        "project_id": "P-1405",
+        "commitment_id": "COM-P1405-01",
+        "production_order_id": "PO-P1405-05",
+        "impacted_resource_id": "MACH-TEST-01",
+        "root_5m_domain": "MACHINE",
+        "approved_by_role": "CEO",
+        "approved_by_fa": "مدیرعامل (مهندس قاسمی)",
+        "assigned_expert": "مهندس حمید علوی",
+        "status": "IN_PROGRESS",
+        "progress_pct": 65,
+        "actual_cost_m": 82,
+        "actual_days": 4,
+        "evidence_ref": "گزارش شیفت شب ایستگاه FAT — نوبت ۱ و ۲",
+        "teco_synced": false,
+        "lesson_captured": false,
+        "updated_at": "2026-12-20T08:15:00Z"
+      },
+      {
+        "exec_id": "EXE-37-02",
+        "issue_id": "ISS-102",
+        "solution_id": "SOL-MT02",
+        "solution_code": "SOL-MT02",
+        "solution_title": "تخصیص اضطراری ورق سیلیکونی از انبار پشتیبان با مجوز معاونت تأمین",
+        "project_id": "P-1405",
+        "commitment_id": "COM-P1405-01",
+        "production_order_id": "PO-P1405-02",
+        "impacted_resource_id": "MAT-STATOR-C117",
+        "root_5m_domain": "MATERIAL",
+        "approved_by_role": "MANAGER",
+        "approved_by_fa": "مدیر میانی (مهندس رضایی)",
+        "assigned_expert": "مهندس حمید علوی",
+        "status": "NOT_STARTED",
+        "progress_pct": 0,
+        "actual_cost_m": 0,
+        "actual_days": 0,
+        "evidence_ref": "",
+        "teco_synced": false,
+        "lesson_captured": false,
+        "updated_at": "2026-12-20T08:30:00Z"
+      },
+      {
+        "exec_id": "EXE-37-03",
+        "issue_id": "ISS-5M-205",
+        "solution_id": "SOL-ME01",
+        "solution_code": "SOL-ME01",
+        "solution_title": "تکمیل و شفاف‌سازی دستورالعمل تست با تأیید کارشناس ارشد",
+        "project_id": "P-1412",
+        "commitment_id": "COM-P1412-01",
+        "production_order_id": "PO-P1412-02",
+        "impacted_resource_id": "METH-ENG-BOM",
+        "root_5m_domain": "METHOD",
+        "approved_by_role": "EXPERT",
+        "approved_by_fa": "کارشناس منبع کلیدی (شدت کم)",
+        "assigned_expert": "مهندس حمید علوی",
+        "status": "COMPLETED",
+        "progress_pct": 100,
+        "actual_cost_m": 5,
+        "actual_days": 1,
+        "evidence_ref": "نسخه بازنگری‌شده دستورالعمل FAT-REV4",
+        "teco_synced": true,
+        "lesson_captured": true,
+        "updated_at": "2026-12-19T16:40:00Z"
+      }
+    ],
+    "v37_reusable_lessons": [
+      {
+        "lesson_id": "LES-37-01",
+        "source_exec_id": "EXE-37-00",
+        "source_issue_id": "ISS-101",
+        "solution_code": "SOL-M04",
+        "solution_title": "شیفت اضافه‌کاری ۲۴ ساعته + آماده‌سازی موازی FAT",
+        "root_5m_domain": "MACHINE",
+        "key_resource_id": "MACH-TEST-01",
+        "issue_type_code": "M-CH-02",
+        "title": "رزرو پیش‌دستانه ظرفیت MACH-TEST-01 پیش از مرحله CNF",
+        "summary": "برای سفارش‌های بالای ۲۰۰ مگاوات، رزرو ۱۴ روز زودتر و آماده‌سازی موازی کابل‌ها، ۱۰ روز از تأخیر صف FAT کم می‌کند.",
+        "measured_delay_saved": 10,
+        "measured_cost_m": 110,
+        "effectiveness_score": 94,
+        "usage_count": 3,
+        "recommendable": true,
+        "status": "VERIFIED_REUSABLE",
+        "created_at": "2026-12-18T11:00:00Z"
+      },
+      {
+        "lesson_id": "LES-37-02",
+        "source_exec_id": "EXE-37-03",
+        "source_issue_id": "ISS-5M-205",
+        "solution_code": "SOL-ME01",
+        "solution_title": "تکمیل و شفاف‌سازی دستورالعمل تست با تأیید کارشناس ارشد",
+        "root_5m_domain": "METHOD",
+        "key_resource_id": "METH-ENG-BOM",
+        "issue_type_code": "ME-CH-01",
+        "title": "چک‌لیست استاندارد انطباق نقشه پیش از شروع آزمون",
+        "summary": "بازبینی ۲ ساعته نقشه و دستورالعمل تست توسط کارشناس ارشد، جلوی ایجاد COPQ و دوباره‌کاری در مرحله PCNF را می‌گیرد.",
+        "measured_delay_saved": 2,
+        "measured_cost_m": 5,
+        "effectiveness_score": 91,
+        "usage_count": 2,
+        "recommendable": true,
+        "status": "VERIFIED_REUSABLE",
+        "created_at": "2026-12-19T17:00:00Z"
+      },
+      {
+        "lesson_id": "LES-37-03",
+        "source_exec_id": "EXE-37-00B",
+        "source_issue_id": "ISS-102",
+        "solution_code": "SOL-MT02",
+        "solution_title": "خرید اضطراری از تأمین‌کننده پشتیبان با مجوز معاونت",
+        "root_5m_domain": "MATERIAL",
+        "key_resource_id": "MAT-STATOR-C117",
+        "issue_type_code": "MAT-CH-01",
+        "title": "تأمین موازی ورق سیلیکونی از سبد تأمین‌کنندگان گرید B",
+        "summary": "در کسری‌های بحرانی استاتور، فعال‌سازی قرارداد چارچوبی پشتیبان ظرف ۵ روز خط مونتاژ را باز نگه می‌دارد.",
+        "measured_delay_saved": 12,
+        "measured_cost_m": 180,
+        "effectiveness_score": 88,
+        "usage_count": 1,
+        "recommendable": true,
+        "status": "VERIFIED_REUSABLE",
+        "created_at": "2026-12-17T09:20:00Z"
+      }
+    ],
+    "ui_v37_closed_loop_pages": {
+      "based_on": "v36",
+      "version": "37.0.0",
+      "interconnected_pages": [
+        "issues",
+        "solutions",
+        "memory"
+      ],
+      "lesson_recommendation_enabled": true,
+      "updated_at": "2026-12-20"
+    },
+    "macro_economic_sanctions_profile": {
+      "version": "38.0.0",
+      "annual_sales_baseline_b": 5000.0,
+      "unit_fa": "میلیارد تومان",
+      "carrying_cost_rate": 0.45,
+      "avg_bom_fx_inflation_pct": 34.0,
+      "sanctions_supply_delay_avg_days": 26,
+      "currency_shock_scenarios": [
+        {
+          "id": "BASE_SANCTIONS",
+          "label_fa": "مبنای تحریم و تورم فعلی (۴۵٪)",
+          "cost_mult": 1.0,
+          "delay_add_days": 0,
+          "carry_rate": 0.45
+        },
+        {
+          "id": "STRESS_15",
+          "label_fa": "تشدید تحریم و تأخیر LC (+۱۵٪ هزینه)",
+          "cost_mult": 1.15,
+          "delay_add_days": 18,
+          "carry_rate": 0.5
+        },
+        {
+          "id": "FX_SHOCK_30",
+          "label_fa": "شوک ارزی شدید (+۳۰٪ هزینه)",
+          "cost_mult": 1.3,
+          "delay_add_days": 35,
+          "carry_rate": 0.55
+        }
+      ],
+      "note_fa": "مبتنی بر فروش سال گذشته ۵,۰۰۰ میلیارد تومان شرکت بازای کل تعهدات و شرایط اقتصادی/تحریمی ایران"
+    },
+    "ui_v38_macro_5000b_calibration": {
+      "based_on": "v37",
+      "version": "38.0.0",
+      "annual_sales_baseline_b": 5000.0,
+      "all_projects_plan_deviated": true,
+      "carrying_cost_rate": 0.45,
+      "updated_at": "2026-12-20"
+    },
+    "ui_v41_solution_picker_and_sync": {
+      "based_on": "v40",
+      "version": "41.0.0",
+      "multi_option_solution_picker": true,
+      "full_reactive_sync_after_teco": true,
+      "updated_at": "2026-12-20"
+    },
+    "ui_v42_full_sqlite_dynamic_db": {
+      "based_on": "v41",
+      "version": "42.0.0",
+      "sqlite_workspace_persisted_tables": [
+        "wbsRecords",
+        "wbsTrendSnapshots",
+        "issues",
+        "solutions",
+        "v37Executions",
+        "v37Lessons",
+        "adminTaxonomyQueue",
+        "v40Transactions",
+        "auditLog",
+        "decisions",
+        "v38StressId"
+      ],
+      "auto_409_retry": true,
+      "tx_csv_export": true,
+      "updated_at": "2026-12-20"
+    }
+  },
+  "sap_s4_mapping": {
+    "version": "36.0.0",
+    "date": "2026-12-20",
+    "mappings": [
+      {
+        "pvpt": "ProductFamily / Product",
+        "sap_module": "MM",
+        "sap_object": "Material Group / Material Master",
+        "table": "MARA / MARM",
+        "tcode": "MM03"
+      },
+      {
+        "pvpt": "Commitment",
+        "sap_module": "SD",
+        "sap_object": "Sales Contract / Billing Plan",
+        "table": "VBAK / VBAP / FPLT",
+        "tcode": "VA43"
+      },
+      {
+        "pvpt": "ProjectInstance / WBS",
+        "sap_module": "PS",
+        "sap_object": "Project Definition / WBS Element",
+        "table": "PROJ / PRPS",
+        "tcode": "CJ20N"
+      },
+      {
+        "pvpt": "Component / ProductionOrder",
+        "sap_module": "PP",
+        "sap_object": "BOM / Production Order",
+        "table": "STPO / AUFK / AFKO",
+        "tcode": "CO03"
+      },
+      {
+        "pvpt": "KeyResource",
+        "sap_module": "PP / MM / FI",
+        "sap_object": "Work Center / Critical Material / Cost Pool",
+        "table": "CRHD / MARC",
+        "tcode": "CR03"
+      },
+      {
+        "pvpt": "Issue (5M + Hybrid)",
+        "sap_module": "QM",
+        "sap_object": "Quality / Process Notification",
+        "table": "QMEL / QMFE",
+        "tcode": "QM01"
+      },
+      {
+        "pvpt": "Solution",
+        "sap_module": "QM / Custom",
+        "sap_object": "Notification Task / ZPVPT_SOL",
+        "table": "QMSM / ZPVPT_SOL",
+        "tcode": "QM02"
+      },
+      {
+        "pvpt": "DecisionLedger",
+        "sap_module": "Workflow",
+        "sap_object": "SAP Flexible Workflow / My Inbox",
+        "table": "SWWWIHEAD / ZPVPT_DEC",
+        "tcode": "SWI1"
+      },
+      {
+        "pvpt": "Evidence",
+        "sap_module": "DMS / QM",
+        "sap_object": "GOS Attachment / Usage Decision",
+        "table": "QAVE / TOA01",
+        "tcode": "QA32"
+      },
+      {
+        "pvpt": "LessonLearned",
+        "sap_module": "QM / KB",
+        "sap_object": "Catalog Update / ZPVPT_LESSON",
+        "table": "ZPVPT_LESSON / QS41",
+        "tcode": "QS41"
+      }
+    ]
+  },
+  "macro_economic_sanctions_profile": {
+    "version": "38.0.0",
+    "annual_sales_baseline_b": 5000.0,
+    "unit_fa": "میلیارد تومان",
+    "carrying_cost_rate": 0.45,
+    "avg_bom_fx_inflation_pct": 34.0,
+    "sanctions_supply_delay_avg_days": 26,
+    "currency_shock_scenarios": [
+      {
+        "id": "BASE_SANCTIONS",
+        "label_fa": "مبنای تحریم و تورم فعلی (۴۵٪)",
+        "cost_mult": 1.0,
+        "delay_add_days": 0,
+        "carry_rate": 0.45
+      },
+      {
+        "id": "STRESS_15",
+        "label_fa": "تشدید تحریم و تأخیر LC (+۱۵٪ هزینه)",
+        "cost_mult": 1.15,
+        "delay_add_days": 18,
+        "carry_rate": 0.5
+      },
+      {
+        "id": "FX_SHOCK_30",
+        "label_fa": "شوک ارزی شدید (+۳۰٪ هزینه)",
+        "cost_mult": 1.3,
+        "delay_add_days": 35,
+        "carry_rate": 0.55
+      }
+    ],
+    "note_fa": "مبتنی بر فروش سال گذشته ۵,۰۰۰ میلیارد تومان شرکت بازای کل تعهدات و شرایط اقتصادی/تحریمی ایران"
+  }
+}

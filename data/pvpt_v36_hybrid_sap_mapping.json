@@ -1,0 +1,76 @@
+{
+  "version": "36.0.0",
+  "date": "2026-12-20",
+  "mappings": [
+    {
+      "pvpt": "ProductFamily / Product",
+      "sap_module": "MM",
+      "sap_object": "Material Group / Material Master",
+      "table": "MARA / MARM",
+      "tcode": "MM03"
+    },
+    {
+      "pvpt": "Commitment",
+      "sap_module": "SD",
+      "sap_object": "Sales Contract / Billing Plan",
+      "table": "VBAK / VBAP / FPLT",
+      "tcode": "VA43"
+    },
+    {
+      "pvpt": "ProjectInstance / WBS",
+      "sap_module": "PS",
+      "sap_object": "Project Definition / WBS Element",
+      "table": "PROJ / PRPS",
+      "tcode": "CJ20N"
+    },
+    {
+      "pvpt": "Component / ProductionOrder",
+      "sap_module": "PP",
+      "sap_object": "BOM / Production Order",
+      "table": "STPO / AUFK / AFKO",
+      "tcode": "CO03"
+    },
+    {
+      "pvpt": "KeyResource",
+      "sap_module": "PP / MM / FI",
+      "sap_object": "Work Center / Critical Material / Cost Pool",
+      "table": "CRHD / MARC",
+      "tcode": "CR03"
+    },
+    {
+      "pvpt": "Issue (5M + Hybrid)",
+      "sap_module": "QM",
+      "sap_object": "Quality / Process Notification",
+      "table": "QMEL / QMFE",
+      "tcode": "QM01"
+    },
+    {
+      "pvpt": "Solution",
+      "sap_module": "QM / Custom",
+      "sap_object": "Notification Task / ZPVPT_SOL",
+      "table": "QMSM / ZPVPT_SOL",
+      "tcode": "QM02"
+    },
+    {
+      "pvpt": "DecisionLedger",
+      "sap_module": "Workflow",
+      "sap_object": "SAP Flexible Workflow / My Inbox",
+      "table": "SWWWIHEAD / ZPVPT_DEC",
+      "tcode": "SWI1"
+    },
+    {
+      "pvpt": "Evidence",
+      "sap_module": "DMS / QM",
+      "sap_object": "GOS Attachment / Usage Decision",
+      "table": "QAVE / TOA01",
+      "tcode": "QA32"
+    },
+    {
+      "pvpt": "LessonLearned",
+      "sap_module": "QM / KB",
+      "sap_object": "Catalog Update / ZPVPT_LESSON",
+      "table": "ZPVPT_LESSON / QS41",
+      "tcode": "QS41"
+    }
+  ]
+}

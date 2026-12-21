@@ -1,0 +1,6 @@
+{
+  "name": "PVPT — PARS Value Protection Tower",
+  "description": "PARS Value Protection Tower (MANG_08 v42.0.0) with SQLite persistence and E2E verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

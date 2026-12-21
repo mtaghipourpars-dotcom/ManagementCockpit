@@ -1,0 +1,21 @@
+/* کنترل نمایش اقدامات بر اساس کارتابل فعال */
+body[data-cartable="expert"] [data-action="approve-solution"],
+body[data-cartable="expert"] [data-action="reject-solution"],
+body[data-cartable="expert"] form[data-form="mang07-decision"] {
+  display: none !important;
+}
+.cartable-switcher {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cartable-switcher option {
+  color: #0f172a;
+  background: #ffffff;
+}
