@@ -2757,6 +2757,7 @@ html[dir="ltr"] .sidebar .nav { text-align: left !important; }
 .risk-legend-item .lbl { display: inline-flex; align-items: center; gap: 6px; }
 .risk-legend-item i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 .risk-legend-item b { color: var(--text-primary); font-weight: 800; }
+.pvpt-bidi-code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 
 /* Row 5: 6 Generator Product Family Strip WITH REAL PRODUCT IMAGES */
 .exec-family-strip {
@@ -3381,7 +3382,7 @@ body[data-cartable="expert"] form[data-form="mang07-approve-lesson-form"] {
       <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
       </svg>
-      <span class="notif-badge" id="liveNotifBadge">3</span>
+      <span class="notif-badge" id="liveNotifBadge">۳</span>
     </div>
     <div class="user" data-nav-page="sources" data-nav-view="access" title="مشاهده نقش‌ها و مسئولیت‌های دسترسی">
       <div class="avatar" aria-hidden="true">
@@ -3447,14 +3448,14 @@ body[data-cartable="expert"] form[data-form="mang07-approve-lesson-form"] {
       <!-- ROW 2: 4 Distinct Non-Uniform Executive KPI Cards -->
       <section class="exec-kpi-grid" aria-label="شاخص‌های کلیدی اجرایی">
         <!-- KPI 1: VaR with Crimson Area/Line Sparkline -->
-        <article class="exec-kpi-card is-danger kpi-var-highlight" data-nav-page="risk" data-nav-view="map" data-filter-status="AT_RISK" data-filter-context="پروژه‌ها و تعهدات دارای ارزش در معرض خطر (۴ پروژه · ۳,۲۵۰ میلیارد تومان - OPERATIONAL)">
+        <article class="exec-kpi-card is-danger kpi-var-highlight" id="kpiVarCard" data-nav-page="risk" data-nav-view="map" data-filter-status="AT_RISK" data-filter-context="پروژه‌ها و تعهدات بحرانی و پرریسک (۴ پروژه · ۲,۸۸۰ میلیارد تومان)">
           <div class="exec-kpi-top">
             <span class="exec-kpi-title kpi-head-title"><span class="exec-kpi-ico danger">⚠</span><span class="kpi-txt" id="kpiLblVar">ارزش در معرض خطر</span></span>
           </div>
           <div class="exec-kpi-body">
             <div>
-              <div class="exec-kpi-val danger"><span id="kpiVarAmount">۳,۲۵۰</span> میلیارد تومان</div>
-              <div class="exec-kpi-sub"><span id="kpiVarCount">4</span> پروژه بحرانی / پرریسک</div>
+              <div class="exec-kpi-val danger"><span id="kpiVarAmount">۲,۸۸۰</span> میلیارد تومان</div>
+              <div class="exec-kpi-sub"><span id="kpiVarCount">۴</span> پروژه بحرانی / پرریسک</div>
             </div>
             <svg viewBox="0 0 92 38" width="92" height="38" aria-hidden="true">
               <defs>
@@ -3470,14 +3471,14 @@ body[data-cartable="expert"] form[data-form="mang07-approve-lesson-form"] {
         </article>
 
         <!-- KPI 2: Liquidity at Risk with Ascending Vertical Bar Chart -->
-        <article class="exec-kpi-card is-warning kpi-amber-tint" data-nav-page="resources" data-nav-view="cash" data-filter-status="CASH_DELAY" data-filter-context="مراحل وصول و نقدینگی در معرض تأخیر (۲ مرحله وصول · ≈ ۱,۱۸۰ میلیارد تومان - OPERATIONAL)">
+        <article class="exec-kpi-card is-warning kpi-amber-tint" id="kpiCashCard" data-nav-page="resources" data-nav-view="cash" data-filter-status="CASH_DELAY" data-filter-context="مراحل وصول و نقدینگی در معرض تأخیر (۲ مرحله وصول · ۱,۱۸۰ میلیارد تومان)">
           <div class="exec-kpi-top">
             <span class="exec-kpi-title kpi-head-title"><span class="exec-kpi-ico warning">🪙</span><span class="kpi-txt" id="kpiLblCash">نقدینگی در معرض خطر</span></span>
           </div>
           <div class="exec-kpi-body">
             <div>
               <div class="exec-kpi-val warning"><span id="kpiCashAmount">۱,۱۸۰</span> میلیارد تومان</div>
-              <div class="exec-kpi-sub"><span id="kpiCashCount">2</span> مرحله وصول معوق</div>
+              <div class="exec-kpi-sub"><span id="kpiCashCount">۲</span> مرحله وصول معوق</div>
             </div>
             <svg viewBox="0 0 76 38" width="76" height="38" aria-hidden="true">
               <rect x="2"  y="28" width="6" height="8"  rx="2" fill="var(--warning)" opacity="0.45"/>
@@ -3493,20 +3494,21 @@ body[data-cartable="expert"] form[data-form="mang07-approve-lesson-form"] {
         </article>
 
         <!-- KPI 3: Customer Commitments with Horizontal Segmented Status Bar -->
-        <article class="exec-kpi-card is-warning kpi-orange-tint" data-nav-page="projects" data-nav-view="commitments" data-filter-status="CUSTOMER_AT_RISK" data-filter-context="تعهدات تحویل مشتری در معرض خطر (۳ پروژه: P-1405، P-1398، P-1412)">
+        <article class="exec-kpi-card is-warning kpi-orange-tint" id="kpiCustCard" data-nav-page="projects" data-nav-view="commitments" data-filter-status="CUSTOMER_AT_RISK" data-filter-context="تعهدات تحویل مشتری در معرض خطر (۴ پروژه بحرانی / پرریسک)">
           <div class="exec-kpi-top">
             <span class="exec-kpi-title kpi-head-title"><span class="exec-kpi-ico warning">🤝</span><span class="kpi-txt" id="kpiLblCust">تعهدات مشتری</span></span>
-            <span class="exec-mini-pill warning">در معرض ریسک</span>
+            <span class="exec-mini-pill warning" id="kpiCustStatusPill">در معرض ریسک</span>
           </div>
           <div>
             <div class="exec-kpi-body" style="align-items:baseline;margin-bottom:8px">
-              <div class="exec-kpi-val warning" style="font-size:18px"><span id="kpiCustCount">3</span> پروژه در معرض ریسک</div>
-              <div class="exec-kpi-sub">۳ از ۱۲ تعهد</div>
+              <div class="exec-kpi-val warning" style="font-size:18px"><span id="kpiCustCount">۴</span> پروژه در معرض ریسک</div>
+              <div class="exec-kpi-sub" id="kpiCustCommitSub">۵ از ۸ تعهد</div>
             </div>
-            <div class="exec-seg-bar" aria-hidden="true">
-              <span style="width:18%;background:var(--danger)"></span>
-              <span style="width:24%;background:var(--warning)"></span>
-              <span style="width:58%;background:var(--accent)"></span>
+            <div class="exec-seg-bar" id="kpiCustSegBar" aria-hidden="true">
+              <span style="width:37.5%;background:var(--danger)"></span>
+              <span style="width:25%;background:var(--warning)"></span>
+              <span style="width:25%;background:#EAB308"></span>
+              <span style="width:12.5%;background:var(--success)"></span>
             </div>
           </div>
         </article>
@@ -3518,8 +3520,8 @@ body[data-cartable="expert"] form[data-form="mang07-approve-lesson-form"] {
           </div>
           <div class="exec-kpi-body">
             <div>
-              <div class="exec-kpi-val success" id="kpiOverallPct" title="پیشرفت فیزیکی معتبر (TECO + شاهد) در برابر برنامه — جهت: لحظه‌ای">80.2%</div>
-              <div class="exec-kpi-sub">پیشرفت تجمعی معتبر (<span id="kpiTecoSummary">۹/۱۶ TECO</span>)</div>
+              <div class="exec-kpi-val success" id="kpiOverallPct" title="پیشرفت فیزیکی معتبر (TECO + شاهد) در برابر برنامه — جهت: لحظه‌ای">—</div>
+              <div class="exec-kpi-sub">پیشرفت تجمعی معتبر (<span id="kpiTecoSummary">۷/۱۶ TECO</span>)</div>
             </div>
             <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">
               <circle cx="22" cy="22" r="17" fill="none" stroke="var(--bg-track)" stroke-width="5"/>
@@ -3540,9 +3542,9 @@ body[data-cartable="expert"] form[data-form="mang07-approve-lesson-form"] {
           </div>
           <div class="exec-econ-layout">
             <div>
-              <div class="exec-econ-num">تولید خالص (NEP): <span id="homeEconNet" title="خالص تولید اقتصادی (NEP = ارزش محقق‌شده − هزینه واقعی − خواب سرمایه ۴۵٪)">—</span> م.ت</div>
-              <div class="exec-carry-note">ارزش محقق‌شده: <strong id="homeEconRealized" style="color:var(--text-primary)">—</strong> م.ت</div>
-              <div class="exec-carry-note">هزینه فرصت سرمایه در گردش (۴۵٪): <strong id="homeEconCarry" style="color:var(--danger)">—</strong> م.ت</div>
+              <div class="exec-econ-num">تولید خالص (NEP): <span id="homeEconNet" title="خالص تولید اقتصادی (NEP = ارزش فروش محقق‌شده − هزینه واقعی − خواب سرمایه ۴۵٪)">—</span> م.ت</div>
+              <div class="exec-carry-note">ارزش فروش محقق‌شده: <strong id="homeEconRealized" style="color:var(--text-primary)">—</strong> م.ت</div>
+              <div class="exec-carry-note">هزینه فرصت سرمایه در گردش (<span id="homeEconCarryRate">۴۵٪</span>): <strong id="homeEconCarry" style="color:var(--danger)">—</strong> م.ت</div>
             </div>
             <svg viewBox="0 0 64 64" width="60" height="60" style="flex-shrink:0" aria-hidden="true">
               <circle cx="32" cy="32" r="24" fill="none" stroke="var(--bg-track)" stroke-width="8"/>
@@ -3550,7 +3552,7 @@ body[data-cartable="expert"] form[data-form="mang07-approve-lesson-form"] {
                 stroke-dasharray="96 151" transform="rotate(-90 32 32)"/>
               <circle cx="32" cy="32" r="24" fill="none" stroke="var(--danger)" stroke-width="8"
                 stroke-dasharray="50 151" stroke-dashoffset="-100" transform="rotate(-90 32 32)"/>
-              <text x="32" y="36" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="900">۴۵٪</text>
+              <text id="homeEconDonutRate" x="32" y="36" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="900">۴۵٪</text>
             </svg>
           </div>
         </article>
@@ -3570,7 +3572,7 @@ body[data-cartable="expert"] form[data-form="mang07-approve-lesson-form"] {
           </div>
           <div class="exec-pillar-foot">
             <span><i class="kpi-dot" id="homeCostDot" style="background:var(--success)"></i>شاخص عملکرد هزینه CPI: <strong id="homeCostCpi" title="شاخص عملکرد هزینه (CPI = EV / AC)؛ مقادیر ≥ ۱.۰۰ مطلوب هستند">—</strong></span>
-            <small>هزینه واقعی در برابر بودجه برنامه‌ای</small>
+            <small>شاخص CPI بر مبنای بهای تمام‌شده (EV / AC)</small>
           </div>
         </article>
 
@@ -3601,7 +3603,7 @@ body[data-cartable="expert"] form[data-form="mang07-approve-lesson-form"] {
         <div class="exec-stack">
           <article class="exec-panel">
             <div class="exec-panel-head">
-              <h2>چالش‌های کلیدی سازمانی (گلوگاه‌های 5M) <span class="exec-count-badge danger" id="homeIssuesCountBadge">4</span></h2>
+              <h2>چالش‌های کلیدی سازمانی (گلوگاه‌های 5M) <span class="exec-count-badge danger" id="homeIssuesCountBadge">۴</span></h2>
               <button type="button" class="exec-btn ghost-sm" data-nav-page="issues" data-nav-view="overview">مدیریت چالش‌ها ←</button>
             </div>
             <div class="exec-panel-body">
@@ -3611,7 +3613,7 @@ body[data-cartable="expert"] form[data-form="mang07-approve-lesson-form"] {
 
           <article class="exec-panel">
             <div class="exec-panel-head">
-              <h2>راهکارهای کلیدی منتخب و مصوبات <span class="exec-count-badge success" id="homeSolutionsCountBadge">3</span></h2>
+              <h2>راهکارهای کلیدی منتخب و مصوبات <span class="exec-count-badge success" id="homeSolutionsCountBadge">۳</span></h2>
               <button type="button" class="exec-btn ghost-sm" data-nav-page="solutions" data-nav-view="overview">صف راهکارها ←</button>
             </div>
             <div class="exec-panel-body">
@@ -3628,7 +3630,7 @@ body[data-cartable="expert"] form[data-form="mang07-approve-lesson-form"] {
           </div>
           <div class="exec-panel-body" style="display:flex;align-items:center">
             <div class="risk-map-layout" style="width:100%">
-              <svg class="risk-chart" viewBox="0 0 460 250" role="img" aria-label="نقشه ریسک و ارزش پروژه‌ها">
+              <svg class="risk-chart" id="homeRiskScatterSvg" viewBox="0 0 460 250" role="img" aria-label="نقشه ریسک و ارزش پروژه‌ها">
                 <!-- 4 Theme-Aware Quadrants -->
                 <rect x="48"  y="12"  width="180" height="100" fill="var(--quad-crit)" data-nav-page="risk" data-nav-view="map" data-filter-status="CRITICAL"/>
                 <rect x="228" y="12"  width="216" height="100" fill="var(--quad-high)" data-nav-page="risk" data-nav-view="map" data-filter-status="HIGH_RISK"/>
@@ -3665,34 +3667,15 @@ body[data-cartable="expert"] form[data-form="mang07-approve-lesson-form"] {
                 <text x="440" y="229" text-anchor="middle" fill="var(--text-muted)" font-size="9.5">۱۲۰</text>
                 <text x="246" y="245" text-anchor="middle" fill="var(--text-secondary)" font-size="10" font-weight="700">زمان تا نقطه غیرقابل بازگشت (روز)</text>
 
-                <!-- Clickable Bubbles matching actual unique project IDs -->
-                <circle cx="152" cy="40"  r="12" fill="var(--danger)" opacity="0.92" data-nav-page="projects" data-nav-view="projects" data-filter-project="P-1405" data-filter-context="پروژه P-1405 (بحرانی · ۱,۲۰۰ میلیارد · ۵ روز تا PNR)"><title>P-1405 · ۱,۲۰۰ میلیارد · ۵ روز</title></circle>
-                <text x="172" y="44" fill="var(--text-primary)" font-size="9.5" font-weight="700" pointer-events="none">P-1405</text>
-
-                <circle cx="110" cy="84"  r="9.5" fill="var(--danger)" opacity="0.88" data-nav-page="projects" data-nav-view="projects" data-filter-project="P-1398" data-filter-context="پروژه P-1398 (بحرانی · ۸۵۰ میلیارد · ۱۲ روز تا PNR)"><title>P-1398 · ۸۵۰ میلیارد · ۱۲ روز</title></circle>
-                <text x="128" y="88" fill="var(--text-primary)" font-size="9.5" font-weight="700" pointer-events="none">P-1398</text>
-
-                <circle cx="272" cy="86"  r="9" fill="var(--warning)" opacity="0.92" data-nav-page="projects" data-nav-view="projects" data-filter-project="P-1412" data-filter-context="پروژه P-1412 (پرریسک · ۶۰۰ میلیارد · ۲۸ روز تا PNR)"><title>P-1412 · ۶۰۰ میلیارد · ۲۸ روز</title></circle>
-                <text x="290" y="90" fill="var(--text-primary)" font-size="9.5" font-weight="700" pointer-events="none">P-1412</text>
-
-                <circle cx="182" cy="146" r="8" fill="#EAB308" opacity="0.92" data-nav-page="projects" data-nav-view="projects" data-filter-project="P-1401" data-filter-context="پروژه P-1401 (نیازمند توجه · ۲۳۰ میلیارد · ۵۵ روز تا PNR)"><title>P-1401 · ۲۳۰ میلیارد · ۵۵ روز</title></circle>
-                <text x="198" y="150" fill="var(--text-primary)" font-size="9" font-weight="700" pointer-events="none">P-1401</text>
-
-                <circle cx="282" cy="138" r="7.5" fill="var(--success)" opacity="0.9" data-nav-page="projects" data-nav-view="projects" data-filter-project="P-1395" data-filter-context="پروژه P-1395 (مطابق برنامه · ۴۰۰ میلیارد)"><title>P-1395 · تحویل به‌موقع</title></circle>
-                <text x="298" y="142" fill="var(--text-primary)" font-size="9" font-weight="700" pointer-events="none">P-1395</text>
-
-                <circle cx="332" cy="166" r="6.5" fill="var(--success)" opacity="0.88" data-nav-page="value_reports" data-nav-view="three_pillar" data-filter-family="MOTORS"><title>PRJ-MOTOR-01 · مطلوب</title></circle>
-                <text x="346" y="170" fill="var(--text-secondary)" font-size="8.5" pointer-events="none">MOTORS</text>
-
-                <circle cx="378" cy="182" r="6.5" fill="var(--success)" opacity="0.88" data-nav-page="value_reports" data-nav-view="three_pillar" data-filter-family="BUSDuct"><title>PRJ-BUSD-01 · مطلوب</title></circle>
-                <text x="392" y="186" fill="var(--text-secondary)" font-size="8.5" pointer-events="none">BUSD</text>
+                <!-- Dynamically rendered bubbles from live WBS/project state -->
+                <g id="homeRiskBubblesLayer"></g>
               </svg>
 
-              <div class="risk-legend-col">
-                <div class="risk-legend-item" data-nav-page="risk" data-nav-view="map" data-filter-status="CRITICAL"><span class="lbl"><i style="background:var(--danger)"></i>بحرانی</span><b>4</b></div>
-                <div class="risk-legend-item" data-nav-page="risk" data-nav-view="map" data-filter-status="HIGH_RISK"><span class="lbl"><i style="background:var(--warning)"></i>پرریسک</span><b>3</b></div>
-                <div class="risk-legend-item" data-nav-page="risk" data-nav-view="map" data-filter-status="ATTENTION"><span class="lbl"><i style="background:#EAB308"></i>نیازمند توجه</span><b>5</b></div>
-                <div class="risk-legend-item" data-nav-page="risk" data-nav-view="map" data-filter-status="HEALTHY"><span class="lbl"><i style="background:var(--success)"></i>مطلوب</span><b>8</b></div>
+              <div class="risk-legend-col" id="homeRiskLegend">
+                <div class="risk-legend-item" data-nav-page="risk" data-nav-view="map" data-filter-status="CRITICAL"><span class="lbl"><i style="background:var(--danger)"></i>بحرانی</span><b id="riskLegendCrit">—</b></div>
+                <div class="risk-legend-item" data-nav-page="risk" data-nav-view="map" data-filter-status="HIGH_RISK"><span class="lbl"><i style="background:var(--warning)"></i>پرریسک</span><b id="riskLegendHigh">—</b></div>
+                <div class="risk-legend-item" data-nav-page="risk" data-nav-view="map" data-filter-status="ATTENTION"><span class="lbl"><i style="background:#EAB308"></i>نیازمند توجه</span><b id="riskLegendAtt">—</b></div>
+                <div class="risk-legend-item" data-nav-page="risk" data-nav-view="map" data-filter-status="HEALTHY"><span class="lbl"><i style="background:var(--success)"></i>مطلوب</span><b id="riskLegendOk">—</b></div>
               </div>
             </div>
           </div>

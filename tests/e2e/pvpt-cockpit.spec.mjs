@@ -374,7 +374,9 @@ test.describe('PVPT v20–v22 Integrated Executive Cockpit E2E', () => {
     await expect(page.locator('#homePage .v38-macro-panel')).toHaveCount(0);
     const summary = await page.evaluate(() => window.pvptV38.getSummary());
     expect(Math.round(summary.totalSales)).toBe(5000);
-    expect(summary.deviatedProjects).toBe(summary.totalProjects);
+    expect(summary.totalProjects).toBe(7);
+    expect(summary.deviatedProjects).toBe(6);
+    expect(summary.healthyProjects).toBe(1);
     expect(summary.portfolioCpi).toBeLessThan(1.0);
   });
 
@@ -404,5 +406,157 @@ test.describe('PVPT v20–v22 Integrated Executive Cockpit E2E', () => {
     expect(keys).toContain('adminTaxonomyQueue');
     expect(keys).toContain('v40Transactions');
     expect(keys).toContain('auditLog');
+  });
+
+  test('T24: v42.2 Golden Demo Path, Home Reconciliation & RTL/Bidi Polish', async ({ page }) => {
+    const toEnDigits = s => String(s || '').replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+    await waitForAppReady(page);
+
+    // 0) Version & clean Home baseline
+    const ver = await page.evaluate(() => window.pvptV42.version);
+    expect(ver).toBe('42.2.0');
+    await expect(page.locator('#homePage .exec-alert-bar')).toHaveCount(0);
+    await expect(page.locator('#homePage .v38-macro-panel')).toHaveCount(0);
+
+    // 1) Scatter Matrix legend strictly sums to 7 & matches plotted bubbles
+    const bubbleCount = await page.locator('#homeRiskBubblesLayer circle').count();
+    expect(bubbleCount).toBe(7);
+    const legendCrit = Number(toEnDigits(await page.locator('#riskLegendCrit').textContent()));
+    const legendHigh = Number(toEnDigits(await page.locator('#riskLegendHigh').textContent()));
+    const legendAtt  = Number(toEnDigits(await page.locator('#riskLegendAtt').textContent()));
+    const legendOk   = Number(toEnDigits(await page.locator('#riskLegendOk').textContent()));
+    expect(legendCrit + legendHigh + legendAtt + legendOk).toBe(7);
+    expect(legendOk).toBe(1);
+
+    // KPI 1 & KPI 3 reconciled to exact same critical+high-risk project count and 8 commitments
+    const kpiVarCount = Number(toEnDigits(await page.locator('#kpiVarCount').textContent()));
+    const kpiCustCount = Number(toEnDigits(await page.locator('#kpiCustCount').textContent()));
+    const custSub = await page.locator('#kpiCustCommitSub').textContent();
+    expect(kpiVarCount).toBe(legendCrit + legendHigh);
+    expect(kpiCustCount).toBe(kpiVarCount);
+    expect(toEnDigits(custSub)).toContain('8');
+
+    // 2) Zero stale 36% / ۳۶٪ anywhere in Home DOM
+    const homeText = await page.locator('#homePage').textContent();
+    expect(homeText).not.toMatch(/36%|۳۶٪/);
+
+    // 3) CFO labels & Bidi isolation present on Home
+    expect(homeText).toContain('ارزش فروش محقق‌شده');
+    expect(homeText).toContain('EV / AC');
+    expect(homeText).toContain('اثر تأخیر:');
+    const bdiCount = await page.locator('#homeIssuesCompactList bdi[dir="ltr"].pvpt-bidi-code, #homeSolutionsCompactList bdi[dir="ltr"].pvpt-bidi-code').count();
+    expect(bdiCount).toBeGreaterThanOrEqual(4);
+
+    // 4) Persian numerals on KPI 4, Cost CPI, Physical SPI, and Notification Bell
+    const overallPct = (await page.locator('#kpiOverallPct').textContent()).trim();
+    const homeSpiText = (await page.locator('#homePhysSpi').textContent()).trim();
+    const homeCpiText = (await page.locator('#homeCostCpi').textContent()).trim();
+    const bellText = (await page.locator('#liveNotifBadge').textContent()).trim();
+    expect(overallPct).toMatch(/^[۰-۹.]+٪$/);
+    expect(homeSpiText).toMatch(/^[۰-۹.]+$/);
+    expect(homeCpiText).toMatch(/^[۰-۹.]+$/);
+    expect(bellText).toMatch(/^[۰-۹]+$/);
+
+    // 5) Home SPI/CPI/NEP exactly match Reports page values
+    const homeAgg = await page.evaluate(() => window.pvptV42.getPortfolioAggregate('', '', ''));
+    await page.locator('.sidebar .nav[data-page="value_reports"]').click();
+    const reportsText = await page.locator('#entityContent').textContent();
+    expect(reportsText).toContain('ارزش فروش محقق‌شده');
+    expect(toEnDigits(reportsText)).toContain('SPI: ' + homeAgg.spi.toFixed(2));
+    expect(toEnDigits(reportsText)).toContain('CPI: ' + homeAgg.cpi.toFixed(2));
+
+    // 6) Header interactive safety: Global Search for P-1405, PRJ-MOTOR-01, MACH-TEST-01
+    const sInput = page.locator('#globalSearchInput');
+    for (const q of ['P-1405', 'PRJ-MOTOR-01', 'MACH-TEST-01']) {
+      await sInput.fill(q);
+      await expect(page.locator('#globalSearchResults')).toHaveClass(/open/);
+      const itemCnt = await page.locator('#globalSearchResults .search-item').count();
+      expect(itemCnt).toBeGreaterThanOrEqual(1);
+      await sInput.press('Escape');
+    }
+    // Notification bell navigates cleanly
+    await page.locator('.notif-bell').click();
+    await expect(page.locator('#entityPage')).toHaveClass(/show/);
+
+    // 7) Stress toggle sync (manager -> value_reports -> STRESS_15 -> Home -> BASE_SANCTIONS)
+    await selectCartable(page, 'manager');
+    await page.locator('.sidebar .nav[data-page="value_reports"]').click();
+    await expect(page.locator('[data-v38-stress="STRESS_15"]')).toBeVisible();
+    await page.locator('[data-v38-stress="STRESS_15"]').click();
+    const stressRate = await page.evaluate(() => window.pvptV38.getSummary().scenario.carry_rate);
+    expect(stressRate).toBe(0.5);
+    await selectCartable(page, 'ceo');
+    await page.locator('.sidebar .nav[data-page="home"]').click();
+    await expect(page.locator('#homeEconCarryRate')).toHaveText('۵۰٪');
+
+    // Return stress to BASE_SANCTIONS
+    await selectCartable(page, 'manager');
+    await page.locator('.sidebar .nav[data-page="value_reports"]').click();
+    await page.locator('[data-v38-stress="BASE_SANCTIONS"]').click();
+    const baseRate = await page.evaluate(() => window.pvptV38.getSummary().scenario.carry_rate);
+    expect(baseRate).toBe(0.45);
+
+    // 8) Golden path: Expert Issue -> Manager Dispatch -> Expert TECO+Evidence -> Home Live Sync
+    await selectCartable(page, 'expert');
+    await page.locator('.sidebar .nav[data-page="issues"]').click();
+    await expect(page.locator('.v37-rec-panel')).toBeVisible();
+    const tecoBefore = await page.evaluate(() => window.pvptV42.getPortfolioAggregate().tecoVerified);
+    // Register a high-severity issue via the real v35 5M chain builder button
+    const sevSel = page.locator('[data-v35-severity]');
+    await expect(sevSel).toBeVisible();
+    await sevSel.selectOption('HIGH');
+    const regBtn = page.locator('[data-action="v35-submit-issue"]');
+    await expect(regBtn).toBeVisible();
+    await regBtn.click();
+    await page.waitForTimeout(350);
+
+    // Manager dispatches a solution with explicit picker
+    await selectCartable(page, 'manager');
+    await page.locator('.sidebar .nav[data-page="solutions"]').click();
+    const firstPick = page.locator('.v41-sol-select').first();
+    await expect(firstPick).toBeVisible();
+    await firstPick.selectOption('SOL-M04');
+    await page.locator('[data-action="v37-approve-dispatch"]').first().click();
+    await page.waitForTimeout(350);
+
+    // Expert closes execution card with TECO + Evidence
+    await selectCartable(page, 'expert');
+    await page.locator('.sidebar .nav[data-page="solutions"]').click();
+    const evInput = page.locator('[data-v37-exec-field="evidence_ref"]').first();
+    const syncBtn = page.locator('[data-action="v37-sync-teco"]').first();
+    await expect(evInput).toBeVisible();
+    await expect(syncBtn).toBeVisible();
+    await evInput.fill('گواهی FAT تأییدشده تست خودکار T24');
+    await evInput.dispatchEvent('change');
+    await page.waitForTimeout(150);
+    await page.locator('[data-action="v37-sync-teco"]').first().click();
+    await page.waitForTimeout(350);
+    await page.evaluate(() => window.pvptV41.syncAll());
+    const tecoAfterSync = await page.evaluate(() => window.pvptV42.getPortfolioAggregate().tecoVerified);
+    expect(tecoAfterSync).toBeGreaterThanOrEqual(tecoBefore);
+
+    // Verify Home live sync reflects current aggregate immediately without reload
+    await selectCartable(page, 'ceo');
+    await page.locator('.sidebar .nav[data-page="home"]').click();
+    await expect(page.locator('#kpiTecoSummary')).toContainText(
+      String(tecoAfterSync).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)])
+    );
+
+    // 9) 1-Click DB Reset back to exact v42.2.0 baseline (5,000B / 6 deviated / 1 healthy / 45%)
+    await page.evaluate(() => window.pvptV42.rebuildDb5000B());
+    await page.waitForTimeout(450);
+    await selectCartable(page, 'ceo');
+    await page.locator('.sidebar .nav[data-page="home"]').click();
+    const finalSum = await page.evaluate(() => window.pvptV38.getSummary());
+    expect(Math.round(finalSum.totalSales)).toBe(5000);
+    expect(finalSum.totalProjects).toBe(7);
+    expect(finalSum.deviatedProjects).toBe(6);
+    expect(finalSum.healthyProjects).toBe(1);
+    expect(finalSum.scenario.carry_rate).toBe(0.45);
+    await expect(page.locator('#homeEconCarryRate')).toHaveText('۴۵٪');
+    const afterResetTeco = await page.evaluate(() => window.pvptV42.getPortfolioAggregate().tecoVerified);
+    expect(afterResetTeco).toBe(tecoBefore);
+    const resetBubbleCount = await page.locator('#homeRiskBubblesLayer circle').count();
+    expect(resetBubbleCount).toBe(7);
   });
 });

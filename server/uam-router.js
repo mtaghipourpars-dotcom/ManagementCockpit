@@ -33,41 +33,93 @@ function extractToken(request) {
   return { token: '', source: 'none' };
 }
 
+export function isHttpsRequest(request) {
+  if (request.secure) return true;
+  const fwdProto = String(request.get('x-forwarded-proto') || '').split(',')[0].trim().toLowerCase();
+  return fwdProto === 'https';
+}
+
+function getAllowedOrigins() {
+  return String(process.env.PVPT_ALLOWED_ORIGINS || '')
+    .split(',')
+    .map((v) => v.trim())
+    .filter(Boolean)
+    .map((v) => {
+      try {
+        return new URL(v).origin;
+      } catch {
+        return '';
+      }
+    })
+    .filter(Boolean);
+}
+
+function extractRequestOrigin(request) {
+  const origin = request.get('origin');
+  if (origin) return origin.trim();
+  const referer = request.get('referer');
+  if (referer) {
+    try {
+      return new URL(referer).origin;
+    } catch {
+      return referer.trim();
+    }
+  }
+  return '';
+}
+
 export function isTrustedSameOrigin(request) {
   const method = (request.method || 'GET').toUpperCase();
   if (['GET', 'HEAD', 'OPTIONS'].includes(method)) return true;
+
+  const candidateOrigin = extractRequestOrigin(request);
+  if (candidateOrigin) {
+    let parsed;
+    try {
+      parsed = new URL(candidateOrigin);
+    } catch {
+      return false;
+    }
+    if (!['http:', 'https:'].includes(parsed.protocol)) return false;
+
+    const allowedOrigins = getAllowedOrigins();
+    if (allowedOrigins.includes(parsed.origin)) return true;
+
+    const forwardedHost = String(request.get('x-forwarded-host') || request.get('host') || '').split(',')[0].trim();
+    const forwardedProto = String(request.get('x-forwarded-proto') || request.protocol || 'http').split(',')[0].trim().toLowerCase();
+    if (forwardedHost && ['http', 'https'].includes(forwardedProto)) {
+      const expectedOrigin = `${forwardedProto}://${forwardedHost}`;
+      if (parsed.origin === expectedOrigin) return true;
+    }
+    return false;
+  }
+
   if (request.get('authorization')?.startsWith('Bearer ')) return true;
   if (request.get('x-requested-with') === 'PVPT') return true;
   const fetchSite = request.get('sec-fetch-site');
   if (fetchSite && !['same-origin', 'none'].includes(fetchSite)) return false;
-  const origin = request.get('origin');
-  if (!origin) return true;
-  const expectedHost = (request.get('x-forwarded-host') || request.get('host') || '').split(',')[0].trim();
-  try {
-    const url = new URL(origin);
-    return ['http:', 'https:'].includes(url.protocol) && Boolean(expectedHost) && url.host === expectedHost;
-  } catch {
-    return false;
-  }
+  return true;
 }
 
-function setSessionCookie(response, token) {
+function setSessionCookie(request, response, token) {
+  const isHttps = isHttpsRequest(request);
   response.cookie(UAM_SESSION_COOKIE, token, {
     httpOnly: true,
-    secure: true,
-    sameSite: 'none',
-    partitioned: true,
+    secure: isHttps,
+    sameSite: isHttps ? 'none' : 'lax',
+    partitioned: isHttps,
     path: '/',
     maxAge: SESSION_MAX_AGE_MS,
   });
 }
 
-function clearSessionCookie(response) {
+function clearSessionCookie(request, response) {
+  const isHttps = isHttpsRequest(request);
   response.clearCookie(UAM_SESSION_COOKIE, {
     httpOnly: true,
-    secure: true,
-    sameSite: 'none',
-    partitioned: true,
+    secure: isHttps,
+    sameSite: isHttps ? 'none' : 'lax',
+    partitioned: isHttps,
     path: '/',
   });
 }
@@ -204,7 +256,7 @@ export function createAuthRouter({ uam, middleware, authEnabled = true }) {
       password: request.body?.password,
     });
     if (result.error) return response.status(result.status || 400).json({ error: result.error });
-    setSessionCookie(response, result.session.token);
+    setSessionCookie(request, response, result.session.token);
     return response.status(201).json({
       user: result.user,
       permissions: result.permissions,
@@ -224,7 +276,7 @@ export function createAuthRouter({ uam, middleware, authEnabled = true }) {
       console.info(`[UAM] login_denied code=${result.error} ip=${clientIp(request)}`);
       return response.status(result.status || 401).json({ error: result.error, detail: result.detail || null });
     }
-    setSessionCookie(response, result.session.token);
+    setSessionCookie(request, response, result.session.token);
     return response.json({
       user: result.user,
       permissions: result.permissions,
@@ -249,7 +301,7 @@ export function createAuthRouter({ uam, middleware, authEnabled = true }) {
         });
       }
     }
-    clearSessionCookie(response);
+    clearSessionCookie(request, response);
     return response.json({ ok: true });
   });
 

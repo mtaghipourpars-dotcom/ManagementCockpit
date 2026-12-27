@@ -1,4 +1,8 @@
 > **ورودی توسعه MANG_07:** [راهنمای شروع و حدود تغییر](START-HERE-MANG-07.md). مسیر ساخت گسترده نسخه‌های قبلی مجوز تغییر این دمو نیست.
+>
+> **Active Executive Demo Runtime:** `server.js` (Express + SQLite) serving `demo/index.html` and `demo/app-engine.js` is the active runtime (`PORT=3000`).  
+> Use `npm start` (or `npm run dev`) to launch the demo; see `docs/CLOUDFLARE_DEPLOYMENT.md` for Cloudflare Proxy / Workers / Tunnel setup.  
+> Release `v42.1.0`: `5,000.0`B Toman portfolio baseline (`6` deviated / `1` healthy project), unified `45%` carrying cost.
 
 # PARS Value Protection Tower (PVPT)
 

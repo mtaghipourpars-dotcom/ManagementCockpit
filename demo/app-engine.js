@@ -178,6 +178,22 @@ async function startDatabase() {
 }
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function fa(v){return v===null||v===undefined||v===''?'—':Number(v).toLocaleString('fa-IR');}
+function pvptToFaDigits(v){
+  if (v === null || v === undefined || v === '') return '—';
+  const s = String(v);
+  return (typeof currentLang !== 'undefined' && currentLang === 'en') ? s : s.replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+}
+function pvptFmtNum(v, digits = 1){
+  const n = Number(v);
+  if (!Number.isFinite(n)) return '—';
+  const s = n.toFixed(digits);
+  return (typeof currentLang !== 'undefined' && currentLang === 'en') ? s : pvptToFaDigits(s);
+}
+function pvptFormatBidiHtml(text){
+  const safe = esc(text === null || text === undefined ? '' : String(text));
+  return safe.replace(/\b((?:PRJ|COM|SOL|ISS|PO|MACH|MAT|MAN|METH|FIN|WBS|ACT|COMP|LES|EXE)-[A-Z0-9-]+|P-\d{4}|C-\d{2,4})\b/g,
+    '<bdi dir="ltr" class="pvpt-bidi-code">$1</bdi>');
+}
 function badge(text,kind='neutral'){return '<span class="app-badge '+kind+'">'+esc(text)+'</span>';}
 function card(title,body,tag=''){return '<section class="app-card"><header class="app-card-head"><div><h3>'+title+'</h3></div>'+tag+'</header><div class="app-card-body">'+body+'</div></section>';}
 function empty(title,desc,tag='DATA REQUIRED'){return '<div class="app-empty"><div class="app-empty-icon">⌁</div><strong>'+esc(title)+'</strong><p>'+esc(desc)+'</p>'+badge(tag,'warn')+'</div>';}
@@ -243,11 +259,12 @@ function renderHomeIssuesAndSolutions() {
     compactIssues.innerHTML = issuesList.slice(0, 4).map(x => {
       const m5Cls = mapM5Class(x.type_fa || x.type);
       const isCrit = x.severity === 'CRITICAL' || Number(x.days_to_pnr) <= 7;
-      const pnrLabel = (isCrit ? 'بحرانی · ' : '') + fa(x.days_to_pnr) + ' روز';
+      const delayDays = Number(x.days_to_pnr) || 0;
+      const pnrLabel = 'اثر تأخیر: ' + pvptToFaDigits(delayDays) + ' روز';
       return '<div class="exec-compact-row" data-nav-page="issues" data-nav-view="active" data-filter-project="' + esc(x.project_id) + '" data-filter-context="چالش ' + esc(x.id) + ' (' + esc(x.project_id) + ')">'
         + '<div class="exec-compact-main">'
         + '<span class="m5-pill ' + m5Cls + '">' + esc(x.type_fa || x.type) + '</span>'
-        + '<span class="exec-compact-title">' + esc(x.title) + '</span>'
+        + '<span class="exec-compact-title">' + pvptFormatBidiHtml(x.title) + '</span>'
         + '</div>'
         + '<div class="exec-compact-end">'
         + '<span class="pnr-pill' + (isCrit ? '' : ' warn') + '">' + esc(pnrLabel) + '</span>'
@@ -269,7 +286,7 @@ function renderHomeIssuesAndSolutions() {
       return '<div class="exec-compact-row" ' + actionAttr + '>'
         + '<div class="exec-compact-main">'
         + '<span class="exec-bullet" aria-hidden="true"></span>'
-        + '<span class="exec-compact-title"><b>' + esc(x.id) + ':</b> ' + esc(x.title) + '</span>'
+        + '<span class="exec-compact-title"><b><bdi dir="ltr" class="pvpt-bidi-code">' + esc(x.id) + '</bdi>:</b> ' + pvptFormatBidiHtml(x.title) + '</span>'
         + '</div>'
         + '<div class="exec-compact-end">'
         + '<span class="roi-pill">ارزش: ' + fa(x.protected_var_billion) + ' م.ت</span>'
@@ -367,76 +384,278 @@ function renderHomeProjects() {
   }
 }
 
-function syncHomeWbsCards() {
-  if (typeof computeProjectWbsMetrics !== 'function') return;
-  const { rows, summaries } = computeProjectWbsMetrics('', '', '');
-  if (!summaries.length) return;
-  const avgPlanPhys = summaries.reduce((s, x) => s + x.planPhysPct, 0) / summaries.length;
-  const avgActPhys = summaries.reduce((s, x) => s + x.actualGovernedPct, 0) / summaries.length;
+function computePortfolioAggregate(selProj = '', selFam = '', selProd = '') {
+  const { rows, summaries } = computeProjectWbsMetrics(selProj, selFam, selProd);
+  const avgPlanPhys = summaries.length ? summaries.reduce((s, x) => s + x.planPhysPct, 0) / summaries.length : 0;
+  const avgActPhys = summaries.length ? summaries.reduce((s, x) => s + x.actualGovernedPct, 0) / summaries.length : 0;
   const spi = avgPlanPhys > 0 ? avgActPhys / avgPlanPhys : 0;
+  const physDelta = avgActPhys - avgPlanPhys;
 
   const sumPlanCost = summaries.reduce((s, x) => s + x.totalPlanCost, 0);
-  const sumEarnedVal = summaries.reduce((s, x) => s + (x.earnedValueCost || 0), 0);
+  const sumPvCost = summaries.reduce((s, x) => s + x.allocatedPlanCost, 0);
+  const sumEvCost = summaries.reduce((s, x) => s + (x.earnedValueCost || 0), 0);
   const sumActCost = summaries.reduce((s, x) => s + x.actualCostKnown, 0);
-  const cpi = sumActCost > 0 ? sumEarnedVal / sumActCost : 0;
+  const sumSettled = summaries.reduce((s, x) => s + x.settledTecoCost, 0);
+  const evVariance = sumEvCost - sumActCost;
+  const cpi = sumActCost > 0 ? sumEvCost / sumActCost : 0;
   const costRatioPct = sumPlanCost > 0 ? Math.min(100, (sumActCost / sumPlanCost) * 100) : 0;
 
   const sumRealized = summaries.reduce((s, x) => s + x.realizedEconomicValueM, 0);
   const sumCarry = summaries.reduce((s, x) => s + x.cashCarryingCostM, 0);
   const sumNet = summaries.reduce((s, x) => s + x.netEconomicValueM, 0);
   const tecoVerified = rows.filter(r => r.order_status === 'TECO' && r.has_evidence).length;
+  const sc = (typeof v38GetActiveStress === 'function') ? v38GetActiveStress() : { id: 'BASE_SANCTIONS', cost_mult: 1.0, delay_add_days: 0, carry_rate: 0.45 };
+  const carryRate = Number(sc.carry_rate) || 0.45;
+  const carryRatePct = Math.round(carryRate * 100);
+  return {
+    rows, summaries, sc, carryRate, carryRatePct,
+    avgPlanPhys, avgActPhys, spi, physDelta,
+    sumPlanCost, sumPvCost, sumEvCost, sumActCost, sumSettled, evVariance, cpi, costRatioPct,
+    sumRealized, sumCarry, sumNet, tecoVerified
+  };
+}
 
+function computeHomeRiskProfile(agg) {
+  const data = agg || computePortfolioAggregate('', '', '');
+  const sc = data.sc || { cost_mult: 1.0, delay_add_days: 0, carry_rate: 0.45 };
+  const costMult = Number(sc.cost_mult) || 1.0;
+  const delayAdd = Number(sc.delay_add_days) || 0;
+  const items = data.summaries.map(p => {
+    const meta = (Array.isArray(ceoProjects) ? ceoProjects : []).find(cp => cp.project_id === p.project_id);
+    const maxDelay = Math.max(0, ...p.rows.map(r => (Number(r.delay_days) || 0) + delayAdd));
+    const allVerified = p.rows.length > 0 && p.rows.every(r => r.order_status === 'TECO' && r.has_evidence);
+    const isHealthy = (p.spi >= 1.0 && (p.cpi === null || p.cpi >= 1.0) && maxDelay === 0);
+    const basePnr = (meta && Number.isFinite(Number(meta.days_to_pnr)))
+      ? Number(meta.days_to_pnr)
+      : Math.max(10, 95 - maxDelay);
+    const daysToPnr = isHealthy
+      ? 105
+      : Math.max(1, allVerified ? Math.max(basePnr, 75) : (basePnr - (delayAdd ? Math.min(basePnr - 1, Math.round(delayAdd / 3)) : 0)));
+    const baseVar = isHealthy
+      ? 0
+      : (meta && Number.isFinite(Number(meta.var_billion)) ? Number(meta.var_billion) : Math.round(p.contractValueM));
+    const unverifiedRatio = p.rows.length
+      ? (p.rows.filter(r => !(r.order_status === 'TECO' && r.has_evidence)).length / p.rows.length)
+      : 0;
+    const varFactor = isHealthy ? 0 : (allVerified ? 0.25 : 1.0);
+    const varBillion = Math.round(baseVar * costMult * varFactor);
+
+    let tier = 'ATTENTION';
+    if (isHealthy) {
+      tier = 'HEALTHY';
+    } else if (daysToPnr <= 20 && varBillion >= 600) {
+      tier = 'CRITICAL';
+    } else if (p.netEconomicValueM < 0 || p.spi < 0.75 || (varBillion >= 550 && !allVerified)) {
+      tier = 'HIGH_RISK';
+    } else {
+      tier = 'ATTENTION';
+    }
+
+    const tierLabelFa = tier === 'CRITICAL' ? 'بحرانی'
+      : tier === 'HIGH_RISK' ? 'پرریسک'
+      : tier === 'ATTENTION' ? 'نیازمند توجه'
+      : 'مطلوب';
+    const color = tier === 'CRITICAL' ? 'var(--danger)'
+      : tier === 'HIGH_RISK' ? 'var(--warning)'
+      : tier === 'ATTENTION' ? '#EAB308'
+      : 'var(--success)';
+    const radius = tier === 'CRITICAL' ? (p.project_id === 'P-1405' ? 12 : 9.5)
+      : tier === 'HIGH_RISK' ? 9
+      : tier === 'ATTENTION' ? 7.5
+      : 7;
+
+    return {
+      project_id: p.project_id,
+      family_id: p.family_id,
+      tier, tierLabelFa, color, radius,
+      varBillion, daysToPnr, maxDelay,
+      unverifiedRatio, allVerified,
+      spi: p.spi, cpi: p.cpi, nep: p.netEconomicValueM,
+      contractValueM: p.contractValueM,
+      commitmentIds: [...new Set(p.rows.map(r => r.commitment_id || ('COM-' + p.project_id)))]
+    };
+  });
+
+  const counts = {
+    CRITICAL: items.filter(x => x.tier === 'CRITICAL').length,
+    HIGH_RISK: items.filter(x => x.tier === 'HIGH_RISK').length,
+    ATTENTION: items.filter(x => x.tier === 'ATTENTION').length,
+    HEALTHY: items.filter(x => x.tier === 'HEALTHY').length
+  };
+  const criticalAndHighItems = items.filter(x => x.tier === 'CRITICAL' || x.tier === 'HIGH_RISK');
+  const varTotalCriticalHigh = criticalAndHighItems.reduce((s, x) => s + x.varBillion, 0);
+
+  // Commitment counts derived strictly from live WBS commitment_ids
+  const commMap = new Map();
+  items.forEach(it => {
+    it.commitmentIds.forEach(cid => {
+      const rank = { CRITICAL: 3, HIGH_RISK: 2, ATTENTION: 1, HEALTHY: 0 };
+      const prev = commMap.get(cid);
+      if (!prev || rank[it.tier] > rank[prev]) commMap.set(cid, it.tier);
+    });
+  });
+  const totalCommitments = commMap.size;
+  const commCounts = { CRITICAL: 0, HIGH_RISK: 0, ATTENTION: 0, HEALTHY: 0 };
+  commMap.forEach(t => { commCounts[t] = (commCounts[t] || 0) + 1; });
+  const atRiskCommitments = commCounts.CRITICAL + commCounts.HIGH_RISK;
+
+  // Cash stages at risk linked to CRITICAL/HIGH_RISK projects
+  const critHighIds = new Set(criticalAndHighItems.map(x => x.project_id));
+  const cashStages = (Array.isArray(ceoCashStages) ? ceoCashStages : []).filter(c => critHighIds.has(c.project_id));
+  const cashAtRiskTotal = Math.round(cashStages.reduce((s, c) => s + (Number(c.amount_billion) || 0), 0) * costMult);
+
+  return {
+    items, counts,
+    totalProjects: items.length,
+    deviatedProjects: counts.CRITICAL + counts.HIGH_RISK + counts.ATTENTION,
+    healthyProjects: counts.HEALTHY,
+    criticalAndHighCount: criticalAndHighItems.length,
+    varTotalCriticalHigh,
+    totalCommitments,
+    atRiskCommitments,
+    commCounts,
+    cashAtRiskCount: cashStages.length,
+    cashAtRiskTotal
+  };
+}
+
+function renderHomeRiskScatterAndKpis(rp) {
+  const isEn = (typeof currentLang !== 'undefined' && currentLang === 'en');
+  const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+
+  // KPI 1: VaR (strictly matching CRITICAL + HIGH_RISK projects)
+  setTxt('kpiVarAmount', fa(rp.varTotalCriticalHigh));
+  setTxt('kpiVarCount', pvptToFaDigits(rp.criticalAndHighCount));
+  const varCard = document.getElementById('kpiVarCard');
+  if (varCard) {
+    varCard.setAttribute('data-filter-context', 'پروژه‌ها و تعهدات بحرانی و پرریسک (' + pvptToFaDigits(rp.criticalAndHighCount) + ' پروژه · ' + fa(rp.varTotalCriticalHigh) + ' میلیارد تومان)');
+  }
+
+  // KPI 2: Cash at Risk (strictly linked to CRITICAL + HIGH_RISK projects)
+  setTxt('kpiCashAmount', fa(rp.cashAtRiskTotal));
+  setTxt('kpiCashCount', pvptToFaDigits(rp.cashAtRiskCount));
+  const cashCard = document.getElementById('kpiCashCard');
+  if (cashCard) {
+    cashCard.setAttribute('data-filter-context', 'مراحل وصول و نقدینگی در معرض تأخیر (' + pvptToFaDigits(rp.cashAtRiskCount) + ' مرحله وصول · ' + fa(rp.cashAtRiskTotal) + ' میلیارد تومان)');
+  }
+
+  // KPI 3: Customer Commitments (reconciled to KPI 1 projects & live 8 commitments)
+  setTxt('kpiCustCount', pvptToFaDigits(rp.criticalAndHighCount));
+  setTxt('kpiCustCommitSub', isEn
+    ? (rp.atRiskCommitments + ' of ' + rp.totalCommitments + ' commitments')
+    : (pvptToFaDigits(rp.atRiskCommitments) + ' از ' + pvptToFaDigits(rp.totalCommitments) + ' تعهد'));
+  const custCard = document.getElementById('kpiCustCard');
+  if (custCard) {
+    custCard.setAttribute('data-filter-context', 'تعهدات تحویل مشتری در معرض خطر (' + pvptToFaDigits(rp.criticalAndHighCount) + ' پروژه بحرانی / پرریسک · ' + pvptToFaDigits(rp.atRiskCommitments) + ' از ' + pvptToFaDigits(rp.totalCommitments) + ' تعهد)');
+  }
+  const segBar = document.getElementById('kpiCustSegBar');
+  if (segBar && rp.totalCommitments > 0) {
+    const pct = n => ((n / rp.totalCommitments) * 100).toFixed(1) + '%';
+    segBar.innerHTML = ''
+      + '<span style="width:' + pct(rp.commCounts.CRITICAL) + ';background:var(--danger)"></span>'
+      + '<span style="width:' + pct(rp.commCounts.HIGH_RISK) + ';background:var(--warning)"></span>'
+      + '<span style="width:' + pct(rp.commCounts.ATTENTION) + ';background:#EAB308"></span>'
+      + '<span style="width:' + pct(rp.commCounts.HEALTHY) + ';background:var(--success)"></span>';
+  }
+
+  // Scatter Matrix Legend Counters (strictly summing to total plotted projects = 7)
+  setTxt('riskLegendCrit', pvptToFaDigits(rp.counts.CRITICAL));
+  setTxt('riskLegendHigh', pvptToFaDigits(rp.counts.HIGH_RISK));
+  setTxt('riskLegendAtt', pvptToFaDigits(rp.counts.ATTENTION));
+  setTxt('riskLegendOk', pvptToFaDigits(rp.counts.HEALTHY));
+
+  // Scatter Matrix SVG Bubbles (rendered from exact same rp.items array)
+  const layer = document.getElementById('homeRiskBubblesLayer');
+  if (layer) {
+    const shortLabel = pid => pid === 'PRJ-MOTOR-01' ? 'MOTORS' : pid === 'PRJ-BUSD-01' ? 'BUSD' : pid;
+    layer.innerHTML = rp.items.map(it => {
+      const xRaw = 48 + (Math.min(120, Math.max(0, it.daysToPnr)) / 120) * 396;
+      const yRaw = 214 - (Math.min(1200, Math.max(0, it.varBillion)) / 1200) * 202;
+      const cx = Math.min(424, Math.max(62, xRaw)).toFixed(1);
+      const cy = Math.min(198, Math.max(28, yRaw)).toFixed(1);
+      const cxNum = Number(cx);
+      const anchorEnd = cxNum > 365;
+      const tx = (anchorEnd ? cxNum - it.radius - 5 : cxNum + it.radius + 5).toFixed(1);
+      const ty = (Number(cy) + 3.5).toFixed(1);
+      const navAttrs = (it.project_id === 'PRJ-MOTOR-01' || it.project_id === 'PRJ-BUSD-01')
+        ? 'data-nav-page="value_reports" data-nav-view="three_pillar" data-filter-family="' + esc(it.family_id) + '"'
+        : 'data-nav-page="projects" data-nav-view="projects" data-filter-project="' + esc(it.project_id) + '"';
+      const ctx = 'پروژه ' + it.project_id + ' (' + it.tierLabelFa + ' · ' + fa(it.varBillion) + ' میلیارد · ' + pvptToFaDigits(it.daysToPnr) + ' روز تا PNR)';
+      return '<circle cx="' + cx + '" cy="' + cy + '" r="' + it.radius + '" fill="' + it.color + '" opacity="0.92" '
+        + 'data-project-id="' + esc(it.project_id) + '" data-risk-tier="' + esc(it.tier) + '" '
+        + navAttrs + ' data-filter-context="' + esc(ctx) + '">'
+        + '<title>' + esc(it.project_id + ' · ' + it.tierLabelFa + ' · ' + fa(it.varBillion) + ' م.ت · ' + pvptToFaDigits(it.daysToPnr) + ' روز تا PNR') + '</title></circle>'
+        + '<text x="' + tx + '" y="' + ty + '" ' + (anchorEnd ? 'text-anchor="end" ' : '') + 'fill="var(--text-primary)" font-size="9" font-weight="700" pointer-events="none">' + esc(shortLabel(it.project_id)) + '</text>';
+    }).join('');
+  }
+}
+
+function syncHomeWbsCards() {
+  if (typeof computeProjectWbsMetrics !== 'function') return;
+  const agg = computePortfolioAggregate('', '', '');
+  if (!agg.summaries.length) return;
+  const isEn = (typeof currentLang !== 'undefined' && currentLang === 'en');
   const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
 
   // Row 2 KPI 4
-  setTxt('kpiOverallPct', avgActPhys.toFixed(1) + '%');
-  setTxt('kpiTecoSummary', fa(tecoVerified) + '/' + fa(rows.length) + ' TECO');
+  setTxt('kpiOverallPct', isEn ? (agg.avgActPhys.toFixed(1) + '%') : (pvptFmtNum(agg.avgActPhys, 1) + '٪'));
+  setTxt('kpiTecoSummary', pvptToFaDigits(agg.tecoVerified) + '/' + pvptToFaDigits(agg.rows.length) + ' TECO');
   const ring = document.getElementById('kpiOverallRing');
   if (ring) {
     const circ = 106.8;
-    ring.setAttribute('stroke-dashoffset', (circ * (1 - Math.min(100, Math.max(0, avgActPhys)) / 100)).toFixed(1));
+    ring.setAttribute('stroke-dashoffset', (circ * (1 - Math.min(100, Math.max(0, agg.avgActPhys)) / 100)).toFixed(1));
   }
 
   // Row 3 Pillar 1: Economic
-  setTxt('homeEconNet', fa(Math.round(sumNet)));
-  setTxt('homeEconRealized', fa(Math.round(sumRealized)));
-  setTxt('homeEconCarry', currentLang === 'en' ? sumCarry.toFixed(1) : Number(sumCarry.toFixed(1)).toLocaleString('fa-IR'));
+  const _activeCarryLabel = pvptToFaDigits(agg.carryRatePct) + (isEn ? '%' : '٪');
+  setTxt('homeEconNet', fa(Math.round(agg.sumNet)));
+  setTxt('homeEconRealized', fa(Math.round(agg.sumRealized)));
+  setTxt('homeEconCarry', isEn ? agg.sumCarry.toFixed(1) : pvptFmtNum(agg.sumCarry, 1));
+  setTxt('homeEconCarryRate', _activeCarryLabel);
+  setTxt('homeEconDonutRate', _activeCarryLabel);
+  const _homeEconNetEl = document.getElementById('homeEconNet');
+  if (_homeEconNetEl) {
+    _homeEconNetEl.setAttribute('title', 'خالص تولید اقتصادی (NEP = ارزش فروش محقق‌شده − هزینه واقعی − خواب سرمایه ' + _activeCarryLabel + ')');
+  }
 
   // Row 3 Pillar 2: Cost (SOLID BAR)
-  setTxt('homeCostPlan', fa(Math.round(sumPlanCost)));
-  setTxt('homeCostActual', fa(Math.round(sumActCost)));
-  setTxt('homeCostCpi', cpi.toFixed(2));
+  setTxt('homeCostPlan', fa(Math.round(agg.sumPlanCost)));
+  setTxt('homeCostActual', fa(Math.round(agg.sumActCost)));
+  setTxt('homeCostCpi', pvptFmtNum(agg.cpi, 2));
   const cBar = document.getElementById('homeCostBar');
   if (cBar) {
-    cBar.style.width = costRatioPct.toFixed(1) + '%';
-    cBar.className = 'exec-solid-fill ' + (cpi >= 1.0 ? 'cost-ok' : 'cost');
+    cBar.style.width = agg.costRatioPct.toFixed(1) + '%';
+    cBar.className = 'exec-solid-fill ' + (agg.cpi >= 1.0 ? 'cost-ok' : 'cost');
   }
   const cDot = document.getElementById('homeCostDot');
-  if (cDot) cDot.style.background = cpi >= 1.0 ? 'var(--success)' : 'var(--danger)';
+  if (cDot) cDot.style.background = agg.cpi >= 1.0 ? 'var(--success)' : 'var(--danger)';
 
   // Row 3 Pillar 3: Physical (SOLID BAR)
-  setTxt('homePhysPlan', avgPlanPhys.toFixed(1));
-  setTxt('homePhysAct', avgActPhys.toFixed(1));
-  setTxt('homePhysSpi', spi.toFixed(2));
+  setTxt('homePhysPlan', pvptFmtNum(agg.avgPlanPhys, 1));
+  setTxt('homePhysAct', pvptFmtNum(agg.avgActPhys, 1));
+  setTxt('homePhysSpi', pvptFmtNum(agg.spi, 2));
   const pBar = document.getElementById('homePhysBar');
   if (pBar) {
-    pBar.style.width = Math.min(100, avgActPhys).toFixed(1) + '%';
-    pBar.className = 'exec-solid-fill ' + (spi >= 0.95 ? 'phys-good' : 'phys');
+    pBar.style.width = Math.min(100, agg.avgActPhys).toFixed(1) + '%';
+    pBar.className = 'exec-solid-fill ' + (agg.spi >= 0.95 ? 'phys-good' : 'phys');
   }
   const pTick = document.getElementById('homePhysPlanMark');
-  if (pTick) pTick.style.right = Math.min(99, Math.max(1, avgPlanPhys)).toFixed(1) + '%';
+  if (pTick) pTick.style.right = Math.min(99, Math.max(1, agg.avgPlanPhys)).toFixed(1) + '%';
   const pDot = document.getElementById('homePhysDot');
-  if (pDot) pDot.style.background = spi >= 0.95 ? 'var(--success)' : spi >= 0.8 ? 'var(--warning)' : 'var(--danger)';
+  if (pDot) pDot.style.background = agg.spi >= 0.95 ? 'var(--success)' : agg.spi >= 0.8 ? 'var(--warning)' : 'var(--danger)';
+
+  // Row 2 KPIs 1–3 + Row 4 Risk Scatter Matrix Bubbles & Legend (Single Source of Truth)
+  renderHomeRiskScatterAndKpis(computeHomeRiskProfile(agg));
 }
 
 function syncHomeKpis(){
  const decCount = 2 + (db.decisions?.length || 0);
  const decEl = $('#kpiDecisionCount');
- if(decEl) decEl.textContent = String(decCount);
+ if(decEl) decEl.textContent = pvptToFaDigits(decCount);
  const badgeEl = $('#decisionPanelBadge');
  if(badgeEl) badgeEl.textContent = fa(decCount);
  const notifEl = $('#liveNotifBadge');
- if(notifEl) notifEl.textContent = String(3 + (db.issues?.length || (ceoDetailedIssues ? ceoDetailedIssues.length : 0)));
+ if(notifEl) notifEl.textContent = pvptToFaDigits(3 + (db.issues?.length || (ceoDetailedIssues ? ceoDetailedIssues.length : 0)));
  renderHomeProjects();
  renderHomeIssuesAndSolutions();
  syncHomeWbsCards();
@@ -467,7 +686,7 @@ function viewHome(view){
 }
 
 
-const PVPT_WBS_REPOSITORY = [{"wbs_id": "WBS-P1405-10", "project_id": "P-1405", "product_id": "P-THERM-001", "family_id": "THERMAL_GENERATORS", "wbs_name_fa": "ساخت پوسته و هسته استاتور ۳۲۵ مگاوات", "wbs_weight_pct": 25.0, "activity_id": "ACT-P1405-101", "activity_name_fa": "ماشین‌کاری پوسته و ورق‌چینی هسته استاتور", "component_id": "COMP-P1405-01-CORE", "component_name_fa": "پوسته و هسته لمینیت استاتور", "production_order_id": "PO-P1405-01", "order_status": "TECO", "has_evidence": true, "evidence_ref": "سند انبار + گواهی بازرسی ابعادی و مغناطیسی", "plan_progress_pct": 100.0, "bom_qty": 1, "routing_std_hours": 180, "routing_actual_hours": 175, "bom_plan_cost_m": 195.0, "routing_plan_cost_m": 75.0, "actual_cost_m": 326.0, "settled_after_teco": true, "contract_value_share_m": 412.5, "cash_milestone_m": 220.0, "delay_days": 16, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": null, "key_resource_id": "MACH-ASSY-01", "vp_domain": "VP-OPS", "commitment_id": "COM-P1405-01", "sanctions_risk_driver_fa": "تحریم ورق سیلیکونی و افزایش نرخ ارز", "economic_risk_level": "HIGH"}, {"wbs_id": "WBS-P1405-20", "project_id": "P-1405", "product_id": "P-THERM-001", "family_id": "THERMAL_GENERATORS", "wbs_name_fa": "تأمین و مونتاژ شینه‌ها و قطعه بحرانی C-117", "wbs_weight_pct": 20.0, "activity_id": "ACT-P1405-102", "activity_name_fa": "سیم‌پیچی میله‌ای استاتور و عایق‌کاری VPI", "component_id": "COMP-P1405-02-WIND", "component_name_fa": "کویل‌های استاتور و قطعه C-117", "production_order_id": "PO-P1405-02", "order_status": "TECO", "has_evidence": true, "evidence_ref": "گواهی VPI + لاگ برق کوره پخت", "plan_progress_pct": 100.0, "bom_qty": 2, "routing_std_hours": 140, "routing_actual_hours": 148, "bom_plan_cost_m": 160.0, "routing_plan_cost_m": 62.0, "actual_cost_m": 274.0, "settled_after_teco": true, "contract_value_share_m": 330.0, "cash_milestone_m": 185.0, "delay_days": 24, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": "PO-P1405-01", "key_resource_id": "MAT-STATOR-C117", "vp_domain": "VP-SUPPLY", "commitment_id": "COM-P1405-01", "sanctions_risk_driver_fa": "تأخیر گشایش LC و ترخیص گمرکی عایق", "economic_risk_level": "HIGH"}, {"wbs_id": "WBS-P1405-30", "project_id": "P-1405", "product_id": "P-THERM-001", "family_id": "THERMAL_GENERATORS", "wbs_name_fa": "ساخت و ماشین‌کاری شفت و بدنه روتور", "wbs_weight_pct": 25.0, "activity_id": "ACT-P1405-103", "activity_name_fa": "شیارزنی و سیم‌پیچی روتور توربینی", "component_id": "COMP-P1405-03-ROTOR", "component_name_fa": "مجموعه روتور و رینگ‌های نگهدارنده", "production_order_id": "PO-P1405-03", "order_status": "PCNF", "has_evidence": false, "evidence_ref": "در حال سیم‌پیچی روتور (تأیید جزئی عملیات)", "plan_progress_pct": 90.0, "bom_qty": 1, "routing_std_hours": 210, "routing_actual_hours": 155, "bom_plan_cost_m": 225.0, "routing_plan_cost_m": 85.0, "actual_cost_m": 248.0, "settled_after_teco": false, "contract_value_share_m": 412.5, "cash_milestone_m": 230.0, "delay_days": 34, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": "PO-P1405-02", "key_resource_id": "MACH-WIND-01", "vp_domain": "VP-OPS", "commitment_id": "COM-P1405-01", "sanctions_risk_driver_fa": "کسری سیم مسی کلاس H و نوسان تأمین", "economic_risk_level": "CRITICAL"}, {"wbs_id": "WBS-P1405-40", "project_id": "P-1405", "product_id": "P-THERM-001", "family_id": "THERMAL_GENERATORS", "wbs_name_fa": "سیستم تحریک، یاتاقان‌ها و خنک‌کاری هیدروژنی", "wbs_weight_pct": 15.0, "activity_id": "ACT-P1405-104", "activity_name_fa": "مونتاژ سیستم خنک‌کن و یاتاقان‌های پایه", "component_id": "COMP-P1405-04-COOL", "component_name_fa": "مجموعه مبدل حرارتی و سیستم تحریک", "production_order_id": "PO-P1405-04", "order_status": "CNF", "has_evidence": false, "evidence_ref": "تکمیل مونتاژ؛ در انتظار تست فشار هیدروژن", "plan_progress_pct": 95.0, "bom_qty": 1, "routing_std_hours": 95, "routing_actual_hours": 92, "bom_plan_cost_m": 125.0, "routing_plan_cost_m": 50.0, "actual_cost_m": 186.0, "settled_after_teco": false, "contract_value_share_m": 247.5, "cash_milestone_m": 145.0, "delay_days": 22, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": "PO-P1405-02", "key_resource_id": "MAN-QC-FAT", "vp_domain": "VP-QA", "commitment_id": "COM-P1405-02", "sanctions_risk_driver_fa": "تأخیر ناظر کیفی و تجهیزات تست عایقی", "economic_risk_level": "HIGH"}, {"wbs_id": "WBS-P1405-50", "project_id": "P-1405", "product_id": "P-THERM-001", "family_id": "THERMAL_GENERATORS", "wbs_name_fa": "آزمون نهایی کارخانه‌ای (FAT) و بالانس سرعت بالا", "wbs_weight_pct": 15.0, "activity_id": "ACT-P1405-105", "activity_name_fa": "تست اتصال کوتاه، مدار باز و بالانس دینامیکی", "component_id": "COMP-P1405-05-FAT", "component_name_fa": "ژنراتور نهایی تست‌شده ۳۲۵ مگاوات", "production_order_id": "PO-P1405-05", "order_status": "REL", "has_evidence": false, "evidence_ref": "در صف ایستگاه آزمون MACH-TEST-01", "plan_progress_pct": 55.0, "bom_qty": 1, "routing_std_hours": 80, "routing_actual_hours": 20, "bom_plan_cost_m": 115.0, "routing_plan_cost_m": 48.0, "actual_cost_m": 92.0, "settled_after_teco": false, "contract_value_share_m": 247.5, "cash_milestone_m": 150.0, "delay_days": 42, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": "PO-P1405-03", "key_resource_id": "MACH-TEST-01", "vp_domain": "VP-OPS", "commitment_id": "COM-P1405-02", "sanctions_risk_driver_fa": "گلوگاه MACH-TEST-01 و تأخیر قطعات تحریک", "economic_risk_level": "CRITICAL"}, {"wbs_id": "WBS-P1398-10", "project_id": "P-1398", "product_id": "P-IND-001", "family_id": "INDUSTRIAL_GENERATORS", "wbs_name_fa": "ساخت بدنه و استاتور ژنراتور صنعتی", "wbs_weight_pct": 40.0, "activity_id": "ACT-P1398-201", "activity_name_fa": "جوشکاری شاسی، ورق‌چینی و سیم‌پیچی استاتور", "component_id": "COMP-P1398-01-STAT", "component_name_fa": "مجموعه استاتور ژنراتور صنعتی", "production_order_id": "PO-P1398-01", "order_status": "TECO", "has_evidence": true, "evidence_ref": "سند انبار + گواهی کنترل کیفیت جوش", "plan_progress_pct": 100.0, "bom_qty": 1, "routing_std_hours": 130, "routing_actual_hours": 136, "bom_plan_cost_m": 210.0, "routing_plan_cost_m": 85.0, "actual_cost_m": 352.0, "settled_after_teco": true, "contract_value_share_m": 460.0, "cash_milestone_m": 260.0, "delay_days": 18, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": null, "key_resource_id": "MACH-ASSY-01", "vp_domain": "VP-OPS", "commitment_id": "COM-P1398-01", "sanctions_risk_driver_fa": "تورم مواد اولیه و هزینه حمل تحریمی", "economic_risk_level": "HIGH"}, {"wbs_id": "WBS-P1398-20", "project_id": "P-1398", "product_id": "P-IND-001", "family_id": "INDUSTRIAL_GENERATORS", "wbs_name_fa": "ساخت روتور قطب برجسته و سیستم تحریک", "wbs_weight_pct": 35.0, "activity_id": "ACT-P1398-202", "activity_name_fa": "مونتاژ قطب‌های روتور و بالانس کارگاهی", "component_id": "COMP-P1398-02-ROT", "component_name_fa": "روتور قطب برجسته و اکسایتر", "production_order_id": "PO-P1398-02", "order_status": "TECO", "has_evidence": true, "evidence_ref": "گواهی بالانس و تلمتری جرثقیل انتقال به تست", "plan_progress_pct": 100.0, "bom_qty": 1, "routing_std_hours": 110, "routing_actual_hours": 108, "bom_plan_cost_m": 185.0, "routing_plan_cost_m": 75.0, "actual_cost_m": 314.0, "settled_after_teco": true, "contract_value_share_m": 402.5, "cash_milestone_m": 230.0, "delay_days": 21, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": "PO-P1398-01", "key_resource_id": "MACH-WIND-01", "vp_domain": "VP-OPS", "commitment_id": "COM-P1398-01", "sanctions_risk_driver_fa": "تأخیر قطعات یدکی ماشین‌کاری CNC", "economic_risk_level": "HIGH"}, {"wbs_id": "WBS-P1398-30", "project_id": "P-1398", "product_id": "P-IND-001", "family_id": "INDUSTRIAL_GENERATORS", "wbs_name_fa": "آزمون مشترک کارخانه‌ای (FAT) و تحویل", "wbs_weight_pct": 25.0, "activity_id": "ACT-P1398-203", "activity_name_fa": "تست بار کامل در ایستگاه آزمون مشترک", "component_id": "COMP-P1398-03-FAT", "component_name_fa": "ژنراتور صنعتی تست‌شده نهایی", "production_order_id": "PO-P1398-03", "order_status": "CNF", "has_evidence": false, "evidence_ref": "در انتظار رفع تعارض صف ایستگاه MACH-TEST-01", "plan_progress_pct": 95.0, "bom_qty": 1, "routing_std_hours": 65, "routing_actual_hours": 50, "bom_plan_cost_m": 130.0, "routing_plan_cost_m": 55.0, "actual_cost_m": 192.0, "settled_after_teco": false, "contract_value_share_m": 287.5, "cash_milestone_m": 170.0, "delay_days": 29, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": "PO-P1398-02", "key_resource_id": "MACH-TEST-01", "vp_domain": "VP-OPS", "commitment_id": "COM-P1398-01", "sanctions_risk_driver_fa": "تراکم صف آزمون نهایی و تأخیر تسویه کارفرما", "economic_risk_level": "CRITICAL"}, {"wbs_id": "WBS-P1412-10", "project_id": "P-1412", "product_id": "P-WIND-001", "family_id": "WIND_TURBINES", "wbs_name_fa": "ساخت و اسمبلی شاسی ناسل و گیربکس ۲.۵ مگاوات", "wbs_weight_pct": 40.0, "activity_id": "ACT-P1412-301", "activity_name_fa": "مونتاژ شاسی اصلی ناسل، گیربکس و ترمز", "component_id": "COMP-P1412-01-NAC", "component_name_fa": "مجموعه ناسل و گیربکس MWT2.5", "production_order_id": "PO-P1412-01", "order_status": "TECO", "has_evidence": true, "evidence_ref": "تأیید مهندسی BOM و گزارش تست گیربکس", "plan_progress_pct": 100.0, "bom_qty": 1, "routing_std_hours": 120, "routing_actual_hours": 115, "bom_plan_cost_m": 175.0, "routing_plan_cost_m": 65.0, "actual_cost_m": 295.0, "settled_after_teco": true, "contract_value_share_m": 340.0, "cash_milestone_m": 195.0, "delay_days": 20, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": null, "key_resource_id": "MAT-NACELLE-1412", "vp_domain": "VP-SUPPLY", "commitment_id": "COM-P1412-01", "sanctions_risk_driver_fa": "افزایش بهای مگنت و بلبرینگ وارداتی", "economic_risk_level": "HIGH"}, {"wbs_id": "WBS-P1412-20", "project_id": "P-1412", "product_id": "P-WIND-001", "family_id": "WIND_TURBINES", "wbs_name_fa": "ساخت هاب روتور و سیستم تغییر زاویه پره (Pitch)", "wbs_weight_pct": 35.0, "activity_id": "ACT-P1412-302", "activity_name_fa": "اسمبلی هاب چدنی و عملگرهای Pitch", "component_id": "COMP-P1412-02-HUB", "component_name_fa": "مجموعه هاب و سیستم کنترل پره", "production_order_id": "PO-P1412-02", "order_status": "TECO", "has_evidence": false, "evidence_ref": "TECO فنی ثبت شده؛ منتظر تأییدیه بازرسی نهایی", "plan_progress_pct": 100.0, "bom_qty": 1, "routing_std_hours": 95, "routing_actual_hours": 104, "bom_plan_cost_m": 155.0, "routing_plan_cost_m": 55.0, "actual_cost_m": 238.0, "settled_after_teco": false, "contract_value_share_m": 297.5, "cash_milestone_m": 175.0, "delay_days": 31, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": "PO-P1412-01", "key_resource_id": "METH-ENG-BOM", "vp_domain": "VP-ENG", "commitment_id": "COM-P1412-01", "sanctions_risk_driver_fa": "قفل شاهد کارگاهی و کسری سنسور تحریمی", "economic_risk_level": "CRITICAL"}, {"wbs_id": "WBS-P1412-30", "project_id": "P-1412", "product_id": "P-WIND-001", "family_id": "WIND_TURBINES", "wbs_name_fa": "ساخت ژنراتور بادی و تابلو مبدل قدرت", "wbs_weight_pct": 25.0, "activity_id": "ACT-P1412-303", "activity_name_fa": "سیم‌پیچی ژنراتور بادی و تست مبدل", "component_id": "COMP-P1412-03-GEN", "component_name_fa": "ژنراتور بادی ۲.۵ مگاوات و اینورتر", "production_order_id": "PO-P1412-03", "order_status": "PCNF", "has_evidence": false, "evidence_ref": "در حال مونتاژ نهایی تابلو قدرت", "plan_progress_pct": 80.0, "bom_qty": 1, "routing_std_hours": 75, "routing_actual_hours": 52, "bom_plan_cost_m": 110.0, "routing_plan_cost_m": 42.0, "actual_cost_m": 118.0, "settled_after_teco": false, "contract_value_share_m": 212.5, "cash_milestone_m": 125.0, "delay_days": 38, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": "PO-P1412-02", "key_resource_id": "MACH-TEST-01", "vp_domain": "VP-OPS", "commitment_id": "COM-P1412-01", "sanctions_risk_driver_fa": "تأخیر واردات اینورتر و نوسان ارز", "economic_risk_level": "CRITICAL"}, {"wbs_id": "WBS-P1395-10", "project_id": "P-1395", "product_id": "P-THERM-002", "family_id": "THERMAL_GENERATORS", "wbs_name_fa": "ساخت استاتور و روتور ژنراتور MGG63-SA2", "wbs_weight_pct": 60.0, "activity_id": "ACT-P1395-401", "activity_name_fa": "تولید و مونتاژ هسته، کویل‌ها و روتور ۲۳۸ مگاوات", "component_id": "COMP-P1395-01-ASSY", "component_name_fa": "مجموعه اصلی استاتور و روتور MGG63", "production_order_id": "PO-P1395-01", "order_status": "TECO", "has_evidence": true, "evidence_ref": "گواهی کنترل کیفیت و لاگ کارگاهی", "plan_progress_pct": 100.0, "bom_qty": 1, "routing_std_hours": 240, "routing_actual_hours": 232, "bom_plan_cost_m": 180.0, "routing_plan_cost_m": 75.0, "actual_cost_m": 304.0, "settled_after_teco": true, "contract_value_share_m": 372.0, "cash_milestone_m": 215.0, "delay_days": 14, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": null, "key_resource_id": "MACH-ASSY-01", "vp_domain": "VP-OPS", "commitment_id": "COM-P1395-01", "sanctions_risk_driver_fa": "افزایش نرخ دستمزد تخصصی و مواد مصرفی", "economic_risk_level": "MEDIUM"}, {"wbs_id": "WBS-P1395-20", "project_id": "P-1395", "product_id": "P-THERM-002", "family_id": "THERMAL_GENERATORS", "wbs_name_fa": "آزمون FAT و آماده‌سازی حمل نیروگاهی", "wbs_weight_pct": 40.0, "activity_id": "ACT-P1395-402", "activity_name_fa": "تست نهایی و صدور گواهی تحویل کارفرما", "component_id": "COMP-P1395-02-FAT", "component_name_fa": "ژنراتور تکمیل‌شده آماده بارگیری", "production_order_id": "PO-P1395-02", "order_status": "CNF", "has_evidence": false, "evidence_ref": "صورت‌جلسه FAT و بارنامه خروج", "plan_progress_pct": 100.0, "bom_qty": 1, "routing_std_hours": 90, "routing_actual_hours": 88, "bom_plan_cost_m": 115.0, "routing_plan_cost_m": 50.0, "actual_cost_m": 176.0, "settled_after_teco": false, "contract_value_share_m": 248.0, "cash_milestone_m": 155.0, "delay_days": 23, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": "PO-P1395-01", "key_resource_id": "MACH-TEST-01", "vp_domain": "VP-OPS", "commitment_id": "COM-P1395-01", "sanctions_risk_driver_fa": "تأخیر تأییدیه کارفرما و تسویه قسط نهایی", "economic_risk_level": "HIGH"}, {"wbs_id": "WBS-P1401-10", "project_id": "P-1401", "product_id": "P-HYDRO-001", "family_id": "HYDRO_GENERATORS", "wbs_name_fa": "بازسازی و سیم‌پیچی ژنراتور برق‌آبی MGH61", "wbs_weight_pct": 100.0, "activity_id": "ACT-P1401-501", "activity_name_fa": "تعمیرات اساسی استاتور و تست عایقی", "component_id": "COMP-P1401-01-HYD", "component_name_fa": "مجموعه استاتور و قطب‌های برق‌آبی", "production_order_id": "PO-P1401-01", "order_status": "PCNF", "has_evidence": false, "evidence_ref": "تأخیر تخصیص نقدینگی خرید مس عایق", "plan_progress_pct": 85.0, "bom_qty": 1, "routing_std_hours": 150, "routing_actual_hours": 95, "bom_plan_cost_m": 175.0, "routing_plan_cost_m": 65.0, "actual_cost_m": 196.0, "settled_after_teco": false, "contract_value_share_m": 340.0, "cash_milestone_m": 210.0, "delay_days": 45, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": null, "key_resource_id": "FIN-TREASURY-POOL", "vp_domain": "VP-FIN", "commitment_id": "COM-P1401-01", "sanctions_risk_driver_fa": "توقف ترخیص گمرکی، لَگ خزانه و خواب سرمایه", "economic_risk_level": "CRITICAL"}, {"wbs_id": "WBS-MOTOR-10", "project_id": "PRJ-MOTOR-01", "product_id": "P-MOTOR-001", "family_id": "MOTORS", "wbs_name_fa": "ساخت الکتروموتور کششی و صنعتی", "wbs_weight_pct": 100.0, "activity_id": "ACT-MOTOR-601", "activity_name_fa": "مونتاژ روتور قفس سنجابی و تست روتین", "component_id": "COMP-MOTOR-01-ASM", "component_name_fa": "مجموعه الکتروموتور صنعتی تکمیل‌شده", "production_order_id": "PO-MOTOR-01", "order_status": "CNF", "has_evidence": false, "evidence_ref": "گواهی تست روتین و تحویل انبار محصول", "plan_progress_pct": 100.0, "bom_qty": 4, "routing_std_hours": 80, "routing_actual_hours": 76, "bom_plan_cost_m": 100.0, "routing_plan_cost_m": 42.0, "actual_cost_m": 152.0, "settled_after_teco": false, "contract_value_share_m": 210.0, "cash_milestone_m": 125.0, "delay_days": 19, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": null, "key_resource_id": "MACH-WIND-01", "vp_domain": "VP-OPS", "commitment_id": "COM-MOTOR-01", "sanctions_risk_driver_fa": "تورم ورق دینامو و تأخیر آزمون بار کامل", "economic_risk_level": "HIGH"}, {"wbs_id": "WBS-BUSD-10", "project_id": "PRJ-BUSD-01", "product_id": "P-BUSD-001", "family_id": "BUSDuct", "wbs_name_fa": "ساخت و تست باس‌داکت فاز مجزا (IPBD)", "wbs_weight_pct": 100.0, "activity_id": "ACT-BUSD-701", "activity_name_fa": "جوشکاری آلومینیوم، عایق‌کاری و تست ولتاژ بالا", "component_id": "COMP-BUSD-01-IPBD", "component_name_fa": "مجموعه باس‌داکت نیروگاهی IPBD", "production_order_id": "PO-BUSD-01", "order_status": "CNF", "has_evidence": false, "evidence_ref": "گواهی تست HV و بارگیری", "plan_progress_pct": 100.0, "bom_qty": 1, "routing_std_hours": 70, "routing_actual_hours": 68, "bom_plan_cost_m": 90.0, "routing_plan_cost_m": 34.0, "actual_cost_m": 134.0, "settled_after_teco": false, "contract_value_share_m": 180.0, "cash_milestone_m": 110.0, "delay_days": 17, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": null, "key_resource_id": "MACH-TEST-01", "vp_domain": "VP-OPS", "commitment_id": "COM-BUSD-01", "sanctions_risk_driver_fa": "نوسان قیمت شمش آلومینیوم و مس", "economic_risk_level": "MEDIUM"}];
+const PVPT_WBS_REPOSITORY = [{"wbs_id": "WBS-P1405-10", "project_id": "P-1405", "product_id": "P-THERM-001", "family_id": "THERMAL_GENERATORS", "wbs_name_fa": "ساخت پوسته و هسته استاتور ۳۲۵ مگاوات", "wbs_weight_pct": 25.0, "activity_id": "ACT-P1405-101", "activity_name_fa": "ماشین‌کاری پوسته و ورق‌چینی هسته استاتور", "component_id": "COMP-P1405-01-CORE", "component_name_fa": "پوسته و هسته لمینیت استاتور", "production_order_id": "PO-P1405-01", "order_status": "TECO", "has_evidence": true, "evidence_ref": "سند انبار + گواهی بازرسی ابعادی و مغناطیسی", "plan_progress_pct": 100.0, "bom_qty": 1, "routing_std_hours": 180, "routing_actual_hours": 175, "bom_plan_cost_m": 195.0, "routing_plan_cost_m": 75.0, "actual_cost_m": 326.0, "settled_after_teco": true, "contract_value_share_m": 412.5, "cash_milestone_m": 220.0, "delay_days": 16, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": null, "key_resource_id": "MACH-ASSY-01", "vp_domain": "VP-OPS", "commitment_id": "COM-P1405-01", "sanctions_risk_driver_fa": "تحریم ورق سیلیکونی و افزایش نرخ ارز", "economic_risk_level": "HIGH"}, {"wbs_id": "WBS-P1405-20", "project_id": "P-1405", "product_id": "P-THERM-001", "family_id": "THERMAL_GENERATORS", "wbs_name_fa": "تأمین و مونتاژ شینه‌ها و قطعه بحرانی C-117", "wbs_weight_pct": 20.0, "activity_id": "ACT-P1405-102", "activity_name_fa": "سیم‌پیچی میله‌ای استاتور و عایق‌کاری VPI", "component_id": "COMP-P1405-02-WIND", "component_name_fa": "کویل‌های استاتور و قطعه C-117", "production_order_id": "PO-P1405-02", "order_status": "TECO", "has_evidence": true, "evidence_ref": "گواهی VPI + لاگ برق کوره پخت", "plan_progress_pct": 100.0, "bom_qty": 2, "routing_std_hours": 140, "routing_actual_hours": 148, "bom_plan_cost_m": 160.0, "routing_plan_cost_m": 62.0, "actual_cost_m": 274.0, "settled_after_teco": true, "contract_value_share_m": 330.0, "cash_milestone_m": 185.0, "delay_days": 24, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": "PO-P1405-01", "key_resource_id": "MAT-STATOR-C117", "vp_domain": "VP-SUPPLY", "commitment_id": "COM-P1405-01", "sanctions_risk_driver_fa": "تأخیر گشایش LC و ترخیص گمرکی عایق", "economic_risk_level": "HIGH"}, {"wbs_id": "WBS-P1405-30", "project_id": "P-1405", "product_id": "P-THERM-001", "family_id": "THERMAL_GENERATORS", "wbs_name_fa": "ساخت و ماشین‌کاری شفت و بدنه روتور", "wbs_weight_pct": 25.0, "activity_id": "ACT-P1405-103", "activity_name_fa": "شیارزنی و سیم‌پیچی روتور توربینی", "component_id": "COMP-P1405-03-ROTOR", "component_name_fa": "مجموعه روتور و رینگ‌های نگهدارنده", "production_order_id": "PO-P1405-03", "order_status": "PCNF", "has_evidence": false, "evidence_ref": "در حال سیم‌پیچی روتور (تأیید جزئی عملیات)", "plan_progress_pct": 90.0, "bom_qty": 1, "routing_std_hours": 210, "routing_actual_hours": 155, "bom_plan_cost_m": 225.0, "routing_plan_cost_m": 85.0, "actual_cost_m": 248.0, "settled_after_teco": false, "contract_value_share_m": 412.5, "cash_milestone_m": 230.0, "delay_days": 34, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": "PO-P1405-02", "key_resource_id": "MACH-WIND-01", "vp_domain": "VP-OPS", "commitment_id": "COM-P1405-01", "sanctions_risk_driver_fa": "کسری سیم مسی کلاس H و نوسان تأمین", "economic_risk_level": "CRITICAL"}, {"wbs_id": "WBS-P1405-40", "project_id": "P-1405", "product_id": "P-THERM-001", "family_id": "THERMAL_GENERATORS", "wbs_name_fa": "سیستم تحریک، یاتاقان‌ها و خنک‌کاری هیدروژنی", "wbs_weight_pct": 15.0, "activity_id": "ACT-P1405-104", "activity_name_fa": "مونتاژ سیستم خنک‌کن و یاتاقان‌های پایه", "component_id": "COMP-P1405-04-COOL", "component_name_fa": "مجموعه مبدل حرارتی و سیستم تحریک", "production_order_id": "PO-P1405-04", "order_status": "CNF", "has_evidence": false, "evidence_ref": "تکمیل مونتاژ؛ در انتظار تست فشار هیدروژن", "plan_progress_pct": 95.0, "bom_qty": 1, "routing_std_hours": 95, "routing_actual_hours": 92, "bom_plan_cost_m": 125.0, "routing_plan_cost_m": 50.0, "actual_cost_m": 186.0, "settled_after_teco": false, "contract_value_share_m": 247.5, "cash_milestone_m": 145.0, "delay_days": 22, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": "PO-P1405-02", "key_resource_id": "MAN-QC-FAT", "vp_domain": "VP-QA", "commitment_id": "COM-P1405-02", "sanctions_risk_driver_fa": "تأخیر ناظر کیفی و تجهیزات تست عایقی", "economic_risk_level": "HIGH"}, {"wbs_id": "WBS-P1405-50", "project_id": "P-1405", "product_id": "P-THERM-001", "family_id": "THERMAL_GENERATORS", "wbs_name_fa": "آزمون نهایی کارخانه‌ای (FAT) و بالانس سرعت بالا", "wbs_weight_pct": 15.0, "activity_id": "ACT-P1405-105", "activity_name_fa": "تست اتصال کوتاه، مدار باز و بالانس دینامیکی", "component_id": "COMP-P1405-05-FAT", "component_name_fa": "ژنراتور نهایی تست‌شده ۳۲۵ مگاوات", "production_order_id": "PO-P1405-05", "order_status": "REL", "has_evidence": false, "evidence_ref": "در صف ایستگاه آزمون MACH-TEST-01", "plan_progress_pct": 55.0, "bom_qty": 1, "routing_std_hours": 80, "routing_actual_hours": 20, "bom_plan_cost_m": 115.0, "routing_plan_cost_m": 48.0, "actual_cost_m": 92.0, "settled_after_teco": false, "contract_value_share_m": 247.5, "cash_milestone_m": 150.0, "delay_days": 42, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": "PO-P1405-03", "key_resource_id": "MACH-TEST-01", "vp_domain": "VP-OPS", "commitment_id": "COM-P1405-02", "sanctions_risk_driver_fa": "گلوگاه MACH-TEST-01 و تأخیر قطعات تحریک", "economic_risk_level": "CRITICAL"}, {"wbs_id": "WBS-P1398-10", "project_id": "P-1398", "product_id": "P-IND-001", "family_id": "INDUSTRIAL_GENERATORS", "wbs_name_fa": "ساخت بدنه و استاتور ژنراتور صنعتی", "wbs_weight_pct": 40.0, "activity_id": "ACT-P1398-201", "activity_name_fa": "جوشکاری شاسی، ورق‌چینی و سیم‌پیچی استاتور", "component_id": "COMP-P1398-01-STAT", "component_name_fa": "مجموعه استاتور ژنراتور صنعتی", "production_order_id": "PO-P1398-01", "order_status": "TECO", "has_evidence": true, "evidence_ref": "سند انبار + گواهی کنترل کیفیت جوش", "plan_progress_pct": 100.0, "bom_qty": 1, "routing_std_hours": 130, "routing_actual_hours": 136, "bom_plan_cost_m": 210.0, "routing_plan_cost_m": 85.0, "actual_cost_m": 352.0, "settled_after_teco": true, "contract_value_share_m": 460.0, "cash_milestone_m": 260.0, "delay_days": 18, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": null, "key_resource_id": "MACH-ASSY-01", "vp_domain": "VP-OPS", "commitment_id": "COM-P1398-01", "sanctions_risk_driver_fa": "تورم مواد اولیه و هزینه حمل تحریمی", "economic_risk_level": "HIGH"}, {"wbs_id": "WBS-P1398-20", "project_id": "P-1398", "product_id": "P-IND-001", "family_id": "INDUSTRIAL_GENERATORS", "wbs_name_fa": "ساخت روتور قطب برجسته و سیستم تحریک", "wbs_weight_pct": 35.0, "activity_id": "ACT-P1398-202", "activity_name_fa": "مونتاژ قطب‌های روتور و بالانس کارگاهی", "component_id": "COMP-P1398-02-ROT", "component_name_fa": "روتور قطب برجسته و اکسایتر", "production_order_id": "PO-P1398-02", "order_status": "TECO", "has_evidence": true, "evidence_ref": "گواهی بالانس و تلمتری جرثقیل انتقال به تست", "plan_progress_pct": 100.0, "bom_qty": 1, "routing_std_hours": 110, "routing_actual_hours": 108, "bom_plan_cost_m": 185.0, "routing_plan_cost_m": 75.0, "actual_cost_m": 314.0, "settled_after_teco": true, "contract_value_share_m": 402.5, "cash_milestone_m": 230.0, "delay_days": 21, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": "PO-P1398-01", "key_resource_id": "MACH-WIND-01", "vp_domain": "VP-OPS", "commitment_id": "COM-P1398-01", "sanctions_risk_driver_fa": "تأخیر قطعات یدکی ماشین‌کاری CNC", "economic_risk_level": "HIGH"}, {"wbs_id": "WBS-P1398-30", "project_id": "P-1398", "product_id": "P-IND-001", "family_id": "INDUSTRIAL_GENERATORS", "wbs_name_fa": "آزمون مشترک کارخانه‌ای (FAT) و تحویل", "wbs_weight_pct": 25.0, "activity_id": "ACT-P1398-203", "activity_name_fa": "تست بار کامل در ایستگاه آزمون مشترک", "component_id": "COMP-P1398-03-FAT", "component_name_fa": "ژنراتور صنعتی تست‌شده نهایی", "production_order_id": "PO-P1398-03", "order_status": "CNF", "has_evidence": false, "evidence_ref": "در انتظار رفع تعارض صف ایستگاه MACH-TEST-01", "plan_progress_pct": 95.0, "bom_qty": 1, "routing_std_hours": 65, "routing_actual_hours": 50, "bom_plan_cost_m": 130.0, "routing_plan_cost_m": 55.0, "actual_cost_m": 192.0, "settled_after_teco": false, "contract_value_share_m": 287.5, "cash_milestone_m": 170.0, "delay_days": 29, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": "PO-P1398-02", "key_resource_id": "MACH-TEST-01", "vp_domain": "VP-OPS", "commitment_id": "COM-P1398-01", "sanctions_risk_driver_fa": "تراکم صف آزمون نهایی و تأخیر تسویه کارفرما", "economic_risk_level": "CRITICAL"}, {"wbs_id": "WBS-P1412-10", "project_id": "P-1412", "product_id": "P-WIND-001", "family_id": "WIND_TURBINES", "wbs_name_fa": "ساخت و اسمبلی شاسی ناسل و گیربکس ۲.۵ مگاوات", "wbs_weight_pct": 40.0, "activity_id": "ACT-P1412-301", "activity_name_fa": "مونتاژ شاسی اصلی ناسل، گیربکس و ترمز", "component_id": "COMP-P1412-01-NAC", "component_name_fa": "مجموعه ناسل و گیربکس MWT2.5", "production_order_id": "PO-P1412-01", "order_status": "TECO", "has_evidence": true, "evidence_ref": "تأیید مهندسی BOM و گزارش تست گیربکس", "plan_progress_pct": 100.0, "bom_qty": 1, "routing_std_hours": 120, "routing_actual_hours": 115, "bom_plan_cost_m": 175.0, "routing_plan_cost_m": 65.0, "actual_cost_m": 295.0, "settled_after_teco": true, "contract_value_share_m": 340.0, "cash_milestone_m": 195.0, "delay_days": 20, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": null, "key_resource_id": "MAT-NACELLE-1412", "vp_domain": "VP-SUPPLY", "commitment_id": "COM-P1412-01", "sanctions_risk_driver_fa": "افزایش بهای مگنت و بلبرینگ وارداتی", "economic_risk_level": "HIGH"}, {"wbs_id": "WBS-P1412-20", "project_id": "P-1412", "product_id": "P-WIND-001", "family_id": "WIND_TURBINES", "wbs_name_fa": "ساخت هاب روتور و سیستم تغییر زاویه پره (Pitch)", "wbs_weight_pct": 35.0, "activity_id": "ACT-P1412-302", "activity_name_fa": "اسمبلی هاب چدنی و عملگرهای Pitch", "component_id": "COMP-P1412-02-HUB", "component_name_fa": "مجموعه هاب و سیستم کنترل پره", "production_order_id": "PO-P1412-02", "order_status": "TECO", "has_evidence": false, "evidence_ref": "TECO فنی ثبت شده؛ منتظر تأییدیه بازرسی نهایی", "plan_progress_pct": 100.0, "bom_qty": 1, "routing_std_hours": 95, "routing_actual_hours": 104, "bom_plan_cost_m": 155.0, "routing_plan_cost_m": 55.0, "actual_cost_m": 238.0, "settled_after_teco": false, "contract_value_share_m": 297.5, "cash_milestone_m": 175.0, "delay_days": 31, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": "PO-P1412-01", "key_resource_id": "METH-ENG-BOM", "vp_domain": "VP-ENG", "commitment_id": "COM-P1412-01", "sanctions_risk_driver_fa": "قفل شاهد کارگاهی و کسری سنسور تحریمی", "economic_risk_level": "CRITICAL"}, {"wbs_id": "WBS-P1412-30", "project_id": "P-1412", "product_id": "P-WIND-001", "family_id": "WIND_TURBINES", "wbs_name_fa": "ساخت ژنراتور بادی و تابلو مبدل قدرت", "wbs_weight_pct": 25.0, "activity_id": "ACT-P1412-303", "activity_name_fa": "سیم‌پیچی ژنراتور بادی و تست مبدل", "component_id": "COMP-P1412-03-GEN", "component_name_fa": "ژنراتور بادی ۲.۵ مگاوات و اینورتر", "production_order_id": "PO-P1412-03", "order_status": "PCNF", "has_evidence": false, "evidence_ref": "در حال مونتاژ نهایی تابلو قدرت", "plan_progress_pct": 80.0, "bom_qty": 1, "routing_std_hours": 75, "routing_actual_hours": 52, "bom_plan_cost_m": 110.0, "routing_plan_cost_m": 42.0, "actual_cost_m": 118.0, "settled_after_teco": false, "contract_value_share_m": 212.5, "cash_milestone_m": 125.0, "delay_days": 38, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": "PO-P1412-02", "key_resource_id": "MACH-TEST-01", "vp_domain": "VP-OPS", "commitment_id": "COM-P1412-01", "sanctions_risk_driver_fa": "تأخیر واردات اینورتر و نوسان ارز", "economic_risk_level": "CRITICAL"}, {"wbs_id": "WBS-P1395-10", "project_id": "P-1395", "product_id": "P-THERM-002", "family_id": "THERMAL_GENERATORS", "wbs_name_fa": "ساخت استاتور و روتور ژنراتور MGG63-SA2", "wbs_weight_pct": 60.0, "activity_id": "ACT-P1395-401", "activity_name_fa": "تولید و مونتاژ هسته، کویل‌ها و روتور ۲۳۸ مگاوات", "component_id": "COMP-P1395-01-ASSY", "component_name_fa": "مجموعه اصلی استاتور و روتور MGG63", "production_order_id": "PO-P1395-01", "order_status": "TECO", "has_evidence": true, "evidence_ref": "گواهی کنترل کیفیت و لاگ کارگاهی", "plan_progress_pct": 100.0, "bom_qty": 1, "routing_std_hours": 240, "routing_actual_hours": 232, "bom_plan_cost_m": 180.0, "routing_plan_cost_m": 75.0, "actual_cost_m": 304.0, "settled_after_teco": true, "contract_value_share_m": 372.0, "cash_milestone_m": 215.0, "delay_days": 14, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": null, "key_resource_id": "MACH-ASSY-01", "vp_domain": "VP-OPS", "commitment_id": "COM-P1395-01", "sanctions_risk_driver_fa": "افزایش نرخ دستمزد تخصصی و مواد مصرفی", "economic_risk_level": "MEDIUM"}, {"wbs_id": "WBS-P1395-20", "project_id": "P-1395", "product_id": "P-THERM-002", "family_id": "THERMAL_GENERATORS", "wbs_name_fa": "آزمون FAT و آماده‌سازی حمل نیروگاهی", "wbs_weight_pct": 40.0, "activity_id": "ACT-P1395-402", "activity_name_fa": "تست نهایی و صدور گواهی تحویل کارفرما", "component_id": "COMP-P1395-02-FAT", "component_name_fa": "ژنراتور تکمیل‌شده آماده بارگیری", "production_order_id": "PO-P1395-02", "order_status": "CNF", "has_evidence": false, "evidence_ref": "صورت‌جلسه FAT و بارنامه خروج", "plan_progress_pct": 100.0, "bom_qty": 1, "routing_std_hours": 90, "routing_actual_hours": 88, "bom_plan_cost_m": 115.0, "routing_plan_cost_m": 50.0, "actual_cost_m": 176.0, "settled_after_teco": false, "contract_value_share_m": 248.0, "cash_milestone_m": 155.0, "delay_days": 23, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": "PO-P1395-01", "key_resource_id": "MACH-TEST-01", "vp_domain": "VP-OPS", "commitment_id": "COM-P1395-01", "sanctions_risk_driver_fa": "تأخیر تأییدیه کارفرما و تسویه قسط نهایی", "economic_risk_level": "HIGH"}, {"wbs_id": "WBS-P1401-10", "project_id": "P-1401", "product_id": "P-HYDRO-001", "family_id": "HYDRO_GENERATORS", "wbs_name_fa": "بازسازی و سیم‌پیچی ژنراتور برق‌آبی MGH61", "wbs_weight_pct": 100.0, "activity_id": "ACT-P1401-501", "activity_name_fa": "تعمیرات اساسی استاتور و تست عایقی", "component_id": "COMP-P1401-01-HYD", "component_name_fa": "مجموعه استاتور و قطب‌های برق‌آبی", "production_order_id": "PO-P1401-01", "order_status": "PCNF", "has_evidence": false, "evidence_ref": "تأخیر تخصیص نقدینگی خرید مس عایق", "plan_progress_pct": 85.0, "bom_qty": 1, "routing_std_hours": 150, "routing_actual_hours": 95, "bom_plan_cost_m": 175.0, "routing_plan_cost_m": 65.0, "actual_cost_m": 196.0, "settled_after_teco": false, "contract_value_share_m": 340.0, "cash_milestone_m": 210.0, "delay_days": 45, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": null, "key_resource_id": "FIN-TREASURY-POOL", "vp_domain": "VP-FIN", "commitment_id": "COM-P1401-01", "sanctions_risk_driver_fa": "توقف ترخیص گمرکی، لَگ خزانه و خواب سرمایه", "economic_risk_level": "CRITICAL"}, {"wbs_id": "WBS-MOTOR-10", "project_id": "PRJ-MOTOR-01", "product_id": "P-MOTOR-001", "family_id": "MOTORS", "wbs_name_fa": "ساخت الکتروموتور کششی و صنعتی", "wbs_weight_pct": 100.0, "activity_id": "ACT-MOTOR-601", "activity_name_fa": "مونتاژ روتور قفس سنجابی و تست روتین", "component_id": "COMP-MOTOR-01-ASM", "component_name_fa": "مجموعه الکتروموتور صنعتی تکمیل‌شده", "production_order_id": "PO-MOTOR-01", "order_status": "TECO", "has_evidence": true, "evidence_ref": "گواهی تست روتین و تحویل انبار محصول (تأییدشده)", "plan_progress_pct": 100.0, "bom_qty": 4, "routing_std_hours": 80, "routing_actual_hours": 76, "bom_plan_cost_m": 100.0, "routing_plan_cost_m": 42.0, "actual_cost_m": 136.0, "settled_after_teco": true, "contract_value_share_m": 210.0, "cash_milestone_m": 125.0, "delay_days": 0, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": null, "key_resource_id": "MACH-WIND-01", "vp_domain": "VP-OPS", "commitment_id": "COM-MOTOR-01", "sanctions_risk_driver_fa": "تکمیل به‌موقع با تأمین داخلی و بدون خواب سرمایه", "economic_risk_level": "LOW"}, {"wbs_id": "WBS-BUSD-10", "project_id": "PRJ-BUSD-01", "product_id": "P-BUSD-001", "family_id": "BUSDuct", "wbs_name_fa": "ساخت و تست باس‌داکت فاز مجزا (IPBD)", "wbs_weight_pct": 100.0, "activity_id": "ACT-BUSD-701", "activity_name_fa": "جوشکاری آلومینیوم، عایق‌کاری و تست ولتاژ بالا", "component_id": "COMP-BUSD-01-IPBD", "component_name_fa": "مجموعه باس‌داکت نیروگاهی IPBD", "production_order_id": "PO-BUSD-01", "order_status": "CNF", "has_evidence": false, "evidence_ref": "گواهی تست HV و بارگیری", "plan_progress_pct": 100.0, "bom_qty": 1, "routing_std_hours": 70, "routing_actual_hours": 68, "bom_plan_cost_m": 90.0, "routing_plan_cost_m": 34.0, "actual_cost_m": 134.0, "settled_after_teco": false, "contract_value_share_m": 180.0, "cash_milestone_m": 110.0, "delay_days": 17, "data_class": "OPERATIONAL_MACRO_CALIBRATED", "predecessor_order_id": null, "key_resource_id": "MACH-TEST-01", "vp_domain": "VP-OPS", "commitment_id": "COM-BUSD-01", "sanctions_risk_driver_fa": "نوسان قیمت شمش آلومینیوم و مس", "economic_risk_level": "MEDIUM"}];
 
 function computeComponentRowMetrics(r) {
   const weight = Number(r.wbs_weight_pct) || 0;
@@ -734,7 +953,7 @@ function renderWbsThreeDashboards(contextFilter = {}) {
     + '<h4>داشبورد ۳ · تولید اقتصادی پروژه (Economic Production)</h4>'
     + '<p style="margin:0;font-size:11px">ارزش اقتصادی محقق‌شده: <b style="color:var(--success)">' + fa(Math.round(sumRealizedEcon)) + ' م.ت</b></p>'
     + '<p style="margin:0;font-size:11px">خالص موقعیت اقتصادی (پس از هزینه و خواب سرمایه): <b>' + fa(Math.round(sumNetEcon)) + ' م.ت</b></p>'
-    + '<p style="margin:0;font-size:10px;color:var(--text-muted)">هزینه خواب سرمایه/تأخیر وصول (۴۵٪): ' + fa(Math.round(sumCarryingCost)) + ' م.ت</p>'
+    + '<p style="margin:0;font-size:10px;color:var(--text-muted)">هزینه خواب سرمایه/تأخیر وصول (' + fa(Math.round((((typeof v38GetActiveStress === 'function' ? v38GetActiveStress().carry_rate : 0.45) || 0.45) * 100))) + '٪): ' + fa(Math.round(sumCarryingCost)) + ' م.ت</p>'
     + '</div>'
     + '</div>';
 
@@ -2787,7 +3006,7 @@ function mang07ImpactPanel(item) {
             '<h4>گام ۳ · اثر بر وصول درآمد (Collection)</h4>' +
             mang07SelectHint('مرحله وصول / پرداخت مرتبط', 'collRef', collRefs.length ? collRefs.map(r => [r, r]) : [[defaultCollRef, defaultCollRef]], collRow?.reference || defaultCollRef, true, 'شناسه قسط یا مرحله وصول متأثر از تأخیر تحویل.') +
             mang07LabelHint('مبلغ مرحله وصول (میلیون تومان)', 'collAmount', mang07Text(collRow?.amount ?? defaultCashAmount), true, 'مبلغ قابل وصول در این مرحله (پیش‌فرض از جدول نقدینگی).') +
-            mang07LabelHint('نرخ سالانه هزینه سرمایه (٪)', 'collRate', mang07Text(collRow?.rate ?? 36), true, 'نرخ مصوب خواب سرمایه در گردش (پیش‌فرض استاندارد: ۴۵٪).') +
+            mang07LabelHint('نرخ سالانه هزینه سرمایه (٪)', 'collRate', mang07Text(collRow?.rate ?? Math.round((((typeof v38GetActiveStress === 'function' ? v38GetActiveStress().carry_rate : 0.45) || 0.45) * 100))), true, 'نرخ مصوب خواب سرمایه در گردش (پیش‌فرض استاندارد: ' + fa(Math.round((((typeof v38GetActiveStress === 'function' ? v38GetActiveStress().carry_rate : 0.45) || 0.45) * 100))) + '٪).') +
             mang07LabelHint('روز وصول مبنا', 'collBaseline', mang07Text(collRow?.baseline ?? 30), true, 'زمان پیش‌بینی‌شده وصول درآمد در برنامه مبنا.') +
             mang07LabelHint('روز وصول بدون اقدام', 'collNoAction', mang07Text(collRow?.noAction ?? 45), true, 'زمان وصول با احتساب تأخیر تحویل و اصطکاک خزانه.') +
           '</div>' +
@@ -4129,9 +4348,9 @@ setInterval(updateLiveClockV17, 60000);
     const results = [];
     // WBS / Production orders
     (getWbsListState() || []).forEach(r => {
-      const hay = (r.project_id + ' ' + r.production_order_id + ' ' + r.component_name_fa + ' ' + r.wbs_name_fa).toLowerCase();
+      const hay = (r.project_id + ' ' + r.production_order_id + ' ' + r.component_name_fa + ' ' + r.wbs_name_fa + ' ' + (r.key_resource_id || '') + ' ' + (r.evidence_ref || '')).toLowerCase();
       if (hay.includes(query)) {
-        results.push({ title: r.production_order_id + ' · ' + r.component_name_fa, sub: 'سفارش تولید WBS · ' + r.project_id + ' (' + r.order_status + ')', page: 'portfolio', view: 'explorer', project: r.project_id, family: r.family_id, product: r.product_id, execTab: 'orders' });
+        results.push({ title: r.production_order_id + ' · ' + r.component_name_fa, sub: 'سفارش تولید WBS · ' + r.project_id + ' · ' + (r.key_resource_id || '') + ' (' + r.order_status + ')', page: 'portfolio', view: 'explorer', project: r.project_id, family: r.family_id, product: r.product_id, execTab: 'orders' });
       }
     });
     // 1404 generator units
@@ -4143,7 +4362,7 @@ setInterval(updateLiveClockV17, 60000);
     });
     // Issues
     ((db.issues && db.issues.length) ? db.issues : (ceoDetailedIssues || [])).forEach(x => {
-      const hay = (x.id + ' ' + x.project_id + ' ' + x.title + ' ' + (x.type_fa||'')).toLowerCase();
+      const hay = (x.id + ' ' + x.project_id + ' ' + x.title + ' ' + (x.type_fa||'') + ' ' + (x.key_resource_id||'') + ' ' + (x.description||'')).toLowerCase();
       if (hay.includes(query)) {
         results.push({ title: x.id + ' · ' + x.title, sub: 'چالش ۵M · ' + x.project_id, page: 'issues', view: 'active', project: x.project_id });
       }
@@ -4869,25 +5088,10 @@ function viewValueReportsHub(view) {
     + '</div>'
     + '</div>';
 
-  const { rows, summaries } = computeProjectWbsMetrics(selProj, selFam, selProd);
-  const avgPlanPhys = summaries.length ? summaries.reduce((s, x) => s + x.planPhysPct, 0) / summaries.length : 0;
-  const avgActPhys = summaries.length ? summaries.reduce((s, x) => s + x.actualGovernedPct, 0) / summaries.length : 0;
-  const spi = avgPlanPhys > 0 ? avgActPhys / avgPlanPhys : 0;
-  const physDelta = avgActPhys - avgPlanPhys;
-
-  const sumPlanCost = summaries.reduce((s, x) => s + x.totalPlanCost, 0);
-  const sumPvCost = summaries.reduce((s, x) => s + x.allocatedPlanCost, 0);
-  const sumEvCost = summaries.reduce((s, x) => s + (x.earnedValueCost || 0), 0);
-  const sumActCost = summaries.reduce((s, x) => s + x.actualCostKnown, 0);
-  const sumSettled = summaries.reduce((s, x) => s + x.settledTecoCost, 0);
-  const evVariance = sumEvCost - sumActCost; // True CV = EV - AC
-  const cpi = sumActCost > 0 ? sumEvCost / sumActCost : 0;
-  const costRatioPct = sumPlanCost > 0 ? Math.min(100, (sumActCost / sumPlanCost) * 100) : 0;
-
-  const sumRealized = summaries.reduce((s, x) => s + x.realizedEconomicValueM, 0);
-  const sumCarry = summaries.reduce((s, x) => s + x.cashCarryingCostM, 0);
-  const sumNet = summaries.reduce((s, x) => s + x.netEconomicValueM, 0);
-  const tecoVerified = rows.filter(r => r.order_status === 'TECO' && r.has_evidence).length;
+  const _agg = computePortfolioAggregate(selProj, selFam, selProd);
+  const { rows, summaries, avgPlanPhys, avgActPhys, spi, physDelta,
+    sumPlanCost, sumPvCost, sumEvCost, sumActCost, sumSettled, evVariance, cpi, costRatioPct,
+    sumRealized, sumCarry, sumNet, tecoVerified, carryRatePct } = _agg;
 
   // Dynamic donut ratio: Cost+Carrying share vs Net Economic margin of Realized Value
   const marginPct = sumRealized > 0 ? Math.min(100, Math.max(0, (Math.max(0, sumNet) / sumRealized) * 100)) : 0;
@@ -4898,14 +5102,14 @@ function viewValueReportsHub(view) {
 
   const threeCards = '<section class="v20-pillar-grid">'
     + '<article class="v20-pillar-card">'
-    + '<div class="v20-pillar-head"><h3>۱. پیشرفت فیزیکی (Plan vs TECO+شاهد)</h3>' + badge('SPI: ' + spi.toFixed(2), spi >= 0.95 ? 'good' : spi >= 0.75 ? 'warn' : 'bad') + '</div>'
-    + '<div class="v20-pillar-metrics"><span>برنامه: <strong>' + v20FaDec(avgPlanPhys) + '٪</strong></span><span>واقعی معتبر: <strong style="color:var(--accent)">' + v20FaDec(avgActPhys) + '٪</strong></span></div>'
+    + '<div class="v20-pillar-head"><h3>۱. پیشرفت فیزیکی (Plan vs TECO+شاهد)</h3>' + badge('SPI: ' + pvptFmtNum(spi, 2), spi >= 0.95 ? 'good' : spi >= 0.75 ? 'warn' : 'bad') + '</div>'
+    + '<div class="v20-pillar-metrics"><span>برنامه: <strong>' + pvptFmtNum(avgPlanPhys, 1) + '٪</strong></span><span>واقعی معتبر: <strong style="color:var(--accent)">' + pvptFmtNum(avgActPhys, 1) + '٪</strong></span></div>'
     + '<div class="exec-solid-track"><div class="exec-solid-fill ' + (spi >= 0.95 ? 'phys-good' : 'phys') + '" style="width:' + Math.min(100, avgActPhys).toFixed(1) + '%"></div><div class="exec-plan-tick" style="right:' + Math.min(99, Math.max(1, avgPlanPhys)).toFixed(1) + '%" title="خط مبنای برنامه"></div></div>'
-    + '<div class="v20-pillar-foot"><span>' + fa(tecoVerified) + ' از ' + fa(rows.length) + ' کامپوننت TECO دارای شاهد</span><span>انحراف فیزیکی: ' + (physDelta >= 0 ? '+' : '') + v20FaDec(physDelta) + '٪</span></div>'
+    + '<div class="v20-pillar-foot"><span>' + pvptToFaDigits(tecoVerified) + ' از ' + pvptToFaDigits(rows.length) + ' کامپوننت TECO دارای شاهد</span><span>انحراف فیزیکی: ' + (physDelta >= 0 ? '+' : '') + pvptFmtNum(physDelta, 1) + '٪</span></div>'
     + '</article>'
 
     + '<article class="v20-pillar-card">'
-    + '<div class="v20-pillar-head"><h3>۲. پیشرفت هزینه‌ای (BOM + Routing)</h3>' + badge('CPI: ' + cpi.toFixed(2), cpi >= 1.0 ? 'good' : cpi >= 0.85 ? 'warn' : 'bad') + '</div>'
+    + '<div class="v20-pillar-head"><h3>۲. پیشرفت هزینه‌ای (BOM + Routing)</h3>' + badge('CPI: ' + pvptFmtNum(cpi, 2), cpi >= 1.0 ? 'good' : cpi >= 0.85 ? 'warn' : 'bad') + '</div>'
     + '<div class="v20-pillar-metrics"><span>بودجه کل: <strong>' + fa(Math.round(sumPlanCost)) + ' م.ت</strong></span><span>واقعی: <strong style="color:var(--warning)">' + fa(Math.round(sumActCost)) + ' م.ت</strong></span></div>'
     + '<div class="exec-solid-track"><div class="exec-solid-fill ' + (cpi >= 1.0 ? 'cost-ok' : 'cost') + '" style="width:' + costRatioPct.toFixed(1) + '%"></div></div>'
     + '<div class="v20-pillar-foot"><span title="EV = ' + fa(Math.round(sumEvCost)) + ' | PV = ' + fa(Math.round(sumPvCost)) + '">انحراف هزینه (CV = EV−AC): <strong style="color:' + (evVariance >= 0 ? 'var(--success)' : 'var(--danger)') + '">' + (evVariance >= 0 ? '+' : '') + fa(Math.round(evVariance)) + ' م.ت</strong></span><span>تسویه‌شده: ' + fa(Math.round(sumSettled)) + ' م.ت</span></div>'
@@ -4915,15 +5119,15 @@ function viewValueReportsHub(view) {
     + '<div class="v20-pillar-head"><h3>۳. تولید اقتصادی و خواب سرمایه</h3>' + badge('NEP زنده', 'good') + '</div>'
     + '<div class="v20-donut-layout">'
     + '<div>'
-    + '<div class="exec-econ-num" style="font-size:15.5px">ارزش محقق‌شده: <strong style="color:var(--text-primary)">' + fa(Math.round(sumRealized)) + ' م.ت</strong></div>'
+    + '<div class="exec-econ-num" style="font-size:15.5px">ارزش فروش محقق‌شده: <strong style="color:var(--text-primary)">' + fa(Math.round(sumRealized)) + ' م.ت</strong></div>'
     + '<div class="exec-carry-note">خالص اقتصادی (NEP): <strong style="color:' + (sumNet >= 0 ? 'var(--success)' : 'var(--danger)') + '">' + fa(Math.round(sumNet)) + ' م.ت</strong></div>'
-    + '<div class="exec-carry-note">هزینه فرصت سرمایه (۴۵٪): <strong style="color:var(--danger)">' + v20FaDec(sumCarry) + ' م.ت</strong></div>'
+    + '<div class="exec-carry-note">هزینه فرصت سرمایه (' + pvptToFaDigits(carryRatePct) + '٪): <strong style="color:var(--danger)">' + pvptFmtNum(sumCarry, 1) + ' م.ت</strong></div>'
     + '</div>'
     + '<svg viewBox="0 0 68 68" width="68" height="68" style="flex-shrink:0" aria-label="سهم حاشیه خالص اقتصادی">'
     + '<circle cx="34" cy="34" r="26" fill="none" stroke="var(--bg-track)" stroke-width="8"/>'
     + '<circle cx="34" cy="34" r="26" fill="none" stroke="var(--success)" stroke-width="8" stroke-dasharray="' + marginDash + ' ' + donutCirc + '" transform="rotate(-90 34 34)"/>'
     + '<circle cx="34" cy="34" r="26" fill="none" stroke="var(--danger)" stroke-width="8" stroke-dasharray="' + costDash + ' ' + donutCirc + '" stroke-dashoffset="-' + marginDash + '" transform="rotate(-90 34 34)"/>'
-    + '<text x="34" y="38" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="900">' + Math.round(marginPct) + '%</text>'
+    + '<text x="34" y="38" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="900">' + pvptToFaDigits(Math.round(marginPct)) + '٪</text>'
     + '</svg>'
     + '</div>'
     + '</article>'
@@ -6722,7 +6926,7 @@ function viewManagerCockpit() {
   const kpis = '<section class="v25-kpi-grid">'
     + '<article class="v25-kpi-card"><div class="v25-kpi-top"><span class="v25-kpi-title">سفارشات ساخت در جریان (POs)</span>' + badge(fa(critOrders) + ' نیازمند توجه', 'warn') + '</div>'
       + '<div class="v25-kpi-body"><div><div class="v25-kpi-val">' + fa(activeCount) + ' سفارش فعال</div><div class="v25-kpi-sub">' + fa(activeCount - critOrders) + ' نهایی · ' + fa(critOrders) + ' در جریان</div></div>'
-      + v25DonutSvg(activeCount ? (activeCount - critOrders) / activeCount * 100 : 0, 'var(--accent)', Math.round(avgAct) + '%', 54) + '</div></article>'
+      + v25DonutSvg(activeCount ? (activeCount - critOrders) / activeCount * 100 : 0, 'var(--accent)', pvptToFaDigits(Math.round(avgAct)) + '٪', 54) + '</div></article>'
     + '<article class="v25-kpi-card"><div class="v25-kpi-top"><span class="v25-kpi-title">انحراف فیزیکی کل (Schedule Variance)</span></div>'
       + '<div class="v25-kpi-body"><div><div class="v25-kpi-val" style="color:' + (physDelta>=0?'var(--success)':'var(--warning)') + '">' + (physDelta>=0?'+':'') + v20FaDec(physDelta) + '٪ انحراف</div><div class="v25-kpi-sub">واقعی ' + v20FaDec(avgAct) + '٪ vs برنامه ' + v20FaDec(avgPlan) + '٪</div></div>'
       + v25SparkSvg([40, 52, 60, 68, avgAct], 'var(--warning)') + '</div></article>'
@@ -6731,8 +6935,8 @@ function viewManagerCockpit() {
       + v25SparkSvg([100, 96, 92, 88, Math.round(cpi*100)], cv>=0?'var(--success)':'var(--danger)') + '</div></article>'
     + '<article class="v25-kpi-card"><div class="v25-kpi-top"><span class="v25-kpi-title">شاخص کارایی زمان و هزینه</span></div>'
       + '<div class="v25-kpi-body" style="justify-content:space-around">'
-        + '<div style="text-align:center">' + v25DonutSvg(Math.min(100, spi*100), spi>=0.95?'var(--success)':'var(--warning)', spi.toFixed(2), 50) + '<div class="v25-kpi-sub">SPI</div></div>'
-        + '<div style="text-align:center">' + v25DonutSvg(Math.min(100, cpi*100), cpi>=1?'var(--success)':'var(--danger)', cpi.toFixed(2), 50) + '<div class="v25-kpi-sub">CPI</div></div>'
+        + '<div style="text-align:center">' + v25DonutSvg(Math.min(100, spi*100), spi>=0.95?'var(--success)':'var(--warning)', pvptFmtNum(spi, 2), 50) + '<div class="v25-kpi-sub">SPI</div></div>'
+        + '<div style="text-align:center">' + v25DonutSvg(Math.min(100, cpi*100), cpi>=1?'var(--success)':'var(--danger)', pvptFmtNum(cpi, 2), 50) + '<div class="v25-kpi-sub">CPI</div></div>'
       + '</div></article>'
     + '</section>';
 
@@ -6815,15 +7019,15 @@ function viewExpertCockpit() {
   const kpis = '<section class="v25-kpi-grid">'
     + '<article class="v25-kpi-card"><div class="v25-kpi-top"><span class="v25-kpi-title">پیشرفت فیزیکی قطعات جاری</span></div>'
       + '<div class="v25-kpi-body"><div><div class="v25-kpi-val" style="color:var(--accent)">' + v20FaDec(avgAct) + '٪ واقعی</div><div class="v25-kpi-sub">برنامه: ' + v20FaDec(avgPlan) + '٪ · انحراف: ' + v20FaDec(avgAct - avgPlan) + '٪</div></div>'
-      + v25DonutSvg(avgAct, 'var(--accent)', Math.round(avgAct) + '%', 54) + '</div></article>'
+      + v25DonutSvg(avgAct, 'var(--accent)', pvptToFaDigits(Math.round(avgAct)) + '٪', 54) + '</div></article>'
     + '<article class="v25-kpi-card"><div class="v25-kpi-top"><span class="v25-kpi-title">درس‌آموخته‌های ثبت‌شده</span></div>'
       + '<div class="v25-kpi-body"><div><div class="v25-kpi-val">' + fa(lessonsList.length) + ' درس‌آموخته</div><div class="v25-kpi-sub">' + fa(lessonsList.filter(l => l.status === 'APPROVED').length) + ' تأییدشده · ' + fa(lessonsList.filter(l => l.status !== 'APPROVED').length) + ' پیشنهادی</div></div>'
       + v25DonutSvg(lessonsList.length ? 80 : 20, 'var(--purple)', fa(lessonsList.length), 54) + '</div></article>'
     + '<article class="v25-kpi-card"><div class="v25-kpi-top"><span class="v25-kpi-title">مستندات کیفیت و شاهد FAT</span></div>'
       + '<div class="v25-kpi-body"><div><div class="v25-kpi-val" style="color:var(--success)">' + fa(verifiedCnt) + ' از ' + fa(myOrders.length) + ' تأییدشده</div><div class="v25-kpi-sub">شاهد کارگاهی روی سفارش‌های منبع</div></div>'
-      + v25DonutSvg(myOrders.length ? verifiedCnt / myOrders.length * 100 : 0, 'var(--success)', Math.round(myOrders.length ? verifiedCnt / myOrders.length * 100 : 0) + '%', 54) + '</div></article>'
+      + v25DonutSvg(myOrders.length ? verifiedCnt / myOrders.length * 100 : 0, 'var(--success)', pvptToFaDigits(Math.round(myOrders.length ? verifiedCnt / myOrders.length * 100 : 0)) + '٪', 54) + '</div></article>'
     + '<article class="v25-kpi-card"><div class="v25-kpi-top"><span class="v25-kpi-title">هزینه واقعی vs ارزش کسب‌شده (EVM)</span></div>'
-      + '<div class="v25-kpi-body"><div><div class="v25-kpi-val" style="color:' + (cpi>=1?'var(--success)':'var(--warning)') + '">CPI: ' + cpi.toFixed(2) + '</div><div class="v25-kpi-sub">AC: ' + fa(Math.round(sumAc)) + ' | EV: ' + fa(Math.round(sumEv)) + ' م.ت</div></div>'
+      + '<div class="v25-kpi-body"><div><div class="v25-kpi-val" style="color:' + (cpi>=1?'var(--success)':'var(--warning)') + '">CPI: ' + pvptFmtNum(cpi, 2) + '</div><div class="v25-kpi-sub">AC: ' + fa(Math.round(sumAc)) + ' | EV: ' + fa(Math.round(sumEv)) + ' م.ت</div></div>'
       + v25SparkSvg([60, 72, 85, Math.round(cpi*100)], 'var(--warning)') + '</div></article>'
     + '</section>';
 
@@ -7401,7 +7605,7 @@ document.addEventListener('click', function(e) {
   const isEsc = routing === 'ESCALATE_MANAGER';
   const newIssId = 'ISS-5M-' + Math.floor(Math.random() * 800 + 200);
   const newSolId = 'SOL-5M-' + Math.floor(Math.random() * 800 + 200);
-  if (!Array.isArray(db.issues)) db.issues = v22GetIssuesList().map(x => ({ ...x }));
+  if (!Array.isArray(db.issues) || !db.issues.length) db.issues = v22GetIssuesList().map(x => ({ ...x }));
   db.issues.unshift({
     id: newIssId,
     project_id: order.project_id,
@@ -7542,7 +7746,7 @@ document.addEventListener('click', function(e) {
   const { st, order, m5Cfg, issue, effect, sol } = v34ResolveSelection();
   const newIssId = 'ISS-5M-' + Math.floor(Math.random() * 800 + 200);
   const newSolId = 'SOL-5M-' + Math.floor(Math.random() * 800 + 200);
-  if (!Array.isArray(db.issues)) db.issues = v22GetIssuesList().map(x => ({ ...x }));
+  if (!Array.isArray(db.issues) || !db.issues.length) db.issues = v22GetIssuesList().map(x => ({ ...x }));
   db.issues.unshift({
     id: newIssId,
     project_id: order.project_id,
@@ -8054,7 +8258,7 @@ document.addEventListener('click', function(e) {
   if (approveBtn) {
     e.preventDefault(); e.stopImmediatePropagation();
     const issId = approveBtn.dataset.issueId;
-    if (!Array.isArray(db.issues)) db.issues = v22GetIssuesList().map(x => ({ ...x }));
+    if (!Array.isArray(db.issues) || !db.issues.length) db.issues = v22GetIssuesList().map(x => ({ ...x }));
     const iss = db.issues.find(x => x.id === issId);
     if (!iss) return;
     iss.status = 'DISPATCHED_TO_EXPERT';
@@ -8189,6 +8393,7 @@ function v38ComputePortfolioMacroSummary() {
   const totalCarry = summaries.reduce((s, p) => s + (p.cashCarryingCostM || 0), 0);
   const totalNep = summaries.reduce((s, p) => s + (p.netEconomicValueM || 0), 0);
   const deviatedProjects = summaries.filter(p => p.spi < 1.0 || (p.cpi !== null && p.cpi < 1.0)).length;
+  const healthyProjects = summaries.length - deviatedProjects;
   const negativeNepProjects = summaries.filter(p => p.netEconomicValueM < 0).length;
   const portfolioCpi = totalAc > 0 ? totalEv / totalAc : 0;
   const avgSpi = summaries.length ? summaries.reduce((s, p) => s + p.spi, 0) / summaries.length : 0;
@@ -8202,6 +8407,7 @@ function v38ComputePortfolioMacroSummary() {
     portfolioCpi: Number(portfolioCpi.toFixed(2)),
     avgSpi: Number(avgSpi.toFixed(2)),
     deviatedProjects,
+    healthyProjects,
     totalProjects: summaries.length,
     negativeNepProjects
   };
@@ -8221,7 +8427,7 @@ function v38RenderMacroStressPanel() {
     + '</div>'
     + '<div class="v38-macro-grid">'
       + '<div class="v38-macro-stat"><small>کل فروش / تعهدات سال مبنا</small><strong>' + fa(Math.round(m.totalSales)) + ' م.ت</strong></div>'
-      + '<div class="v38-macro-stat"><small>پروژه‌های دارای انحراف PLAN</small><strong class="bad">' + fa(m.deviatedProjects) + ' از ' + fa(m.totalProjects) + ' (۱۰۰٪)</strong></div>'
+      + '<div class="v38-macro-stat"><small>پروژه‌های دارای انحراف PLAN</small><strong class="bad">' + fa(m.deviatedProjects) + ' از ' + fa(m.totalProjects) + ' (' + fa(m.totalProjects ? Math.round((m.deviatedProjects / m.totalProjects) * 100) : 0) + '٪)</strong></div>'
       + '<div class="v38-macro-stat"><small>میانگین SPI / CPI کل سبد</small><strong class="warn">' + m.avgSpi.toFixed(2) + ' / ' + m.portfolioCpi.toFixed(2) + '</strong></div>'
       + '<div class="v38-macro-stat"><small>پروژه‌های با NEP منفی (زیان‌ده فعلی)</small><strong class="bad">' + fa(m.negativeNepProjects) + ' پروژه در خطر</strong></div>'
       + '<div class="v38-macro-stat"><small>خالص تولید اقتصادی سبد (NEP)</small><strong class="' + (m.totalNep < 0 ? 'bad' : 'warn') + '">' + fa(Math.round(m.totalNep)) + ' م.ت</strong></div>'
@@ -8589,9 +8795,11 @@ document.addEventListener('click', function(e) {
 }, true);
 
 window.pvptV42 = {
-  version: '42.0.0',
+  version: '42.2.0',
   exportTxCsv: v42ExportTxCsv,
   rebuildDb5000B: v42MigrateAndRebuildDb5000B,
+  getHomeRiskProfile: () => computeHomeRiskProfile(computePortfolioAggregate('', '', '')),
+  getPortfolioAggregate: (p = '', f = '', pr = '') => computePortfolioAggregate(p, f, pr),
   persistedKeys: () => Object.keys(emptyLegacy)
 };
 

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { openWorkspaceDb, validateWorkspaceWrite, workspaceCookie } from './server/workspace-db.js';
 import { openTotalDemo, totalDemoRouter } from './server/total-demo.js';
 import { openUamDb } from './server/uam-db.js';
-import { createAdminUamRouter, createAuthRouter, createUamMiddleware, isTrustedSameOrigin } from './server/uam-router.js';
+import { createAdminUamRouter, createAuthRouter, createUamMiddleware, isHttpsRequest, isTrustedSameOrigin } from './server/uam-router.js';
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
 const port = Number(process.env.PORT || 3000);
@@ -50,10 +50,18 @@ if (publicDirectories.some(dir => scenarioBankPath === dir || scenarioBankPath.s
 }
 const scenarioBank = openTotalDemo(scenarioBankPath);
 
+const rawTrustProxy = String(process.env.PVPT_TRUST_PROXY ?? '2').trim().toLowerCase();
+const trustProxyValue = rawTrustProxy === 'true' ? true
+  : rawTrustProxy === 'false' ? false
+  : Number.isFinite(Number(rawTrustProxy)) && rawTrustProxy !== '' ? Number(rawTrustProxy)
+  : 2;
+
 app.disable('x-powered-by');
-app.set('trust proxy', 1);
+app.set('trust proxy', trustProxyValue);
 app.use('/api', (_request, response, next) => {
-  response.set('Cache-Control', 'no-store');
+  response.set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+  response.set('CDN-Cache-Control', 'no-store');
+  response.set('Cloudflare-CDN-Cache-Control', 'no-store');
   next();
 });
 
@@ -89,11 +97,12 @@ function getWorkspace(request, response, create) {
   if (!id && create) {
     const created = storage.createWorkspace();
     id = created.id;
+    const isHttps = isHttpsRequest(request);
     response.cookie(workspaceCookie, created.token, {
       httpOnly: true,
-      sameSite: 'none',
-      secure: true,
-      partitioned: true,
+      secure: isHttps,
+      sameSite: isHttps ? 'none' : 'lax',
+      partitioned: isHttps,
       maxAge: 365 * 24 * 60 * 60 * 1000
     });
   }
@@ -121,11 +130,26 @@ app.use('/api/total-demo', uamMiddleware.requireAuth, totalDemoRouter({ bank: sc
 
 app.use('/api', (_request, response) => response.status(404).json({ error: 'not_found' }));
 
+app.use((request, response, next) => {
+  if (request.path === '/' || request.path === '/demo/' || request.path === '/demo/index.html' || request.path === '/index.html') {
+    response.set('Cache-Control', 'no-cache, must-revalidate');
+    response.set('CDN-Cache-Control', 'no-cache');
+  }
+  next();
+});
+
 app.use('/demo', express.static(path.join(directory, 'demo')));
-app.use('/docs', express.static(path.join(directory, 'docs')));
+app.use('/docs', (request, response, next) => {
+  if (process.env.PVPT_HIDE_DOCS === 'true') {
+    return response.status(404).json({ error: 'not_found' });
+  }
+  return uamMiddleware.requireAuth(request, response, next);
+}, express.static(path.join(directory, 'docs')));
 app.use(express.static(path.join(directory, 'demo')));
 
 app.get('/', (_request, response) => {
+  response.set('Cache-Control', 'no-cache, must-revalidate');
+  response.set('CDN-Cache-Control', 'no-cache');
   response.sendFile(path.join(directory, 'demo', 'index.html'));
 });
 

@@ -2,6 +2,7 @@
 **System:** PARS Value Protection Tower (PVPT / MANG_06)  
 **Date:** 2026-10-30  
 **Status:** Approved Target Architecture Specification  
+> **Carrying-Cost Reconciliation (`v38/v42/v42.1`):** All active UI labels, calculators, and catalogs use the unified **`45%` (`0.45`)** annual carrying-cost rate from `BASE_SANCTIONS`; any historical `36%` references in earlier sections (`v1–v20`) reflect pre-`v38` baselines superseded by `v38/v42`.
 
 ---
 
@@ -17,7 +18,7 @@ PRODUCT PORTFOLIO (6 Canonical Families)
                     └── RISK / DEVIATION (5M Floor Bottlenecks)
                           └── ISSUE INTAKE & QUALIFICATION (Ready / Info Needed / Duplicate / Out of Scope)
                                 └── IMPACTED COMMITMENTS (Delivery & Milestone Cash Inflows)
-                                      └── VALUE AT RISK (VaR + WIP Cost @ 36% + COPQ + Treasury Lag)
+                                      └── VALUE AT RISK (VaR + WIP Cost @ 45% [reconciled from legacy 36% in v38/v42] + COPQ + Treasury Lag)
                                             └── SOLUTION CANDIDATES (Multi-Constraint Alternatives)
                                                   └── FEASIBILITY SEQUENCE (Hard Gates: Dependency → Material → Machine → Labor → Method → Cash → Shared Conflicts)
                                                         └── DECISION PRIORITY (Human Management Authority)
@@ -87,7 +88,7 @@ PRODUCT PORTFOLIO (6 Canonical Families)
 - **Subviews:**
   - `intake`: Issue submission with qualification gate (`READY`, `INFORMATION NEEDED`, `DUPLICATE`, `OUT OF SCOPE`, `NOT SURE / OTHER`).
   - `register`: Formal qualified issues register with linked projects and commitments.
-  - `bottlenecks`: 5M classification, WIP holding cost (36% annual cost of capital), COPQ, and Treasury lag.
+  - `bottlenecks`: 5M classification, WIP holding cost (45% annual cost of capital; reconciled from legacy 36% in v38/v42), COPQ, and Treasury lag.
   - `evidence`: Tripartite shop-floor evidence records (Warehouse receipt, machine power log, crane telemetry).
 
 ### Area 6: SOLUTIONS (راهکارها و مصوبات)
@@ -183,7 +184,7 @@ To align the 8-Area functional architecture with real executive and operational 
 - **Three Simultaneous Dashboards (`projects/wbs_economics` & `portfolio/wbs_economics`):**
   1. **Physical Progress Dashboard (`Plan / Actual %`):** Weighted sum of WBS activities, distinguishing raw `TECO` completion from governed `TECO + Workshop Evidence` completion (`SPI`).
   2. **Cost-Based Progress Dashboard (`Plan / Actual %`):** Planned cost derived from `BOM + Routing` (`bom_plan_cost_m + routing_plan_cost_m`) compared against `Actual Cost` and post-`TECO` settlement (`CV`, `CPI`).
-  3. **Economic Production Dashboard:** Combines governed physical completion, contract value, actual cost, working-capital carrying cost (`36%` annual rate on delayed cash stages), and protected value into `Realized Economic Value` and `Net Economic Position`.
+  3. **Economic Production Dashboard:** Combines governed physical completion, contract value, actual cost, working-capital carrying cost (`45%` active annual rate; reconciled from legacy `36%` in `v38/v42`) on delayed cash stages, and protected value into `Realized Economic Value` and `Net Economic Position`.
 
 
 ---
@@ -230,7 +231,7 @@ Verified all 16 WBS components across 7 projects and 6 canonical families under 
 
 - Replaced legacy stacked conflicting `<style>` blocks in `demo/index.html` with a single Design Token stylesheet (`#pvpt-v17-design-system`) supporting `dark` (Deep Midnight Obsidian default), `light`, and `factory` (High-Contrast Carbon & Amber).
 - Rebuilt Header to exact approved order: Logo + «سامانه مدیریت ارزش» → persistent Role Combobox (`#cartableSelector`) → working Global Search (`#globalSearchInput`) → live Jalali Date/Time → Notifications Bell → Logged-in User Profile. Removed `DEMO MODE` pill and `Theme Switcher` from the Header (Theme Switcher remains in Settings `تنظیمات و منشأ داده`).
-- Rebuilt Main Page (`#homePage`) matching approved layout: Urgent Alert Banner, 4 distinct non-uniform KPI cards (Area sparkline, Bar chart, Segmented bar, Ring gauge), 3-pillar Progress cards with SOLID fill bars (Economic NEP + 36% carrying cost donut, Cost BOM+Routing, Physical Plan vs TECO+Evidence), Risk & Value Scatter Matrix + stacked 5M Issues & Selected Solutions, 6 Generator Family strip using real product images (`assets/prod-*.png`), and full-compatibility operational row below the fold (Decision Briefs, 1404 51-unit schedule tabs, Timeline).
+- Rebuilt Main Page (`#homePage`) matching approved layout: Urgent Alert Banner, 4 distinct non-uniform KPI cards (Area sparkline, Bar chart, Segmented bar, Ring gauge), 3-pillar Progress cards with SOLID fill bars (Economic NEP + dynamic carrying cost donut [currently 45% in v38/v42; legacy 36% superseded], Cost BOM+Routing, Physical Plan vs TECO+Evidence), Risk & Value Scatter Matrix + stacked 5M Issues & Selected Solutions, 6 Generator Family strip using real product images (`assets/prod-*.png`), and full-compatibility operational row below the fold (Decision Briefs, 1404 51-unit schedule tabs, Timeline).
 - Converted inline light colors in `demo/app-engine.js` to CSS token variables so switching themes updates every page and subcomponent cleanly.
 
 
@@ -261,7 +262,7 @@ Verified all 16 WBS components across 7 projects and 6 canonical families under 
   - Full transactional 7-tab panel: `لیست پروژه‌ها`, `تعهدات`, `نقاط عطف`, `WBS` (default with footer totals row), `BOM و Cell`, `مسیر و فعالیت`, `سفارش و اجرا`.
   - Working `+ تعریف جدید` modal (`محصول جدید`, `پروژه و تعهد مرتبط` with optional auto-seeded WBS node, `گره WBS / سفارش جدید`, `تعهد مستقل`) and `✎ ویرایش` modal on WBS/BOM/Routing/Order rows with forward-flow & predecessor TECO gating.
 - **Reports & EVM Analytics Hub (`گزارشات`):**
-  - Single-source-of-truth EVM calculation synced with Home Page: `CV = EV − AC` and `CPI = EV / AC` alongside `PV`, `BAC`, `SPI`, `NEP`, and `36% carrying cost`.
+  - Single-source-of-truth EVM calculation synced with Home Page: `CV = EV − AC` and `CPI = EV / AC` alongside `PV`, `BAC`, `SPI`, `NEP`, and dynamic carrying cost (`45%` active in `v38/v42`; legacy `36%` superseded).
   - Dynamic SVG Donut ring, interactive multi-series SVG chart (`مقایسه پروژه‌ها` / `روند اسنپ‌شات‌ها` with zero fabricated months), reconciled totals footer row, clickable `TECO بی‌شاهد` governance warnings linking straight to `محصولات → سفارش و اجرا`, live Snapshot capture, UTF-8 BOM Excel/CSV export, and `@media print` styling.
 
 
